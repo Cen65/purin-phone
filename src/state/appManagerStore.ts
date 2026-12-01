@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { safeLocalStorage } from "../core/storage";
+import { useDesktopStore } from "./desktopStore";
 
 /** 远程已装应用的持久信息（manifest 快照 + ESM 入口），启动时据此重新注册 */
 export interface RemoteInstalled {
@@ -37,10 +38,12 @@ export const useAppManagerStore = create<AppManagerState>()(
       installed: ["moments", "notes", "worldbook"],
       remote: {},
       catalogUrl: "",
-      install: (id) =>
-        set((state) => (state.installed.includes(id) ? state : { installed: [...state.installed, id] })),
+      install: (id) => {
+        useDesktopStore.getState().show(id);
+        set((state) => (state.installed.includes(id) ? state : { installed: [...state.installed, id] }));
+      },
       uninstall: (id) => set((state) => ({ installed: state.installed.filter((x) => x !== id) })),
-      addRemote: (id, info) => set((state) => ({ remote: { ...state.remote, [id]: info } })),
+      addRemote: (id, info) => { useDesktopStore.getState().show(id); set((state) => ({ remote: { ...state.remote, [id]: info } })); },
       removeRemote: (id) =>
         set((state) => {
           if (!state.remote[id]) return state;

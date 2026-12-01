@@ -11,5 +11,14 @@
 .icon-btn { min-width: 44px; min-height: 44px; border-radius: 50%; }
 .field-label { font-size: 14px; line-height: 1.5; }
 :is(button, a, input, select, textarea):focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; }
+.desktop-controls { display: flex; justify-content: flex-end; padding-block: 8px; }
+.desktop-controls button { font-size: 13px; min-height: 44px; }
+.desktop-library { min-height: 0; overflow-y: auto; padding: 8px 2px 20px; }
+.desktop-library-row { background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: 18px; padding: 10px; margin-bottom: 8px; }
+.desktop-library-row > button { width: 100%; text-align: left; }
+.desktop-library-row > div { display: flex; flex-wrap: wrap; gap: 5px; padding-top: 8px; }
+.desktop-library-row > div button { flex: 1; min-height: 44px; font-size: 12px; padding: 5px; }
+.desktop-pages { display: flex; justify-content: center; align-items: center; gap: 12px; padding: 8px; font-size: 13px; }
+.desktop-pages button { min-height: 44px; padding: 8px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 @media (prefers-reduced-transparency: reduce) { .app-header, .home-dock { background: var(--c-surface); backdrop-filter: none; } }

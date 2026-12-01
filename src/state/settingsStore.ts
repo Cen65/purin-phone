@@ -56,7 +56,7 @@ export const useSettingsStore = create<SettingsState>()(
     (set) => ({
       api: DEFAULT_API,
       persona: { nickname: "" },
-      themeId: "sakura",
+      themeId: "liquid",
       windowSize: 20,
       imageModel: "",
       voiceAutoSpeak: false,
@@ -79,11 +79,11 @@ export const useSettingsStore = create<SettingsState>()(
       name: "purin.settings",
       version: 2,
       storage: createJSONStorage(() => safeLocalStorage),
-      // v1 → v2：默认主题换成樱粉；只在用户还停留在旧默认"light"时引导过去，明确选过别的主题则尊重
+      // Preserve existing choices; only an absent theme uses the new neutral default.
       migrate: (state) => {
         const saved = (state ?? {}) as { themeId?: string };
-        if (saved.themeId === "light" || saved.themeId === undefined) {
-          return { ...saved, themeId: "sakura" } as SettingsState;
+        if (saved.themeId === undefined) {
+          return { ...saved, themeId: "liquid" } as SettingsState;
         }
         return state as SettingsState;
       },
