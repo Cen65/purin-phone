@@ -3,7 +3,8 @@
  *  1. "svg:<name>"：内置矢量头像（如布丁兔），任何分辨率都清晰、随主题配色
  *  2. 其他任意字符串：按 emoji/文字渲染（角色卡兼容）
  */
-import type { CSSProperties, ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
+import { isImageAvatar } from "./avatar-source";
 
 /** 布丁兔：粉色系吉祥物（樱花粉耳朵 + 腮红） */
 export function BunnyAvatar({ size = 40, className, style }: { size?: number; className?: string; style?: CSSProperties }) {
@@ -56,6 +57,9 @@ export function AvatarView({
   className?: string;
   style?: CSSProperties;
 }) {
+  const [failed, setFailed] = useState<string | undefined>();
+  if (isImageAvatar(avatar) && failed !== avatar) return <img src={avatar} alt="角色头像" className={className}
+    style={{ width: size, height: size, objectFit: "cover", borderRadius: "inherit", ...style }} onError={() => setFailed(avatar)} />;
   const token = avatar?.startsWith("svg:") ? avatar.slice(4) : "";
   const Svg = SVG_AVATARS[token];
   if (Svg) return <Svg size={size} className={className} style={style} />;
@@ -64,7 +68,7 @@ export function AvatarView({
       className={className}
       style={{ fontSize: Math.round(size * 0.62), width: size, height: size, display: "inline-grid", placeItems: "center", lineHeight: 1, ...style }}
     >
-      {avatar || "🙂"}
+      {isImageAvatar(avatar) ? "🙂" : avatar || "🙂"}
     </span>
   );
 }

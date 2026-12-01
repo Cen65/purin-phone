@@ -224,10 +224,11 @@ function CharacterEditor({ characterId, onDone }: { characterId: string | null; 
     <div className="editor">
       <div className="editor-row">
         <label className="field avatar-field">
-          <span className="field-label">头像（emoji）</span>
+          <span className="field-label">头像（emoji 或图片网址）</span>
           <input
             value={draft.avatar}
-            maxLength={4}
+            maxLength={2048}
+            aria-label="头像"
             onChange={(event) => setDraft({ ...draft, avatar: event.target.value })}
           />
         </label>
