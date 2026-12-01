@@ -19,6 +19,7 @@ import { Icon } from "../../core/icons";
 import { AvatarView } from "../../core/avatars";
 import { bus } from "../../core/events";
 import { AsyncImage, EmptyHint } from "../ui";
+import { matchesContact } from "../../core/contact-search";
 
 /**
  * 联系人 App：角色（Character）的增删改查 + 角色卡导入导出 + AI 捏人 + 拨打电话。
@@ -74,6 +75,8 @@ function ContactList({
   const openApp = usePhoneStore((s) => s.openApp);
   const startIncoming = useCallStore((s) => s.startIncoming);
   const fileRef = useRef<HTMLInputElement>(null);
+  const [query, setQuery] = useState("");
+  const visible = characters.filter(character => matchesContact(character, query));
 
   async function importCard(file: File) {
     try {
@@ -112,8 +115,13 @@ function ContactList({
         />
       </div>
       {characters.length === 0 && <EmptyHint>暂无联系人，点上方按钮创建第一个角色吧</EmptyHint>}
+      <label className="field">
+        <span className="field-label">查找联系人</span>
+        <input type="search" placeholder="搜索名字或简介" value={query} onChange={event => setQuery(event.target.value)} />
+      </label>
+      {characters.length > 0 && visible.length === 0 && <EmptyHint>没有找到匹配的联系人</EmptyHint>}
       <ul className="contact-list">
-        {characters.map((character) => (
+        {visible.map((character) => (
           <li key={character.id} className="contact-row">
             <button
               type="button"
