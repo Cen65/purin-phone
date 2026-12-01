@@ -4,6 +4,7 @@ import { usePhoneStore } from "../state/phoneStore";
 import { useSettingsStore, isApiReady } from "../state/settingsStore";
 import { useState } from "react";
 import { useDesktopStore, orderedAppIds } from "../state/desktopStore";
+import { WidgetBoard, WidgetManager } from "./DesktopWidgets";
 
 /** 桌面：应用网格 + 底部 Dock。App 列表完全来自注册表。 */
 export function HomeScreen() {
@@ -12,6 +13,7 @@ export function HomeScreen() {
   const api = useSettingsStore((s) => s.api);
 
   const [managing, setManaging] = useState(false);
+  const [widgetsEditing, setWidgetsEditing] = useState(false);
   const [page, setPage] = useState(0);
   const desktop = useDesktopStore();
   const registered = getApps();
@@ -37,8 +39,8 @@ export function HomeScreen() {
           </button>
         )}
       </div>
-      <div className="desktop-controls"><button type="button" className="secondary" onClick={() => setManaging(!managing)}>{managing ? "完成整理" : "所有应用与整理"}</button></div>
-      {managing ? <section className="desktop-library" aria-label="所有应用">
+      <div className="desktop-controls"><button type="button" className="secondary" onClick={() => { setWidgetsEditing(false); setManaging(!managing); }}>{managing ? "完成整理" : "所有应用与整理"}</button><button type="button" className="secondary" onClick={() => { setManaging(false); setWidgetsEditing(!widgetsEditing); }}>{widgetsEditing ? "完成小组件" : "管理小组件"}</button></div>
+      {widgetsEditing ? <WidgetManager /> : managing ? <section className="desktop-library" aria-label="所有应用">
         <label className="field"><span>每页图标</span><select aria-label="每页图标" value={desktop.pageSize} onChange={event => { desktop.setPageSize(Number(event.target.value)); setPage(0); }}><option value={4}>4 个</option><option value={8}>8 个</option><option value={12}>12 个</option></select></label>
         {apps.map((app, index) => <article className="desktop-library-row" key={app.id} data-app-id={app.id}>
           <button type="button" className="secondary" onClick={() => openApp(app.id)}>{app.name}</button>
@@ -48,6 +50,7 @@ export function HomeScreen() {
           <button type="button" aria-label={`${dockIds.includes(app.id) ? "移出Dock" : "加入Dock"}${app.name}`} disabled={!dockIds.includes(app.id) && dockIds.length >= 4} onClick={() => desktop.toggleDock(app.id, apps.map(item => item.id))}>{dockIds.includes(app.id) ? "移出 Dock" : "加入 Dock"}</button></div>
         </article>)}
       </section> : <>
+      <WidgetBoard />
       <div className="home-grid">
         {gridApps.map((app) => (
           <button

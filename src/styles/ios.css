@@ -12,6 +12,18 @@
 .field-label { font-size: 14px; line-height: 1.5; }
 :is(button, a, input, select, textarea):focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; }
 .desktop-controls { display: flex; justify-content: flex-end; padding-block: 8px; }
+.desktop-controls { gap: 8px; }
+.widget-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 70px; gap: 8px; max-height: 230px; overflow-y: auto; flex-shrink: 0; padding: 3px 1px 10px; }
+.desktop-widget { min-width: 0; overflow: hidden; border-radius: var(--ui-radius, 22px); background: var(--glass-strong); border: 1px solid var(--glass-border); padding: 10px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; text-align: center; }
+.desktop-widget strong { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+.desktop-widget small { font-size: 12px; line-height: 1.4; overflow: hidden; max-height: 34px; }
+.desktop-widget .widget-number { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.widget-calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; width: 100%; font-size: 10px; line-height: 1.1; }
+.widget-calendar small { font-size: 10px; }
+.widget-calendar [data-today="true"] { background: var(--c-text); color: var(--c-surface); border-radius: 8px; }
+.widget-add { display: flex; flex-wrap: wrap; gap: 8px; }
+.widget-add button { flex: 1 0 40%; min-height: 44px; }
+.home-screen > .home-grid { min-height: 90px; }
 .desktop-controls button { font-size: 13px; min-height: 44px; }
 .desktop-library { min-height: 0; overflow-y: auto; padding: 8px 2px 20px; }
 .desktop-library-row { background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: 18px; padding: 10px; margin-bottom: 8px; }
