@@ -1,5 +1,6 @@
 import type { LLMProvider } from "./types";
 import { openaiCompatibleProvider } from "./openaiCompatible";
+import { trackOperation } from "../core/operations";
 
 /**
  * Provider 注册表：AI 能力的扩展入口。
@@ -8,7 +9,12 @@ import { openaiCompatibleProvider } from "./openaiCompatible";
 const providers = new Map<string, LLMProvider>();
 
 export function registerProvider(provider: LLMProvider): void {
-  providers.set(provider.id, provider);
+  providers.set(provider.id, { ...provider,
+    chat: request => trackOperation(() => provider.chat(request)),
+    ...(provider.generateImage ? { generateImage: (request: Parameters<NonNullable<LLMProvider["generateImage"]>>[0]) => trackOperation(() => provider.generateImage!(request)) } : {}),
+    ...(provider.listModels ? { listModels: (...args: Parameters<NonNullable<LLMProvider["listModels"]>>) => trackOperation(() => provider.listModels!(...args)) } : {}),
+    ...(provider.testConnection ? { testConnection: (...args: Parameters<NonNullable<LLMProvider["testConnection"]>>) => trackOperation(() => provider.testConnection!(...args)) } : {}),
+  });
 }
 
 export function getProvider(id: string): LLMProvider | undefined {

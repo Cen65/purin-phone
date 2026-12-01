@@ -1,4 +1,5 @@
 import type { StateStorage } from "zustand/middleware";
+import { bus } from "./events";
 
 /**
  * 存储适配层：所有持久化都经过这里，底座默认用 localStorage。
@@ -8,10 +9,17 @@ import type { StateStorage } from "zustand/middleware";
  * localStorage 不可用（node / SSR / 隐私模式抛错）时退回进程内 Map：
  * 会话内数据不丢，进程结束后不保留。
  */
-const memoryStore = new Map<string, string>();
+const memoryStore = new Map<string, string | null>();
+let warned = false;
+export function volatileStorageEntries(): [string, string | null][] { return [...memoryStore]; }
+function warnVolatile() {
+  if (warned) return; warned = true;
+  bus.emit("notify", { kind: "error", title: "本地存储写入失败", body: "本次变更暂存在当前页面，请尽快导出备份；刷新可能丢失尚未持久化的数据。" });
+}
 
 export const safeLocalStorage: StateStorage = {
   getItem(name) {
+    if (memoryStore.has(name)) return memoryStore.get(name) ?? null;
     try {
       if (typeof localStorage !== "undefined") return localStorage.getItem(name);
     } catch {
@@ -23,18 +31,20 @@ export const safeLocalStorage: StateStorage = {
     try {
       if (typeof localStorage !== "undefined") {
         localStorage.setItem(name, value);
+        memoryStore.delete(name);
         return;
       }
     } catch {
       // 隐私模式/配额满时静默失败，落入内存兜底，不阻塞应用
     }
     memoryStore.set(name, value);
+    if (typeof localStorage !== "undefined") warnVolatile();
   },
   removeItem(name) {
     try {
       if (typeof localStorage !== "undefined") localStorage.removeItem(name);
     } catch {
-      // ignore
+      memoryStore.set(name, null); warnVolatile(); return;
     }
     memoryStore.delete(name);
   },

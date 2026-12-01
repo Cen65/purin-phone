@@ -6,6 +6,8 @@
  */
 
 import { downloadTextFile } from "./download";
+import { isPortableKey, portableValue } from "./backup-data";
+import { volatileStorageEntries } from "./storage";
 
 export interface BackupFile {
   type: "purin.backup";
@@ -30,10 +32,14 @@ export function createBackup(): BackupFile {
   const seen = new Set<string>();
   for (let i = 0; i < storage.length; i += 1) {
     const key = storage.key(i);
-    if (!key || seen.has(key) || !isDataKey(key)) continue;
+    if (!key || seen.has(key) || !isPortableKey(key)) continue;
     seen.add(key);
     const value = storage.getItem(key);
-    if (typeof value === "string") data[key] = value;
+    if (typeof value === "string") data[key] = portableValue(key, value);
+  }
+  for (const [key, value] of volatileStorageEntries()) {
+    if (!isPortableKey(key)) continue;
+    if (value === null) delete data[key]; else data[key] = portableValue(key, value);
   }
   return { type: "purin.backup", version: 1, createdAt: Date.now(), data };
 }

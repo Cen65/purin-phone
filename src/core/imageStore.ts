@@ -38,9 +38,11 @@ function run<T>(mode: IDBTransactionMode, work: (store: IDBObjectStore) => IDBRe
       new Promise<T>((resolve, reject) => {
         const tx = db.transaction(STORE, mode);
         const request = work(tx.objectStore(STORE));
-        request.onsuccess = () => resolve(request.result);
+        let result: T;
+        request.onsuccess = () => { result = request.result; };
         request.onerror = () => reject(request.error ?? new Error("IndexedDB 操作失败"));
-        tx.oncomplete = () => db.close();
+        tx.oncomplete = () => { db.close(); resolve(result); };
+        tx.onabort = () => { db.close(); reject(tx.error ?? new Error("图片事务已取消")); };
       }),
   );
 }
@@ -78,4 +80,22 @@ export async function deleteImage(id: string): Promise<void> {
 export async function loadImages(ids: string[]): Promise<string[]> {
   const results = await Promise.all(ids.filter(Boolean).map((id) => loadImage(id)));
   return results.filter((dataUrl): dataUrl is string => Boolean(dataUrl));
+}
+
+export async function listStoredImages(): Promise<StoredImage[]> {
+  if (!hasIndexedDB()) return [];
+  return run<StoredImage[]>("readonly", store => store.getAll());
+}
+
+/** A single transaction preserves the previous collection if any write fails. */
+export async function replaceStoredImages(images: StoredImage[]): Promise<void> {
+  if (!hasIndexedDB()) { if (images.length) throw new Error("当前环境无法恢复图片"); return; }
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, "readwrite"); const store = tx.objectStore(STORE);
+    tx.oncomplete = () => { db.close(); resolve(); };
+    tx.onabort = () => { db.close(); reject(tx.error ?? new Error("图片恢复事务已取消")); };
+    try { store.clear(); for (const image of images) store.put(image); }
+    catch (error) { tx.abort(); reject(error); }
+  });
 }

@@ -1,0 +1,95 @@
+import { createBackup } from "./backup";
+import { isBackupKey, isPortableKey, portableValue } from "./backup-data";
+import { listStoredImages, replaceStoredImages, type StoredImage } from "./imageStore";
+import { downloadTextFile } from "./download";
+import { beginMaintenance } from "./operations";
+
+export interface FullBackup { type: "purin.backup"; version: 2; createdAt: number; data: Record<string, string>; images: StoredImage[] }
+function validateState(key: string, value: unknown): void {
+  if (!key.startsWith("purin.") || key === "purin.seed.v2") return;
+  const fields: Record<string, string> = { "purin.characters": "characters", "purin.groups": "groups", "purin.worldbooks": "books", "purin.moments": "moments", "purin.notes": "notes", "purin.memory-facts": "facts", "purin.world-events": "events", "purin.apps": "installed" };
+  if (!(key in fields) && key !== "purin.settings" && key !== "purin.chat") return;
+  if (!value || typeof value !== "object" || !("state" in value) || !value.state || typeof value.state !== "object" || Array.isArray(value.state)) throw new Error(`数据项 ${key} 缺少有效状态`);
+  const state = value.state as Record<string, unknown>;
+  if (fields[key] && !Array.isArray(state[fields[key]])) throw new Error(`数据项 ${key} 列表损坏`);
+  if (key === "purin.settings") {
+    const api = state.api as Record<string, unknown> | undefined;
+    if (!api || ["baseUrl", "model", "provider"].some(field => typeof api[field] !== "string")) throw new Error("模型设置损坏");
+  }
+  if (key === "purin.chat") {
+    if (!state.messages || typeof state.messages !== "object" || Array.isArray(state.messages)) throw new Error("聊天数据损坏");
+    for (const messages of Object.values(state.messages)) if (!Array.isArray(messages) || messages.some(message => !message || typeof message.id !== "string" || typeof message.content !== "string" || !["user", "assistant"].includes(message.role))) throw new Error("聊天消息损坏");
+  }
+  if (key === "purin.characters" && (state.characters as Record<string, unknown>[]).some(character => !character || ["id", "name", "avatar", "tagline", "systemPrompt"].some(field => typeof character[field] !== "string"))) throw new Error("角色档案损坏");
+}
+export function parseFullBackup(json: string): FullBackup {
+  if (json.length > 50 * 1024 * 1024) throw new Error("备份超过 50MB，请拆分资源后恢复");
+  let raw: unknown; try { raw = JSON.parse(json); } catch { throw new Error("备份文件不是有效的 JSON"); }
+  if (!raw || typeof raw !== "object") throw new Error("备份文件格式不正确");
+  const pack = raw as Record<string, unknown>;
+  if (pack.type !== "purin.backup" || (pack.version !== 1 && pack.version !== 2) || !pack.data || typeof pack.data !== "object" || Array.isArray(pack.data)) throw new Error("备份版本或数据格式不支持");
+  const data: Record<string, string> = {};
+  for (const [originalKey, value] of Object.entries(pack.data)) {
+    if (!isPortableKey(originalKey)) continue;
+    if (typeof value !== "string") throw new Error("备份中存在无效数据项");
+    let parsed: unknown; try { parsed = JSON.parse(value); } catch { throw new Error(`数据项 ${originalKey} 不是有效 JSON`); }
+    const key = originalKey.replace(/^my-phone\./, "purin.");
+    validateState(key, parsed);
+    const supportedVersion = key === "purin.apps" || key === "purin.settings" ? 2 : 1;
+    if (parsed && typeof parsed === "object" && "version" in parsed && typeof parsed.version === "number" && parsed.version > supportedVersion) throw new Error(`数据项 ${originalKey} 版本较新，不能安全恢复`);
+    if (originalKey.startsWith("my-phone.") && Object.hasOwn(pack.data, key)) continue;
+    data[key] = portableValue(key, value);
+  }
+  const images = pack.version === 1 ? [] : pack.images;
+  if (!Array.isArray(images)) throw new Error("图片备份格式不正确");
+  const ids = new Set<string>();
+  for (const image of images) {
+    if (!image || typeof image.id !== "string" || !image.id || ids.has(image.id) || typeof image.dataUrl !== "string" || !/^data:image\/(png|jpeg|gif|webp);base64,/i.test(image.dataUrl) || !Number.isFinite(image.createdAt)) throw new Error("图片备份无效或 ID 重复");
+    ids.add(image.id);
+  }
+  return { type: "purin.backup", version: 2, createdAt: typeof pack.createdAt === "number" ? pack.createdAt : Date.now(), data, images: images as StoredImage[] };
+}
+
+export async function createFullBackup(): Promise<FullBackup> {
+  const basic = createBackup();
+  const backup: FullBackup = { ...basic, version: 2, images: await listStoredImages() };
+  if (new Blob([JSON.stringify(backup)]).size > 50 * 1024 * 1024) throw new Error("备份超过 50MB，请先减少大图片资源");
+  return backup;
+}
+
+export async function downloadFullBackup(): Promise<void> {
+  const backup = await createFullBackup();
+  downloadTextFile(`purin-backup-${Date.now()}.json`, JSON.stringify(backup, null, 2), "application/json;charset=utf-8");
+}
+
+function storageSnapshot(storage: Storage): Record<string, string> {
+  const values: Record<string, string> = {};
+  for (let i = 0; i < storage.length; i++) { const key = storage.key(i); if (key && isBackupKey(key)) { const value = storage.getItem(key); if (value !== null) values[key] = value; } }
+  return values;
+}
+
+/** Writes rollback to the captured values if any localStorage mutation fails. */
+export function replaceBackupData(storage: Storage, data: Record<string, string>): void {
+  const previous = storageSnapshot(storage);
+  const preserved = Object.fromEntries(Object.entries(previous).filter(([key]) => !isPortableKey(key)));
+  function write(values: Record<string, string>) {
+    for (const key of Object.keys(storageSnapshot(storage))) if (!Object.hasOwn(values, key)) storage.removeItem(key);
+    for (const [key, value] of Object.entries(values)) storage.setItem(key, value);
+  }
+  try { write({ ...preserved, ...data }); }
+  catch (error) { try { write(previous); } catch { throw new Error("存储不可写，回滚未完成；请保留原备份，恢复写入能力后重试"); } throw error; }
+}
+
+export async function restoreFullBackup(json: string): Promise<number> {
+  const pack = parseFullBackup(json);
+  const release = beginMaintenance();
+  try {
+  const previousImages = await listStoredImages();
+  // v1 never contained images: keep existing ones when importing old exports.
+  const legacy = (JSON.parse(json) as { version: number }).version === 1;
+  if (!legacy) await replaceStoredImages(pack.images);
+  try { replaceBackupData(window.localStorage, pack.data); }
+  catch (error) { if (!legacy) await replaceStoredImages(previousImages); throw error; }
+  return Object.keys(pack.data).length;
+  } finally { release(); }
+}

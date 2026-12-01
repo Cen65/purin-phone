@@ -6,7 +6,7 @@ import { PROVIDER_PRESETS } from "../../ai/presets";
 import { getThemes, getTheme, registerTheme, exportTheme, parseThemePack } from "../../theme/themes";
 import { ENTITLEMENT_STATUS_LABELS, getEntitlementProvider } from "../../core/entitlement";
 import { downloadTextFile } from "../../core/download";
-import { downloadBackup, restoreBackup } from "../../core/backup";
+import { downloadFullBackup, restoreFullBackup } from "../../core/full-backup";
 import { speak, ttsSupported } from "../../core/tts";
 import { useProactiveStore } from "../../state/proactiveStore";
 import { Section, Field } from "../ui";
@@ -57,6 +57,7 @@ export default function SettingsApp(_props: AppProps) {
   const [themeImport, setThemeImport] = useState("");
   const [themeMessage, setThemeMessage] = useState<string | null>(null);
   const [backupMessage, setBackupMessage] = useState<string | null>(null);
+  const [backupBusy, setBackupBusy] = useState(false);
   const backupFileRef = useRef<HTMLInputElement>(null);
 
   const applyImportedTheme = async () => {
@@ -135,6 +136,7 @@ export default function SettingsApp(_props: AppProps) {
   return (
     <div className="settings">
       <WorldJournal />
+      {backupBusy && <div className="modal-mask" style={{ position: "fixed", inset: 0, zIndex: 9999 }} role="status" aria-live="polite"><div className="modal">正在处理备份，请稍候…</div></div>}
       <MemoryPanel />
       <Section title="AI 服务">
         <Field label="常用服务商" hint="点一下自动填 Base URL 和推荐模型，Key 还是要自己填">
@@ -358,13 +360,16 @@ export default function SettingsApp(_props: AppProps) {
       </Section>
 
       <Section title="备份与恢复">
-        <Field label="全量备份" hint="导出所有本地数据（角色、聊天、世界书、主题选择、授权绑定）为一个 JSON 文件，换设备/换浏览器时导入即可恢复">
-          <button type="button" className="primary" onClick={downloadBackup}>
+        <Field label="全量备份" hint="包含角色、聊天、世界书、共同记忆和本地图片。API 密钥、激活凭据和设备绑定不导出，恢复后需重新配置模型密钥。">
+          <button type="button" className="primary" aria-label="导出备份文件" disabled={backupBusy} onClick={() => {
+            setBackupBusy(true); void downloadFullBackup().then(() => setBackupMessage("备份已导出（含图片，不含密钥）"))
+              .catch(error => setBackupMessage(error instanceof Error ? error.message : String(error))).finally(() => setBackupBusy(false));
+          }}>
             导出备份文件
           </button>
         </Field>
-        <Field label="恢复备份" hint="导入备份会覆盖当前全部数据，然后自动刷新页面；聊天里的生图图片不在备份内">
-          <button type="button" className="secondary" onClick={() => backupFileRef.current?.click()}>
+        <Field label="恢复备份" hint="导入会替换当前应用数据，请先导出备份。支持旧版备份；失败会尝试回滚，成功后刷新。">
+          <button type="button" className="secondary" disabled={backupBusy} onClick={() => backupFileRef.current?.click()}>
             选择备份文件
           </button>
           <input
@@ -376,16 +381,19 @@ export default function SettingsApp(_props: AppProps) {
               const file = event.target.files?.[0];
               event.target.value = "";
               if (!file) return;
+              if (file.size > 50 * 1024 * 1024) { setBackupMessage("备份超过 50MB，无法恢复"); return; }
+              if (!window.confirm("恢复将替换当前应用数据。确认已导出当前数据备份并继续？")) return;
+              setBackupBusy(true);
               void file
                 .text()
-                .then((json) => {
-                  const restored = restoreBackup(json);
+                .then(async (json) => {
+                  const restored = await restoreFullBackup(json);
                   setBackupMessage(`已恢复 ${restored} 项数据，即将刷新页面…`);
                   window.setTimeout(() => window.location.reload(), 800);
                 })
                 .catch((error: unknown) => {
                   setBackupMessage(error instanceof Error ? error.message : String(error));
-                });
+                }).finally(() => setBackupBusy(false));
             }}
           />
           {backupMessage ? <p className="about-text">{backupMessage}</p> : null}
