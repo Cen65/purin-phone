@@ -18,6 +18,7 @@ import { createLicenseServerProvider } from "./core/licenseServerProvider";
 import { bus } from "./core/events";
 import "./styles/global.css";
 import "./styles/ios.css";
+import { startWorldEventBridge } from "./core/world-event-bridge";
 
 async function bootstrap(): Promise<void> {
   // 0. 商用开关：commercial.json 里 mode=licensed 时启用激活码授权
@@ -33,6 +34,7 @@ async function bootstrap(): Promise<void> {
 
   // 2. 首次启动种子数据
   ensureSeed();
+  startWorldEventBridge();
 
   // 3. 应用已保存的主题，并跟随设置变化
   applyTheme(useSettingsStore.getState().themeId);
