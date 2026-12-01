@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { registerProvider } from "./providers";
-import { sendMessage, sendGroupMessage, stopGeneration } from "./chatRunner";
+import { sendMessage, sendGroupMessage, stopGeneration, regenerate } from "./chatRunner";
 import { useSettingsStore } from "../state/settingsStore";
 import { useCharactersStore } from "../state/charactersStore";
 import { useGroupsStore, groupConversationId } from "../state/groupsStore";
@@ -31,6 +31,35 @@ const fakeProvider: LLMProvider = {
   generateImage: async (request) => ({ dataUrl: await imageReplier(request) }),
 };
 registerProvider(fakeProvider);
+
+describe("失败回复原位恢复", () => {
+  it("文本重试复用气泡，清除错误，且不重复发送用户消息", async () => {
+    replier = async () => { throw new Error("offline"); };
+    await sendMessage("a", "你好");
+    const failed = useChatStore.getState().messages.a[1];
+    replier = async () => "恢复了";
+    await regenerate("a", failed.id);
+    expect(useChatStore.getState().messages.a).toHaveLength(2);
+    expect(useChatStore.getState().messages.a[1]).toMatchObject({ id: failed.id, content: "恢复了", status: "done", error: undefined });
+  });
+  it("图片重试仍调用图片接口并复用原气泡", async () => {
+    useSettingsStore.setState({ imageModel: "qa-image" });
+    imageReplier = async () => { throw new Error("offline"); };
+    await sendMessage("a", "/画 一只兔子");
+    const failed = useChatStore.getState().messages.a[1];
+    imageReplier = async () => "data:image/png;base64,AA==";
+    await regenerate("a", failed.id);
+    expect(useChatStore.getState().messages.a).toHaveLength(2);
+    expect(useChatStore.getState().messages.a[1]).toMatchObject({ id: failed.id, kind: "image", content: "一只兔子", imageId: "img-fixed", status: "done" });
+  });
+  it("生成中重复发送不会把额外用户消息写进历史", async () => {
+    replier = async () => { await new Promise(resolve => setTimeout(resolve, 15)); return "收到"; };
+    const pending = sendMessage("a", "第一条");
+    await sendMessage("a", "不应写入");
+    await pending;
+    expect(useChatStore.getState().messages.a.map(message => message.content)).toEqual(["第一条", "收到"]);
+  });
+});
 
 const alice: Character = { id: "a", name: "爱丽丝", avatar: "🅰️", tagline: "", systemPrompt: "理性", createdAt: 0 };
 const bob: Character = { id: "b", name: "鲍勃", avatar: "🅱️", tagline: "", systemPrompt: "热情", createdAt: 0 };

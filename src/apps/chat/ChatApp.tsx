@@ -477,7 +477,7 @@ function Conversation({ character }: { character: Character }) {
           <Bubble
             key={message.id}
             message={message}
-            onRegenerate={message.status === "error" ? () => void regenerate(character.id) : undefined}
+            onRegenerate={message.status === "error" ? () => void regenerate(character.id, message.id) : undefined}
           />
         ))}
         <div ref={bottomRef} />

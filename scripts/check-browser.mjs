@@ -1,0 +1,26 @@
+import { mkdir } from 'node:fs/promises';
+const {chromium} = await import(process.env.PURIN_QA_PLAYWRIGHT || '../.qa-tools/node_modules/playwright/index.mjs');
+await mkdir('.qa-artifacts', {recursive:true});
+const base = process.env.PURIN_QA_URL || 'http://127.0.0.1:5188';
+import assert from 'node:assert/strict';
+const b=await chromium.launch({channel:'chrome',headless:true});
+const p=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+const errors=[];p.on('pageerror',e=>errors.push(e.message));
+let mode='ok';let calls=0;
+await p.route('https://qa.invalid/**',async route=>{calls++; if(mode==='slow') await new Promise(r=>setTimeout(r,1800)); await route.fulfill({status:mode==='fail'?503:200,contentType:'application/json',body:JSON.stringify(mode==='fail'?{error:'QA unavailable'}:{choices:[{message:{content:'模拟服务回复：已收到。'}}]})}).catch(()=>{});});
+await p.goto(base+'/#/app/settings');
+await p.getByPlaceholder('https://example.com/v1').fill('https://qa.invalid/v1');
+await p.getByPlaceholder('sk-…').fill('qa-placeholder-not-a-secret');
+await p.getByPlaceholder('例如 deepseek-chat').fill('qa-model');
+await p.goto(base+'/#/app/chat');
+await p.getByText('布丁兔',{exact:true}).first().click();
+let input=p.locator('.chat-input-bar input'); if(await input.count()===0) input=p.getByPlaceholder(/发消息给/);
+await input.fill('浏览器验收消息');await p.getByRole('button',{name:'发送',exact:true}).click();
+await p.getByText('模拟服务回复：已收到。',{exact:true}).first().waitFor();
+await p.reload();await p.getByText('浏览器验收消息',{exact:true}).waitFor();
+mode='fail';input=p.getByPlaceholder(/发消息给/);await input.fill('失败恢复检查');await p.getByRole('button',{name:'发送',exact:true}).click();
+await p.getByRole('button',{name:'重新生成',exact:true}).waitFor();mode='ok';await p.getByRole('button',{name:'重新生成',exact:true}).click();
+await p.getByRole('button',{name:'重新生成',exact:true}).waitFor({state:'hidden'});
+mode='slow';await p.getByPlaceholder(/发消息给/).fill('停止检查');await p.getByRole('button',{name:'发送',exact:true}).click();await p.getByRole('button',{name:'停止',exact:true}).click();await p.getByPlaceholder(/发消息给/).waitFor();
+for(const width of [360,390,430,1280]) {await p.setViewportSize({width,height:844});await p.screenshot({path:`.qa-artifacts/t00-chat-${width}.png`});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`overflow ${width}`);}
+assert.deepEqual(errors,[]);console.log(JSON.stringify({result:'PASS',calls,checks:['settings through UI','send through UI','refresh persistence','503 and regenerate','cancel','360/390/430/1280 no document overflow'],provider:'controlled mock, not real model',errors}));await b.close();

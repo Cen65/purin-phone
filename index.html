@@ -26,7 +26,7 @@
             var added = records[i].addedNodes;
             for (var j = 0; j < added.length; j++) kill(added[j]);
           }
-        }).observe(document.documentElement, { childNodes: true, subtree: true });
+        }).observe(document.documentElement, { childList: true, subtree: true });
       })();
     </script>
   </head>

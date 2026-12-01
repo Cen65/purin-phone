@@ -36,6 +36,7 @@ interface ChatState {
   setImageResult: (conversationId: string, messageId: string, imageId: string) => void;
   /** 会话为空时插入开场白（原子检查，防 StrictMode 双跑；已有消息则忽略） */
   ensureFirstMessage: (conversationId: string, content: string) => void;
+  restartAssistant: (conversationId: string, messageId: string) => void;
   clearConversation: (conversationId: string) => void;
 }
 
@@ -48,6 +49,11 @@ export const useChatStore = create<ChatState>()(
     (set) => ({
       messages: {},
       generating: {},
+      restartAssistant: (conversationId, messageId) => set((state) => ({
+        messages: { ...state.messages, [conversationId]: (state.messages[conversationId] ?? []).map(message =>
+          message.id === messageId ? { ...message, content: "", error: undefined, status: "streaming" as const } : message) },
+        generating: { ...state.generating, [conversationId]: true },
+      })),
       addUserMessage: (conversationId, content) => {
         const message: ChatMessage = {
           id: uid(),

@@ -73,7 +73,7 @@ function requireApi(): boolean {
   return false;
 }
 
-async function runAssistant(characterId: string): Promise<void> {
+async function runAssistant(characterId: string, retryId?: string): Promise<void> {
   const chat = useChatStore.getState();
   if (chat.generating[characterId]) return;
 
@@ -87,17 +87,20 @@ async function runAssistant(characterId: string): Promise<void> {
     return;
   }
 
+  const history = chat.messages[characterId] ?? [];
+  const context = retryId ? history.slice(0, history.findIndex(message => message.id === retryId)) : history;
   const messages = buildMessages({
     character,
     persona: settings.persona,
-    history: chat.messages[characterId] ?? [],
+    history: context,
     windowSize: settings.windowSize,
-    worldbook: worldbookContextFor([character.worldbookIds], chat.messages[characterId] ?? []),
+    worldbook: worldbookContextFor([character.worldbookIds], context),
   });
 
   const controller = new AbortController();
   controllers.set(characterId, controller);
-  const messageId = chat.startAssistant(characterId);
+  if (retryId) chat.restartAssistant(characterId, retryId);
+  const messageId = retryId ?? chat.startAssistant(characterId);
   try {
     const result = await provider.chat({
       baseUrl: settings.api.baseUrl,
@@ -147,6 +150,7 @@ export async function sendMessage(characterId: string, text: string): Promise<vo
   if (!content) return;
   if (!requireApi()) return;
   if (!resolveCharacter(characterId)) return;
+  if (useChatStore.getState().generating[characterId]) return;
 
   stopped.delete(characterId);
   useChatStore.getState().addUserMessage(characterId, content);
@@ -164,7 +168,7 @@ export async function sendMessage(characterId: string, text: string): Promise<vo
 }
 
 /** 单聊：调用生图接口，把结果落进 IndexedDB 并在会话里展示 */
-async function runImageGeneration(conversationId: string, prompt: string): Promise<void> {
+async function runImageGeneration(conversationId: string, prompt: string, retryId?: string): Promise<void> {
   const chat = useChatStore.getState();
   const settings = useSettingsStore.getState();
   if (!prompt) {
@@ -190,7 +194,8 @@ async function runImageGeneration(conversationId: string, prompt: string): Promi
 
   const controller = new AbortController();
   controllers.set(conversationId, controller);
-  const messageId = chat.startAssistant(conversationId, undefined, "image");
+  if (retryId) chat.restartAssistant(conversationId, retryId);
+  const messageId = retryId ?? chat.startAssistant(conversationId, undefined, "image");
   // content 存提示词，供 UI 展示与重试
   useChatStore.getState().appendDelta(conversationId, messageId, prompt);
   try {
@@ -224,11 +229,17 @@ async function runImageGeneration(conversationId: string, prompt: string): Promi
 }
 
 /** 以最近一条用户消息为输入，重新生成一条 AI 回复（单聊） */
-export async function regenerate(characterId: string): Promise<void> {
+export async function regenerate(characterId: string, retryId?: string): Promise<void> {
+  if (!requireApi() || useChatStore.getState().generating[characterId]) return;
   const history = useChatStore.getState().messages[characterId] ?? [];
+  if (retryId) {
+    const target = history.find(message => message.id === retryId);
+    if (!target || target.role !== "assistant" || target.status !== "error") return;
+    if (target.kind === "image") { await runImageGeneration(characterId, target.content, retryId); return; }
+  }
   const hasUserMessage = history.some((message) => message.role === "user");
   if (!hasUserMessage) return;
-  await runAssistant(characterId);
+  await runAssistant(characterId, retryId);
 }
 
 /** 群聊里一位角色发言（失败不打断后面的成员） */
