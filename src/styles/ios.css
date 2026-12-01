@@ -63,3 +63,10 @@ body { font-family: var(--beauty-font, system-ui), -apple-system, "PingFang SC",
 .social-photo { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
 .social-photo-empty { display: grid; place-items: center; background: var(--c-surface-2); color: var(--c-text-dim); font-size: 12px; }
 .social-compose .social-photo { max-width: 160px; }
+.chat-surface, .kakao-surface { display: flex; flex-direction: column; min-height: 0; height: 100%; }
+.chat-surface > *, .kakao-surface > .chat-room, .kakao-surface > .chat-list-page { flex: 1; min-height: 0; }
+.kakao-brand { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--c-border); background: var(--c-surface); }
+.kakao-brand strong { font-size: 17px; letter-spacing: -.5px; }
+.kakao-brand small { font-size: 10px; color: var(--c-text-dim); }
+.kakao-surface .chat-list-row { border-radius: 18px; margin: 5px 8px; width: calc(100% - 16px); background: var(--c-surface); border: 1px solid var(--c-border); }
+.kakao-surface .bubble { border-radius: 22px; }

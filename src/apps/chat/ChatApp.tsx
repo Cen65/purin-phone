@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import type { AppProps } from "../types";
 import { useChatStore, type ChatMessage } from "../../state/chatStore";
 import { useCharactersStore } from "../../state/charactersStore";
@@ -25,9 +25,19 @@ import type { Character } from "../../types";
  */
 
 const PAGE_SIZE = 60;
+const Channel = createContext("chat");
+function useChannelNavigation() {
+  const channel = useContext(Channel); const open = usePhoneStore(state => state.openApp);
+  return (app: string, params?: unknown) => open(app === "chat" ? channel : app, params);
+}
 
 export default function ChatApp(_props: AppProps) {
-  const params = usePhoneStore((s) => s.params["chat"]) as { characterId?: string; groupId?: string } | undefined;
+  const channel = _props.appId === "kakaotalk" ? "kakaotalk" : "chat";
+  return <Channel.Provider value={channel}><div className={channel === "kakaotalk" ? "kakao-surface" : "chat-surface"}>{channel === "kakaotalk" && <div className="kakao-brand"><strong>KakaoTalk</strong><small>与聊天共享同一会话和记忆</small></div>}<ChatRoot /></div></Channel.Provider>;
+}
+function ChatRoot() {
+  const channel = useContext(Channel);
+  const params = usePhoneStore((s) => s.params[channel]) as { characterId?: string; groupId?: string } | undefined;
   const characterId = params?.characterId;
   const groupId = params?.groupId;
   const character = useCharactersStore((s) => (characterId ? s.characters.find((c) => c.id === characterId) : undefined));
@@ -41,16 +51,17 @@ export default function ChatApp(_props: AppProps) {
 /* ---------------- 会话列表 ---------------- */
 
 function ConversationList() {
+  const channel = useContext(Channel);
   const characters = useCharactersStore((s) => s.characters);
   const groups = useGroupsStore((s) => s.groups);
   const messages = useChatStore((s) => s.messages);
-  const openApp = usePhoneStore((s) => s.openApp);
+  const openApp = useChannelNavigation();
   const [composing, setComposing] = useState(false);
 
   return (
     <div className="chat-list-page">
       <div className="chat-list-head">
-        <span>聊天</span>
+        <span>{channel === "kakaotalk" ? "Talks" : "聊天"}</span>
         <button type="button" className="link-btn" onClick={() => setComposing((v) => !v)}>
           {composing ? (
             "取消"
@@ -127,7 +138,7 @@ function ConversationList() {
 function GroupComposer({ onDone }: { onDone: () => void }) {
   const characters = useCharactersStore((s) => s.characters);
   const addGroup = useGroupsStore((s) => s.addGroup);
-  const openApp = usePhoneStore((s) => s.openApp);
+  const openApp = useChannelNavigation();
   const [name, setName] = useState("");
   const [selected, setSelected] = useState<string[]>([]);
   const [replyMode, setReplyMode] = useState<GroupReplyMode>("all");
@@ -280,7 +291,7 @@ function Bubble({
 /* ---------------- 单聊 ---------------- */
 
 function Conversation({ character }: { character: Character }) {
-  const openApp = usePhoneStore((s) => s.openApp);
+  const openApp = useChannelNavigation();
   const messages = useChatStore((s) => s.messages[character.id]) ?? [];
   const generating = useChatStore((s) => s.generating[character.id]) ?? false;
   const clearConversation = useChatStore((s) => s.clearConversation);
@@ -606,7 +617,7 @@ function Conversation({ character }: { character: Character }) {
 /* ---------------- 群聊 ---------------- */
 
 function GroupConversation({ group }: { group: Group }) {
-  const openApp = usePhoneStore((s) => s.openApp);
+  const openApp = useChannelNavigation();
   const characters = useCharactersStore((s) => s.characters);
   const updateGroup = useGroupsStore((s) => s.updateGroup);
   const conversationId = groupConversationId(group.id);

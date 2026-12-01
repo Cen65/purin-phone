@@ -265,6 +265,7 @@ interface TileDef {
 
 /** 内置 App 的磁贴渐变（亮→深 135°，粉系调和的柔和配色）；远程/未知 App 回退 emoji */
 const APP_TILES: Record<string, TileDef> = {
+  kakaotalk: { icon: "chat", from: "#fafafa", to: "#e5e7eb" },
   instagram: { icon: "image", from: "#fafafa", to: "#e5e7eb" },
   twitter: { icon: "x", from: "#fafafa", to: "#e5e7eb" },
   sms: { icon: "comment", from: "#f8f9fb", to: "#e8ebef" },

@@ -42,6 +42,7 @@ function isAbortError(error: unknown): boolean {
   }
   return false;
 }
+function chatSurface(): string { return usePhoneStore.getState().activeAppId === "kakaotalk" ? "kakaotalk" : "chat"; }
 
 function resolveCharacter(characterId: string): Character | undefined {
   return useCharactersStore.getState().characters.find((c) => c.id === characterId);
@@ -113,11 +114,11 @@ async function runAssistant(characterId: string, retryId?: string): Promise<void
     useChatStore.getState().finishAssistant(characterId, messageId);
     bus.emit("chat:reply-finished", { characterId, content: result.content });
     bus.emit("notify", {
-      appId: "chat",
+      appId: chatSurface(),
       title: character.name,
       body: result.content.slice(0, 60) || "回复完成",
     });
-    if (usePhoneStore.getState().activeAppId !== "chat") {
+    if (!["chat", "kakaotalk"].includes(usePhoneStore.getState().activeAppId ?? "")) {
       usePhoneStore.getState().bumpBadge("chat");
     }
     // 记忆自动巩固：后台检查，条件不满足直接返回（见 ai/memory.ts）
@@ -138,7 +139,7 @@ async function runAssistant(characterId: string, retryId?: string): Promise<void
     }
     const message = error instanceof Error ? error.message : String(error);
     useChatStore.getState().failAssistant(characterId, messageId, message);
-    bus.emit("notify", { appId: "chat", kind: "error", title: "回复失败", body: message.slice(0, 80) });
+    bus.emit("notify", { appId: chatSurface(), kind: "error", title: "回复失败", body: message.slice(0, 80) });
   } finally {
     controllers.delete(characterId);
     stopped.delete(characterId);
@@ -213,7 +214,7 @@ async function runImageGeneration(conversationId: string, prompt: string, retryI
     });
     const imageId = await saveImage(result.dataUrl);
     useChatStore.getState().setImageResult(conversationId, messageId, imageId);
-    bus.emit("notify", { appId: "chat", title: "图片已生成", body: prompt.slice(0, 60) });
+    bus.emit("notify", { appId: chatSurface(), title: "图片已生成", body: prompt.slice(0, 60) });
   } catch (error) {
     if (isAbortError(error)) {
       useChatStore.getState().finishAssistant(conversationId, messageId);
@@ -281,7 +282,7 @@ async function runGroupAssistant(group: Group, character: Character): Promise<vo
     });
     useChatStore.getState().finishAssistant(conversationId, messageId);
     bus.emit("chat:reply-finished", { characterId: character.id, content: result.content });
-    if (usePhoneStore.getState().activeAppId !== "chat") {
+    if (!["chat", "kakaotalk"].includes(usePhoneStore.getState().activeAppId ?? "")) {
       usePhoneStore.getState().bumpBadge("chat");
     }
   } catch (error) {
@@ -293,7 +294,7 @@ async function runGroupAssistant(group: Group, character: Character): Promise<vo
     useChatStore.getState().failAssistant(conversationId, messageId, message);
     // 单个成员失败不拦着其他人说话，但给个提示
     bus.emit("notify", {
-      appId: "chat",
+      appId: chatSurface(),
       kind: "error",
       title: `${character.name} 回复失败`,
       body: message.slice(0, 80),
