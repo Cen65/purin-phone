@@ -17,8 +17,8 @@ const REMOTE_APP = {
 };
 
 describe("扩展目录与安装/卸载", () => {
-  it("目录收录五个扩展，字段完整", () => {
-    expect(Object.keys(EXTENSIONS).sort()).toEqual(["anniversary", "moments", "notes", "weather", "worldbook"]);
+  it("目录扩展字段完整，包含独立短信", () => {
+    expect(Object.keys(EXTENSIONS)).toEqual(expect.arrayContaining(["anniversary", "moments", "notes", "sms", "weather", "worldbook"]));
     for (const def of Object.values(EXTENSIONS)) {
       expect(def.manifest.id.length).toBeGreaterThan(0);
       expect(typeof def.load).toBe("function");

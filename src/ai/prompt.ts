@@ -6,6 +6,7 @@ import type { CallLine } from "../state/callStore";
 import type { WorldbookContext } from "../core/worldbook";
 import { affectionStage } from "./affection";
 import { memoryTextFor } from "../core/character-memory";
+import { DAILY_SCOPE, useWorldEventsStore } from "../state/worldEventsStore";
 
 /**
  * Prompt 组装：角色设定 + 用户画像 + 滑动窗口历史 → LLM messages。
@@ -32,6 +33,8 @@ function characterLines(character: Character): string[] {
   if (memory) {
     lines.push(`你记得的长期记忆（你和用户之间发生过的事）：\n${memory}`);
   }
+  const sms = useWorldEventsStore.getState().read(DAILY_SCOPE).filter(event => event.type === "sms.message" && event.participantIds?.includes(character.id)).slice(-10);
+  if (sms.length) lines.push("你们已发生的短信（独立渠道的共同记忆）：\n" + sms.map(event => `${event.actorId === "me" ? "用户" : character.name}：${event.text.slice(0, 500)}`).join("\n"));
   if (character.impression?.trim()) {
     lines.push(
       `你对用户的印象（你眼中的 TA，让它自然体现在态度和亲疏里，不要复述出来）：\n${character.impression.trim()}`,

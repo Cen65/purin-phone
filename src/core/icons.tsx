@@ -265,6 +265,7 @@ interface TileDef {
 
 /** 内置 App 的磁贴渐变（亮→深 135°，粉系调和的柔和配色）；远程/未知 App 回退 emoji */
 const APP_TILES: Record<string, TileDef> = {
+  sms: { icon: "comment", from: "#f8f9fb", to: "#e8ebef" },
   chat: { icon: "chat", from: "#8aa8ff", to: "#5f7df2" },
   contacts: { icon: "contacts", from: "#7fdcc2", to: "#3fbd97" },
   notes: { icon: "notes", from: "#ffdd9a", to: "#f6ad55" },

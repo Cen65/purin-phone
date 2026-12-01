@@ -5,11 +5,14 @@ import { useSettingsStore, isApiReady } from "../state/settingsStore";
 import { useState } from "react";
 import { useDesktopStore, orderedAppIds } from "../state/desktopStore";
 import { WidgetBoard, WidgetManager } from "./DesktopWidgets";
+import { useSmsStore } from "../state/smsStore";
 
 /** 桌面：应用网格 + 底部 Dock。App 列表完全来自注册表。 */
 export function HomeScreen() {
   const openApp = usePhoneStore((s) => s.openApp);
-  const badges = usePhoneStore((s) => s.badges);
+  const savedBadges = usePhoneStore((s) => s.badges);
+  const smsUnread = useSmsStore(state => state.messages.filter(message => !message.read).length);
+  const badges = { ...savedBadges, sms: smsUnread };
   const api = useSettingsStore((s) => s.api);
 
   const [managing, setManaging] = useState(false);

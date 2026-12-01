@@ -8,10 +8,12 @@ export interface FullBackup { type: "purin.backup"; version: 2; createdAt: numbe
 function validateState(key: string, value: unknown): void {
   if (!key.startsWith("purin.") || key === "purin.seed.v2") return;
   const fields: Record<string, string> = { "purin.characters": "characters", "purin.groups": "groups", "purin.worldbooks": "books", "purin.moments": "moments", "purin.notes": "notes", "purin.memory-facts": "facts", "purin.world-events": "events", "purin.apps": "installed" };
+  fields["purin.sms"] = "messages";
   if (!(key in fields) && key !== "purin.settings" && key !== "purin.chat") return;
   if (!value || typeof value !== "object" || !("state" in value) || !value.state || typeof value.state !== "object" || Array.isArray(value.state)) throw new Error(`数据项 ${key} 缺少有效状态`);
   const state = value.state as Record<string, unknown>;
   if (fields[key] && !Array.isArray(state[fields[key]])) throw new Error(`数据项 ${key} 列表损坏`);
+  if (key === "purin.sms" && (state.messages as Record<string, unknown>[]).some(message => !message || ["id", "characterId", "text"].some(field => typeof message[field] !== "string") || !["in", "out"].includes(String(message.direction)) || !Number.isFinite(message.at) || typeof message.read !== "boolean")) throw new Error("短信数据损坏");
   if (key === "purin.settings") {
     const api = state.api as Record<string, unknown> | undefined;
     if (!api || ["baseUrl", "model", "provider"].some(field => typeof api[field] !== "string")) throw new Error("模型设置损坏");
