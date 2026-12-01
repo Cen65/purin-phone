@@ -11,6 +11,7 @@ export interface WorldEvent extends WorldScope {
   sourceId: string;
   type: WorldEventType;
   actorId: string;
+  participantIds?: string[];
   text: string;
   occurredAt: number;
   recordedAt: number;

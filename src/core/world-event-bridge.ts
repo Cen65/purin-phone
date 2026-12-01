@@ -16,6 +16,7 @@ export function startWorldEventBridge(): () => void {
         if (old.get(message.id)?.status === "done") continue;
         useWorldEventsStore.getState().record({ ...DAILY_SCOPE, type: "chat.message", sourceId: message.id,
           actorId: message.role === "user" ? "me" : message.speakerId ?? conversationId,
+          participantIds: [conversationId, ...(message.speakerId ? [message.speakerId] : [])],
           text: message.content, occurredAt: message.createdAt });
       }
     }

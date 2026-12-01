@@ -205,6 +205,7 @@ function CharacterEditor({ characterId, onDone }: { characterId: string | null; 
     if (!draft.name.trim()) return;
     const cleaned: CharacterDraft = {
       ...draft,
+      memoryFactId: draft.memory !== character?.memory ? undefined : character?.memoryFactId,
       memory: draft.memory?.trim() || undefined,
       firstMessage: draft.firstMessage?.trim() || undefined,
       exampleDialogue: draft.exampleDialogue?.trim() || undefined,

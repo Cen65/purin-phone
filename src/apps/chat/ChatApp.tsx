@@ -7,6 +7,7 @@ import { usePhoneStore } from "../../state/phoneStore";
 import { useSettingsStore, isApiReady } from "../../state/settingsStore";
 import { sendMessage, sendGroupMessage, regenerate, stopGeneration } from "../../ai/chatRunner";
 import { mergeMemory } from "../../ai/memory";
+import { saveCharacterMemory } from "../../core/character-memory";
 import { mergeImpression } from "../../ai/impression";
 import { renderMarkdown } from "../../core/md";
 import { downloadTextFile } from "../../core/download";
@@ -542,11 +543,7 @@ function Conversation({ character }: { character: Character }) {
                 className="primary"
                 disabled={!memoryDraft.trim()}
                 onClick={() => {
-                  updateCharacter(character.id, {
-                    memory: memoryDraft.trim(),
-                    // 手动保存也推进游标，避免自动巩固马上把同一段对话再滚一遍
-                    memoryCursor: messages[messages.length - 1]?.id,
-                  });
+                  saveCharacterMemory(character.id, memoryDraft, messages[messages.length - 1]?.id);
                   setMemoryDraft(null);
                   bus.emit("notify", { title: "记忆已更新", body: `${character.name} 会记得这些事` });
                 }}

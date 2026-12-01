@@ -5,6 +5,7 @@ import type { ChatMessage } from "../state/chatStore";
 import type { CallLine } from "../state/callStore";
 import type { WorldbookContext } from "../core/worldbook";
 import { affectionStage } from "./affection";
+import { memoryTextFor } from "../core/character-memory";
 
 /**
  * Prompt 组装：角色设定 + 用户画像 + 滑动窗口历史 → LLM messages。
@@ -27,8 +28,9 @@ function characterLines(character: Character): string[] {
   const lines: string[] = [];
   if (character.tagline.trim()) lines.push(`角色简介：${character.tagline.trim()}`);
   if (character.systemPrompt.trim()) lines.push(`角色设定：\n${character.systemPrompt.trim()}`);
-  if (character.memory?.trim()) {
-    lines.push(`你记得的长期记忆（你和用户之间发生过的事）：\n${character.memory.trim()}`);
+  const memory = memoryTextFor(character);
+  if (memory) {
+    lines.push(`你记得的长期记忆（你和用户之间发生过的事）：\n${memory}`);
   }
   if (character.impression?.trim()) {
     lines.push(

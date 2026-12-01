@@ -131,6 +131,17 @@ describe("messagesAfterCursor 游标", () => {
 });
 
 describe("maybeAutoConsolidate 自动巩固", () => {
+  it("总结等待期间用户修正记忆，不用迟到的摘要覆盖修正", async () => {
+    let release!: (result: ChatResult) => void;
+    registerProvider({ ...baseProvider, chat: async () => new Promise<ChatResult>(resolve => { release = resolve; }) });
+    useCharactersStore.setState({ characters: [{ ...manualCharacter, id: "race-correction", memory: "原记忆" }] });
+    useChatStore.setState({ messages: { "race-correction": seedMessages(AUTO_MEMORY_THRESHOLD) } });
+    const pending = maybeAutoConsolidate("race-correction");
+    useCharactersStore.getState().updateCharacter("race-correction", { memory: "用户已经纠正" });
+    release({ content: "迟到的旧摘要" });
+    await pending;
+    expect(useCharactersStore.getState().characters[0].memory).toBe("用户已经纠正");
+  });
   // 模块级冷却（AUTO_MEMORY_COOLDOWN_MS）按角色 id 记账，各用例用独立 id 互不串扰。
   const alice = (id: string, extra?: Partial<Character>): Character => ({
     id,

@@ -11,6 +11,7 @@ import { speak, ttsSupported } from "../../core/tts";
 import { useProactiveStore } from "../../state/proactiveStore";
 import { Section, Field } from "../ui";
 import { WorldJournal } from "./WorldJournal";
+import { MemoryPanel } from "./MemoryPanel";
 
 /**
  * 设置 App：AI 服务（含服务商预设）、聊天、外观、用户画像。
@@ -134,6 +135,7 @@ export default function SettingsApp(_props: AppProps) {
   return (
     <div className="settings">
       <WorldJournal />
+      <MemoryPanel />
       <Section title="AI 服务">
         <Field label="常用服务商" hint="点一下自动填 Base URL 和推荐模型，Key 还是要自己填">
           <div className="preset-row">

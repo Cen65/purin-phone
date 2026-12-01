@@ -6,6 +6,7 @@ import { chatOnce } from "./creative";
 import { useSettingsStore, isApiReady } from "../state/settingsStore";
 import { useCharactersStore } from "../state/charactersStore";
 import { useChatStore } from "../state/chatStore";
+import { saveCharacterMemory, memoryTextFor } from "../core/character-memory";
 
 /**
  * 记忆自动化（P3）：把最近对话里值得长期记住的事，合并进角色的 memory。
@@ -27,9 +28,10 @@ export function buildMemoryMessages(input: MemoryInput): LLMMessage[] {
   const { character, persona, history } = input;
   const me = persona.nickname.trim() || "我";
   const transcript = history
+    .filter(message => message.status === "done")
     .slice(-MEMORY_WINDOW)
-    .map((message) => `${message.role === "user" ? me : character.name}：${message.content}`)
-    .join("\n");
+    .map((message) => `${message.role === "user" ? me : character.name}：${message.content.slice(0, 1000)}`)
+    .join("\n").slice(-12000);
 
   const system = [
     "你是角色的记忆管理器。把「最近对话」里值得长期记住的信息，合并进「现有记忆」，输出合并后的完整记忆文本。",
@@ -39,7 +41,7 @@ export function buildMemoryMessages(input: MemoryInput): LLMMessage[] {
   ].join("\n");
   const user = [
     `角色名：${character.name}`,
-    `现有记忆（可能为空，合并时尽量保留其中仍然有效的条目）：\n${character.memory?.trim() || "（空）"}`,
+    `现有记忆（可能为空，合并时尽量保留其中仍然有效的条目）：\n${memoryTextFor(character) || "（空）"}`,
     `最近对话：\n${transcript || "（空）"}`,
     "请输出合并后的记忆。",
   ].join("\n\n");
@@ -117,22 +119,23 @@ export async function maybeAutoConsolidate(characterId: string): Promise<void> {
 
   const messages = useChatStore.getState().messages[characterId] ?? [];
   const segment = messagesAfterCursor(messages, character.memoryCursor)
-    .filter((message) => message.content.trim().length > 0);
+    .filter((message) => message.status === "done" && message.content.trim().length > 0);
   if (segment.length < AUTO_MEMORY_THRESHOLD) return;
   const lastId = messages[messages.length - 1]?.id;
 
   inflight.add(characterId);
   lastAttempt.set(characterId, Date.now());
+  const baseMemory = memoryTextFor(character);
   try {
     const merged = await chatOnce(
       buildMemoryMessages({ character, persona: settings.persona, history: segment }),
     );
     const capped = capMemory(merged);
     if (capped && lastId) {
-      useCharactersStore.getState().updateCharacter(characterId, {
-        memory: capped,
-        memoryCursor: lastId,
-      });
+      const current = useCharactersStore.getState().characters.find(item => item.id === characterId);
+      if (current && memoryTextFor(current) === baseMemory && current.memoryCursor === character.memoryCursor) {
+        saveCharacterMemory(characterId, capped, lastId);
+      }
     }
   } catch (error) {
     console.warn("[memory] 自动巩固失败，稍后会再试", error);
