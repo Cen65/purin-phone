@@ -1,6 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { useChatStore } from "./chatStore";
 import { usePhoneStore } from "./phoneStore";
+import { safeLocalStorage } from "../core/storage";
+
+it("刷新后把未结束的流式消息转成可重试错误并保留半截文字", async () => {
+  safeLocalStorage.setItem("purin.chat", JSON.stringify({ version: 1, state: { messages: { interrupted: [
+    { id: "partial", role: "assistant", content: "已经生成的文字", status: "streaming", createdAt: 1 },
+  ] } } }));
+  await useChatStore.persist.rehydrate();
+  expect(useChatStore.getState().messages.interrupted[0]).toMatchObject({ id: "partial", content: "已经生成的文字", status: "error" });
+  expect(useChatStore.getState().messages.interrupted[0].error).toContain("刷新");
+  expect(useChatStore.getState().generating.interrupted).toBe(false);
+});
 
 describe("chatStore 流式生命周期", () => {
   it("addUser → startAssistant → appendDelta → finishAssistant", () => {

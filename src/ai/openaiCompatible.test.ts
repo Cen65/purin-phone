@@ -19,6 +19,12 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+it.each([false, true])("空回复给出可恢复错误（SSE=%s）", async (streaming) => {
+  vi.stubGlobal("fetch", vi.fn(async () => streaming ? sseResponse(["data: [DONE]\n\n"]) :
+    new Response(JSON.stringify({ choices: [{ message: { content: "" } }] }), { headers: { "content-type": "application/json" } })));
+  await expect(openaiCompatibleProvider.chat({ baseUrl: "https://qa.invalid/v1", apiKey: "qa", model: "qa", messages: [] })).rejects.toThrow("未返回文字回复");
+});
+
 describe("buildUrl", () => {
   it("去掉末尾斜杠后拼接路径", () => {
     expect(buildUrl("https://api.example.com/v1/", "/chat/completions")).toBe(

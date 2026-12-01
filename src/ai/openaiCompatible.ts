@@ -125,6 +125,7 @@ export const openaiCompatibleProvider: LLMProvider = {
         choices?: Array<{ message?: { content?: string } }>;
       };
       const content = data.choices?.[0]?.message?.content ?? "";
+      if (typeof content !== "string" || !content.trim()) throw new Error("服务未返回文字回复，请检查模型或重新生成。");
       onDelta?.(content);
       return { content };
     }
@@ -138,6 +139,7 @@ export const openaiCompatibleProvider: LLMProvider = {
         onDelta?.(delta);
       }
     });
+    if (!content.trim()) throw new Error("服务未返回文字回复，请检查模型或重新生成。");
     return { content };
   },
 

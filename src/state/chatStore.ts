@@ -159,6 +159,17 @@ export const useChatStore = create<ChatState>()(
       version: 1,
       storage: createJSONStorage(() => safeLocalStorage),
       partialize: (state) => ({ messages: state.messages }),
+      onRehydrateStorage: () => (state) => {
+        if (!state) return;
+        // A network request cannot survive a reload. Keep partial text and offer retry.
+        for (const [conversationId, messages] of Object.entries(state.messages)) {
+          for (const message of messages) {
+            if (message.status === "streaming") {
+              state.failAssistant(conversationId, message.id, "回复因页面刷新而中断，可重新生成。");
+            }
+          }
+        }
+      },
     },
   ),
 );
