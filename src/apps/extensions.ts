@@ -23,6 +23,11 @@ export interface ExtensionDef {
 }
 
 export const EXTENSIONS: Record<string, ExtensionDef> = {
+  twitter: {
+    manifest: { id: "twitter", name: "推特", icon: "X", version: "0.1.0", description: "角色的公开时间线", category: "social", order: 23 },
+    blurb: "发布、回复、关注和转发，记录同一世界的日常。",
+    load: () => import("./social/SocialApp"),
+  },
   sms: {
     manifest: { id: "sms", name: "短信", icon: "✉", version: "0.1.0", description: "独立短信与共同记忆", category: "social", order: 22 },
     blurb: "角色短信、未读收件箱，与聊天共享已发生的共同事件。",

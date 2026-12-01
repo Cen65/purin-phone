@@ -9,6 +9,7 @@ function validateState(key: string, value: unknown): void {
   if (!key.startsWith("purin.") || key === "purin.seed.v2") return;
   const fields: Record<string, string> = { "purin.characters": "characters", "purin.groups": "groups", "purin.worldbooks": "books", "purin.moments": "moments", "purin.notes": "notes", "purin.memory-facts": "facts", "purin.world-events": "events", "purin.apps": "installed" };
   fields["purin.sms"] = "messages";
+  fields["purin.social"] = "posts";
   if (!(key in fields) && key !== "purin.settings" && key !== "purin.chat") return;
   if (!value || typeof value !== "object" || !("state" in value) || !value.state || typeof value.state !== "object" || Array.isArray(value.state)) throw new Error(`数据项 ${key} 缺少有效状态`);
   const state = value.state as Record<string, unknown>;

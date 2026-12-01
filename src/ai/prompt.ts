@@ -25,17 +25,17 @@ export interface PromptInput {
 }
 
 /** 角色公共段：简介 / 设定 / 记忆 / 对话示例（各 builder 共用） */
-function characterLines(character: Character): string[] {
+function characterLines(character: Character, includePrivate = true): string[] {
   const lines: string[] = [];
   if (character.tagline.trim()) lines.push(`角色简介：${character.tagline.trim()}`);
   if (character.systemPrompt.trim()) lines.push(`角色设定：\n${character.systemPrompt.trim()}`);
-  const memory = memoryTextFor(character);
+  const memory = includePrivate ? memoryTextFor(character) : "";
   if (memory) {
     lines.push(`你记得的长期记忆（你和用户之间发生过的事）：\n${memory}`);
   }
-  const sms = useWorldEventsStore.getState().read(DAILY_SCOPE).filter(event => event.type === "sms.message" && event.participantIds?.includes(character.id)).slice(-10);
+  const sms = includePrivate ? useWorldEventsStore.getState().read(DAILY_SCOPE).filter(event => event.type === "sms.message" && event.participantIds?.includes(character.id)).slice(-10) : [];
   if (sms.length) lines.push("你们已发生的短信（独立渠道的共同记忆）：\n" + sms.map(event => `${event.actorId === "me" ? "用户" : character.name}：${event.text.slice(0, 500)}`).join("\n"));
-  if (character.impression?.trim()) {
+  if (includePrivate && character.impression?.trim()) {
     lines.push(
       `你对用户的印象（你眼中的 TA，让它自然体现在态度和亲疏里，不要复述出来）：\n${character.impression.trim()}`,
     );
@@ -89,10 +89,11 @@ export function buildSystemPrompt(
   character: Character,
   persona: PersonaSettings,
   worldbookSystem?: string,
+  includePrivate = true,
 ): string {
   const lines: string[] = [
     `你正在一部虚拟手机里扮演「${character.name}」，通过聊天软件与用户对话。`,
-    ...characterLines(character),
+    ...characterLines(character, includePrivate),
   ];
   if (worldbookSystem?.trim()) lines.push(`世界书设定（背景知识，自然融入即可，不要复述）：\n${worldbookSystem.trim()}`);
   lines.push(`用户昵称：${persona.nickname.trim() || "用户"}`);
