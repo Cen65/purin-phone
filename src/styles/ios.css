@@ -57,3 +57,9 @@ body { font-family: var(--beauty-font, system-ui), -apple-system, "PingFang SC",
 .social-author { font-weight: 650; color: var(--c-text); background: transparent; min-height: 44px; padding: 0; }
 .social-parent { background: var(--c-surface-2); border-radius: 8px; padding: 8px; max-height: 80px; overflow-y: auto; }
 .sms-app button { min-height: 44px; margin: 4px; }
+.social-gallery { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.social-grid-card { background: var(--c-surface); color: var(--c-text); border-radius: 14px; border: 1px solid var(--c-border); padding: 0 0 10px; overflow: hidden; text-align: left; }
+.social-grid-card > span, .social-grid-card > small { display: block; padding: 5px 10px 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.social-photo { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.social-photo-empty { display: grid; place-items: center; background: var(--c-surface-2); color: var(--c-text-dim); font-size: 12px; }
+.social-compose .social-photo { max-width: 160px; }

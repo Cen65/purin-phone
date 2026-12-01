@@ -1,0 +1,3 @@
+import { expect, it } from 'vitest';
+import { useSocialStore } from './socialStore';
+it('Instagram has independent timeline, follow state and image references, cannot reply across platforms',()=>{useSocialStore.setState({posts:[],following:{}});const store=useSocialStore.getState();const ig=store.publish('instagram','me','我','照片',undefined,'image-1');store.publish('twitter','me','我','推文');store.follow('instagram','a');expect(useSocialStore.getState().following.twitter).toBeUndefined();expect(ig.imageId).toBe('image-1');expect(()=>store.publish('twitter','a','甲','跨平台回复',ig.id)).toThrow();store.remove(ig.id);expect(useSocialStore.getState().posts.map(p=>p.platform)).toEqual(['twitter']);});

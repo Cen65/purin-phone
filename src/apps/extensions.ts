@@ -23,6 +23,11 @@ export interface ExtensionDef {
 }
 
 export const EXTENSIONS: Record<string, ExtensionDef> = {
+  instagram: {
+    manifest: { id: "instagram", name: "Instagram", icon: "▣", version: "0.1.0", description: "角色图文相册", category: "social", order: 24 },
+    blurb: "可选的图文网格、评论与个人相册，图片本地保存。",
+    load: () => import("./social/SocialApp"),
+  },
   twitter: {
     manifest: { id: "twitter", name: "推特", icon: "X", version: "0.1.0", description: "角色的公开时间线", category: "social", order: 23 },
     blurb: "发布、回复、关注和转发，记录同一世界的日常。",
