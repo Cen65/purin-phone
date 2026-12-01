@@ -38,7 +38,7 @@ async function bootstrap(): Promise<void> {
 
   // 3. 应用已保存的主题，并跟随设置变化
   applyTheme(useSettingsStore.getState().themeId);
-  useSettingsStore.subscribe((state) => applyTheme(state.themeId));
+  useSettingsStore.subscribe((state, previous) => { if (state.themeId !== previous.themeId) applyTheme(state.themeId); });
 
   // 4. 系统事件接线：notify → 通知中心收件箱（P2）
   bus.on("notify", (event) => {

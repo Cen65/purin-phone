@@ -6,6 +6,7 @@ import { NotificationHost } from "./NotificationHost";
 import { LockScreen } from "./LockScreen";
 import { CallHost } from "./CallHost";
 import { usePhoneStore } from "../state/phoneStore";
+import { BeautyRuntime } from "./BeautyRuntime";
 
 /**
  * 手机壳：设备外框 + 状态栏 + 桌面/App 宿主 + 导航条 + 通知层 + 通话层 + 锁屏。
@@ -16,6 +17,7 @@ export function PhoneShell() {
   const locked = usePhoneStore((s) => s.locked);
   return (
     <div className="phone-frame">
+      <BeautyRuntime />
       <StatusBar />
       <div className="phone-content">{activeAppId ? <AppHost /> : <HomeScreen />}</div>
       {activeAppId && <NavBar />}

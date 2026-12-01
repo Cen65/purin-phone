@@ -3,7 +3,8 @@
  * + App 渐变磁贴（iOS 式圆角方块，替代各平台渲染不一致的 emoji 图标）。
  * 远程/未知 App 没有磁贴定义时回退 emoji。
  */
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { useBeautyStore } from "../state/beautyStore";
 
 export type IconName =
   | "chat"
@@ -276,6 +277,8 @@ const APP_TILES: Record<string, TileDef> = {
 };
 
 export function AppTileIcon({ appId, emoji, size = 56 }: { appId: string; emoji: string; size?: number }) {
+  const custom = useBeautyStore(state => state.active?.icons && Object.hasOwn(state.active.icons, appId) ? state.active.icons[appId] : undefined);const [failed, setFailed] = useState<string>();
+  if (custom && custom !== failed) return <span className="app-tile" style={{ width: size, height: size }}><img className="beauty-app-icon" src={custom} alt="" onError={() => setFailed(custom)} /></span>;
   const tile = APP_TILES[appId];
   if (!tile) {
     return (
