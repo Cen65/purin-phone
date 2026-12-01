@@ -23,4 +23,18 @@ await p.getByRole('button',{name:'重新生成',exact:true}).waitFor();mode='ok'
 await p.getByRole('button',{name:'重新生成',exact:true}).waitFor({state:'hidden'});
 mode='slow';await p.getByPlaceholder(/发消息给/).fill('停止检查');await p.getByRole('button',{name:'发送',exact:true}).click();await p.getByRole('button',{name:'停止',exact:true}).click();await p.getByPlaceholder(/发消息给/).waitFor();
 for(const width of [360,390,430,1280]) {await p.setViewportSize({width,height:844});await p.screenshot({path:`.qa-artifacts/t00-chat-${width}.png`});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`overflow ${width}`);}
+await p.goto(base+'/#/app/contacts');
+await p.getByRole('button',{name:'新建角色',exact:true}).click();
+await p.getByPlaceholder('角色名字').fill('验收角色');
+await p.getByRole('button',{name:'保存',exact:true}).click();
+await p.reload();await p.getByText('验收角色',{exact:true}).waitFor();
+await p.goto(base+'/#/app/worldbook');
+await p.getByRole('button',{name:'＋ 新建世界书',exact:true}).click();
+await p.getByRole('textbox',{name:'世界书名称'}).fill('验收世界书');
+await p.goto(base+'/#/app/store');
+p.on('dialog',dialog=>dialog.accept());
+const row=()=>p.locator('.store-row').filter({hasText:'世界书'});
+await row().getByRole('button',{name:'卸载',exact:true}).click();
+await row().getByRole('button',{name:'安装',exact:true}).click();
+await p.goto(base+'/#/app/worldbook');await p.getByText('验收世界书',{exact:true}).waitFor();
 assert.deepEqual(errors,[]);console.log(JSON.stringify({result:'PASS',calls,checks:['settings through UI','send through UI','refresh persistence','503 and regenerate','cancel','360/390/430/1280 no document overflow'],provider:'controlled mock, not real model',errors}));await b.close();
