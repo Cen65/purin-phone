@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { validateWorldbookEntry } from "../../core/worldbook-validation";
 import type { AppProps } from "../types";
 import {
   useWorldbookStore,
@@ -340,13 +341,16 @@ function EntryEditor({
 }) {
   const [draft, setDraft] = useState<EntryDraft>({ ...initial, keys: [...initial.keys] });
   const [keysText, setKeysText] = useState(initial.keys.join(", "));
+  const keys = keysText.split(/[,，、]/).map(key => key.trim()).filter(Boolean);
+  const validation = validateWorldbookEntry({ ...draft, keys });
 
   const save = () => {
-    if (!draft.title.trim() || !draft.content.trim()) return;
+    if (validation) return;
     onSave({
       ...draft,
       title: draft.title.trim(),
-      keys: keysText.split(/[,，、]/).map((k) => k.trim()).filter(Boolean),
+      keys,
+      priority: Math.max(-100, Math.min(100, Math.round(draft.priority))),
     });
   };
 
@@ -418,7 +422,8 @@ function EntryEditor({
         />
       </label>
       <div className="editor-actions">
-        <button type="button" className="primary" onClick={save} disabled={!draft.title.trim() || !draft.content.trim()}>
+        {validation && <p role="alert" className="field-hint">{validation}</p>}
+        <button type="button" className="primary" onClick={save} disabled={!!validation}>
           保存条目
         </button>
         <button type="button" className="secondary" onClick={onCancel}>
