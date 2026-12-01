@@ -12,7 +12,7 @@ export function HomeScreen() {
   const openApp = usePhoneStore((s) => s.openApp);
   const savedBadges = usePhoneStore((s) => s.badges);
   const smsUnread = useSmsStore(state => state.messages.filter(message => !message.read).length);
-  const badges = { ...savedBadges, sms: smsUnread };
+  const badges: Record<string, number> = { ...savedBadges, sms: smsUnread };
   const api = useSettingsStore((s) => s.api);
 
   const [managing, setManaging] = useState(false);
