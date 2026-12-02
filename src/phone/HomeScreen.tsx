@@ -53,7 +53,8 @@ export function HomeScreen() {
           <button type="button" aria-label={`${dockIds.includes(app.id) ? "移出Dock" : "加入Dock"}${app.name}`} disabled={!dockIds.includes(app.id) && dockIds.length >= 4} onClick={() => desktop.toggleDock(app.id, apps.map(item => item.id))}>{dockIds.includes(app.id) ? "移出 Dock" : "加入 Dock"}</button></div>
         </article>)}
       </section> : <>
-      <WidgetBoard />
+      <div className="home-pages" aria-label="桌面内容">
+      <WidgetBoard onConfigure={() => setWidgetsEditing(true)} />
       <div className="home-grid">
         {gridApps.map((app) => (
           <button
@@ -73,6 +74,7 @@ export function HomeScreen() {
         ))}
       </div>
       {pageCount > 1 && <nav className="desktop-pages" aria-label="桌面分页"><button type="button" aria-label="上一页桌面" disabled={activePage === 0} onClick={() => setPage(activePage - 1)}>上一页</button><span>{activePage + 1} / {pageCount}</span><button type="button" aria-label="下一页桌面" disabled={activePage === pageCount - 1} onClick={() => setPage(activePage + 1)}>下一页</button></nav>}
+      </div>
       <div className="home-dock">
         {dockApps.map((app) => (
           <button

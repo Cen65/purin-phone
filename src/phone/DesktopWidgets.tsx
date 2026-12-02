@@ -1,3 +1,4 @@
+import { Icon } from "../core/icons";
 import { useEffect, useState } from "react";
 import { useWidgetsStore } from "../state/widgetsStore";
 import { useCharactersStore } from "../state/charactersStore";
@@ -5,22 +6,22 @@ import { AvatarView } from "../core/avatars";
 import { calendarDayDifference, WIDGET_SIZES, type DesktopWidget, type WidgetKind, type WidgetSize } from "../core/widget-layout";
 
 const names: Record<WidgetKind, string> = { clock: "时钟", calendar: "日历", profile: "角色卡", anniversary: "纪念日" };
-export function WidgetBoard() {
+export function WidgetBoard({ onConfigure }: { onConfigure?: () => void } = {}) {
   const widgets = useWidgetsStore(state => state.widgets);const [now, setNow] = useState(new Date());
   useEffect(() => { const timer = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(timer); }, []);
   if (!widgets.length) return null;
   return <section className="widget-board" aria-label="桌面小组件">{widgets.map(widget => <article key={widget.id} className={`desktop-widget widget-${widget.kind}`} aria-label={`${names[widget.kind]}小组件`}
     style={{ gridColumn: `${widget.col + 1} / span ${WIDGET_SIZES[widget.size].width}`, gridRow: `${widget.row + 1} / span ${WIDGET_SIZES[widget.size].height}` }}>
-    <WidgetContent widget={widget} now={now} />
+    <WidgetContent widget={widget} now={now} onConfigure={onConfigure} />
   </article>)}</section>;
 }
-function WidgetContent({ widget, now }: { widget: DesktopWidget; now: Date }) {
+function WidgetContent({ widget, now, onConfigure }: { widget: DesktopWidget; now: Date; onConfigure?: () => void }) {
   const character = useCharactersStore(state => state.characters.find(item => item.id === widget.characterId));
   if (widget.kind === "clock") return <><strong className="widget-number">{now.toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit", hour12: false })}</strong><small>{now.toLocaleDateString("zh-CN", { month: "long", day: "numeric", weekday: "short" })}</small></>;
-  if (widget.kind === "profile") return character ? <><AvatarView avatar={character.avatar} size={widget.size === "medium" ? 40 : 28} /><strong>{character.name}</strong>{widget.size === "medium" && <small>{character.tagline || "每一天，都想与你分享。"}</small>}</> : <small>在小组件管理中选择角色</small>;
+  if (widget.kind === "profile") return character ? <><AvatarView avatar={character.avatar} size={widget.size === "medium" ? 40 : 28} /><strong>{character.name}</strong>{widget.size === "medium" && <small>{character.tagline || "每一天，都想与你分享。"}</small>}</> : <><Icon name="contacts" size={28} /><strong>角色卡</strong><small>还没有选择角色</small>{onConfigure && <button type="button" onClick={onConfigure}>选择角色</button>}</>;
   if (widget.kind === "anniversary") { const days = calendarDayDifference(widget.date ?? "", now);return <><small>{widget.title || "纪念日"}</small><strong className="widget-number">{days === null ? "选择日期" : days < 0 ? `还有 ${-days} 天` : `${days + 1} 天`}</strong></>; }
   const days = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();const offset = (new Date(now.getFullYear(), now.getMonth(), 1).getDay() + 6) % 7;
-  return <><strong>{now.getFullYear()}年 {now.getMonth() + 1}月</strong>{widget.size === "medium" ? <div className="widget-calendar">{["一", "二", "三", "四", "五", "六", "日"].map(day => <small key={day}>{day}</small>)}{Array.from({ length: offset }, (_, i) => <span key={`empty-${i}`} />)}{Array.from({ length: days }, (_, i) => <span key={i} data-today={i + 1 === now.getDate()}>{i + 1}</span>)}</div> : <span className="widget-number">{now.getDate()} 日</span>}</>;
+  return <><strong>{now.getFullYear()}年 {now.getMonth() + 1}月</strong>{widget.size === "medium" ? <div className="widget-calendar-grid">{["一", "二", "三", "四", "五", "六", "日"].map(day => <small key={day}>{day}</small>)}{Array.from({ length: offset }, (_, i) => <span key={`empty-${i}`} />)}{Array.from({ length: days }, (_, i) => <span key={i} data-today={i + 1 === now.getDate()}>{i + 1}</span>)}</div> : <span className="widget-number">{now.getDate()} 日</span>}</>;
 }
 
 export function WidgetManager() {

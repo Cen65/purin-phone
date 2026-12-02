@@ -104,9 +104,9 @@ export const EXTENSIONS: Record<string, ExtensionDef> = {
     load: () => import("./social/SocialApp"),
   },
   twitter: {
-    manifest: { id: "twitter", name: "推特", icon: "X", version: "0.1.0", description: "角色的公开时间线", category: "social", order: 23 },
+    manifest: { id: "twitter", name: "推特", chrome: "fullscreen", icon: "X", version: "0.1.0", description: "角色的公开时间线", category: "social", order: 23 },
     blurb: "发布、回复、关注和转发，记录同一世界的日常。",
-    load: () => import("./social/SocialApp"),
+    load: () => import("./social/TwitterApp"),
   },
   sms: {
     manifest: { id: "sms", name: "短信", icon: "✉", version: "0.1.0", description: "独立短信与共同记忆", category: "social", order: 22 },

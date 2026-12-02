@@ -30,7 +30,7 @@ export function NotificationHost() {
         body: event.body,
         kind: event.kind ?? "info",
       };
-      setToasts((current) => [...current.slice(-2), toast]);
+      setToasts([toast]);
       window.setTimeout(() => {
         setToasts((current) => current.filter((item) => item.id !== toast.id));
       }, TOAST_MS);
