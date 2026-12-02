@@ -44,7 +44,7 @@ export const EXTENSIONS: Record<string, ExtensionDef> = {
     load: () => import("./music/MusicApp"),
   },
   story: {
-    manifest: { id: "story", name: "主线剧情", icon: "▤", version: "0.1.0", description: "剧情编辑、存档与分支", category: "game", order: 36 },
+    manifest: { id: "story", chrome: "fullscreen", name: "主线剧情", icon: "▤", version: "0.1.0", description: "剧情编辑、存档与分支", category: "game", order: 36 },
     blurb: "创建场景选择、绑定世界书，保存进度并探索不同分支。",
     load: () => import("./story/StoryApp"),
   },

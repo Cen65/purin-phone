@@ -1,0 +1,67 @@
+.story-app { height: 100%; min-height: 0; display: flex; flex-direction: column; background: #f8f6f2; color: #3c3732; }
+.story-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; min-height: 58px; flex-shrink: 0; }
+.story-nav button { color: #9c8e7b; font-size: 13px; display: flex; align-items: center; gap: 3px; }
+.story-nav strong { font-size: 16px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.story-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 20px 30px; }
+.story-library-title { font: 28px/1.7 Georgia,'Songti SC',serif; margin: 10px 0 24px; }
+.story-search { display: flex; gap: 9px; align-items: center; padding: 0 12px; background: #ece7df; color: #aaa092; border-radius: 11px; }
+.story-search input { background: transparent; border: none; font-size: 13px; height: 39px; }
+.story-tabs { display: flex; gap: 30px; margin: 14px 0 24px; border-bottom: 1px solid #e7e0d5; }
+.story-tabs button { padding: 14px 0; color: #b4a895; font-size: 14px; }
+.story-tabs [aria-pressed=true] { border-bottom: 2px solid #a69276; color: #655849; }
+.story-books { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 18px; }
+.story-cover { min-height: 205px; padding: 24px 12px; background: #c5baaa; border-left: 6px solid #ad9e87; color: #fffdf8; display: flex; align-items: center; flex-direction: column; border-radius: 2px 9px 9px 2px; text-align: center; }
+.story-cover h2 { font: 19px/1.8 Georgia,'Songti SC',serif; margin: 24px 0 14px; overflow-wrap: anywhere; }
+.story-cover small { font-size: 9px; margin-top: auto; opacity: .8; }
+.story-books article > div:last-child { display: flex; flex-direction: column; gap: 13px; padding: 18px 0; }
+.story-books button { font-size: 12px; color: #9c8e7b; }
+.story-books button:first-child { color: #5c5142; font-weight: 500; }
+.story-empty { text-align: center; padding: 60px 5px; color: #b4a895; }
+.story-empty > svg { margin: 0 auto 25px; }
+.story-empty h2 { font-size: 18px; font-weight: 400; color: #8f7d66; }
+.story-empty p { font-size: 12px; line-height: 1.9; }
+.story-empty button { background: #b4a28a; color: white; font-size: 13px; padding: 12px 28px; border-radius: 24px; margin-top: 20px; }
+.story-runs { background: white; padding: 0 16px; border-radius: 14px; }
+.story-runs > button { display: flex; align-items: center; gap: 14px; padding: 20px 0; width: 100%; text-align: left; border-bottom: 1px solid #eee9e1; }
+.story-runs > button:last-child { border-bottom: none; }
+.story-runs > button > span { flex: 1; }
+.story-runs strong { font-size: 15px; font-weight: 500; }
+.story-runs p { margin: 9px 0; color: #aaa092; font-size: 12px; }
+.story-runs small { color: #b8ac9b; font-size: 10px; }
+.story-runs svg { color: #b8ac9b; transform: rotate(180deg); }
+.story-reader-context { display: flex; flex-direction: column; gap: 16px; padding: 10px 0 28px; }
+.story-reader-context > small { font-size: 10px; color: #b2a593; }
+.story-reader-context select { background: transparent; border: none; padding: 0; font-size: 12px; color: #a0917d; }
+.story-reader { padding: 12px 4px 30px; }
+.story-reader > small { font-size: 10px; color: #b2a593; letter-spacing: 2px; }
+.story-reader h1 { font: 29px/1.8 Georgia,'Songti SC',serif; margin: 16px 0 30px; }
+.story-reader > p { font-size: 16px; line-height: 2.2; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.story-choices { display: flex; flex-direction: column; gap: 14px; margin: 14px 0 30px; }
+.story-choices > button { display: flex; align-items: center; justify-content: space-between; gap: 14px; border: 1px solid #dfd5c5; background: #fdfbf7; padding: 17px 16px; border-radius: 12px; text-align: left; font-size: 14px; color: #8f7d66; }
+.story-choices svg { flex: none; transform: rotate(180deg); }
+.story-choices > p { color: #b4a895; text-align: center; font-size: 12px; padding: 20px 0; }
+.story-history { border-top: 1px solid #e8dfd2; padding-top: 20px; font-size: 11px; color: #b4a895; }
+.story-history p { white-space: pre-wrap; line-height: 1.9; font-size: 12px; overflow-wrap: anywhere; }
+.story-tools { background: #ede6dc; border-radius: 12px; padding: 15px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin-bottom: 24px; }
+.story-tools button { font-size: 12px; color: #8f7d66; padding: 7px; border-radius: 6px; background: #f9f6ef; }
+.story-tools p { grid-column: 1 / -1; font-size: 10px; color: #b4a895; line-height: 1.8; margin: 0; }
+.story-editor .field { margin-bottom: 24px; font-size: 12px; color: #9c8e7b; }
+.story-editor input, .story-editor select, .story-editor textarea { background: #fff; }
+.story-worldbooks { font-size: 12px; padding: 10px 0 24px; color: #9c8e7b; }
+.story-worldbooks label { display: flex; align-items: center; gap: 8px; padding-top: 18px; }
+.story-scene-switch { display: flex; align-items: center; gap: 12px; border-top: 1px solid #e5dccc; padding: 24px 0; }
+.story-scene-switch select { flex: 1; min-width: 0; font-size: 13px; }
+.story-scene-switch > button { color: #9c8e7b; font-size: 12px; flex: none; }
+.story-scene-editor { background: #fff; border-radius: 14px; padding: 20px 16px; }
+.story-scene-editor textarea { min-height: 170px; font-size: 14px; line-height: 1.9; }
+.story-scene-social { border-top: 1px solid #eee9e1; border-bottom: 1px solid #eee9e1; padding: 20px 0; font-size: 12px; color: #9c8e7b; }
+.story-scene-social summary { margin-bottom: 18px; cursor: pointer; }
+.story-scene-social:not([open]) summary { margin-bottom: 0; }
+.story-scene-editor h2 { font-size: 14px; font-weight: 500; margin: 25px 0 18px; }
+.story-choice-editor { background: #f8f6f2; padding: 16px 12px; margin-bottom: 16px; border-radius: 10px; }
+.story-choice-editor > button { font-size: 11px; color: #bb8c85; }
+.story-add-choice { color: #9c8e7b; font-size: 12px; padding: 8px 0; }
+.story-editor-footer { padding: 14px 20px; flex-shrink: 0; }
+.story-editor-footer > button { width: 100%; padding: 13px; border-radius: 23px; background: #b4a28a; color: white; font-size: 14px; }
+.story-error { background: #fff1ed; color: #b55; font-size: 12px; line-height: 1.8; padding: 13px; border-radius: 8px; }
+.story-feedback { text-align: center; font-size: 12px; color: #8f7d66; padding: 10px; }
