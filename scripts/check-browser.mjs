@@ -33,7 +33,7 @@ await p.getByRole('button',{name:'＋ 新建世界书',exact:true}).click();
 await p.getByRole('textbox',{name:'世界书名称'}).fill('验收世界书');
 await p.goto(base+'/#/app/store');
 p.on('dialog',dialog=>dialog.accept());
-const row=()=>p.locator('.store-row').filter({hasText:'世界书'});
+const row=()=>p.locator('.store-row[data-app-id="worldbook"]');
 await row().getByRole('button',{name:'卸载',exact:true}).click();
 await row().getByRole('button',{name:'安装',exact:true}).click();
 await p.goto(base+'/#/app/worldbook');await p.getByText('验收世界书',{exact:true}).waitFor();

@@ -206,7 +206,7 @@ function StoreRow({
 }) {
   const m = def.manifest;
   return (
-    <div className="store-row">
+    <div className="store-row" data-app-id={m.id}>
       <AppTileIcon appId={m.id} emoji={m.icon} size={40} />
       <div className="store-row-main">
         <div className="store-row-name">
