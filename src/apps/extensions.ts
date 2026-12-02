@@ -54,7 +54,7 @@ export const EXTENSIONS: Record<string, ExtensionDef> = {
     load: () => import("./health/HealthApp"),
   },
   food: {
-    manifest: { id: "food", name: "外卖", icon: "♧", version: "0.1.0", description: "虚拟选餐与配送", category: "tools", order: 33 },
+    manifest: { id: "food", chrome: "fullscreen", name: "外卖", icon: "♧", version: "0.1.0", description: "虚拟选餐与配送", category: "tools", order: 33 },
     blurb: "商家选餐、虚拟支付、备餐配送和退款。",
     load: () => import("./shop/FoodApp"),
   },

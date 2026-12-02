@@ -1,0 +1,42 @@
+.food-app { background: #faf9f6; }
+.food-app .commerce-primary { background: #ffd54e; color: #433818; }
+.food-app .commerce-nav [aria-current=page] { color: #ad8221; }
+.food-search { margin: 14px 16px 20px; display: flex; align-items: center; gap: 8px; background: #f0eee8; color: #aaa; border-radius: 22px; padding: 0 14px; }
+.food-search input { height: 40px; border: none; background: transparent; font-size: 13px; }
+.food-greeting { padding: 2px 22px 28px; }
+.food-greeting h1 { font-size: 25px; font-weight: 500; line-height: 1.6; margin: 0 0 14px; }
+.food-greeting p { font-size: 11px; color: #999; line-height: 1.8; margin: 0; }
+.food-list-title { display: flex; justify-content: space-between; align-items: center; font-size: 17px; margin: 0 18px 16px; }
+.food-list-title small { font-size: 10px; color: #aaa; font-weight: 400; }
+.food-merchant-card { display: flex; align-items: center; gap: 12px; width: calc(100% - 28px); margin: 0 14px 14px; padding: 14px; background: white; border-radius: 14px; text-align: left; }
+.food-merchant-card > svg:first-child { width: 76px; flex: none; border-radius: 8px; }
+.food-merchant-card > span { flex: 1; min-width: 0; }
+.food-merchant-card strong { display: block; font-size: 16px; margin-bottom: 9px; }
+.food-merchant-card small { display: block; color: #999; font-size: 10px; margin-bottom: 12px; }
+.food-tags { font-size: 10px; color: #ab8e50; }
+.food-merchant-card > svg:last-child { transform: rotate(180deg); color: #bbb; }
+.food-merchant-heading { padding: 0 22px 22px; }
+.food-merchant-heading h1 { font-size: 25px; margin: 0 0 10px; }
+.food-merchant-heading p { margin: 0 0 12px; color: #888; font-size: 12px; }
+.food-merchant-heading small { color: #af954f; font-size: 10px; }
+.food-menu-layout { display: flex; background: white; min-height: 300px; }
+.food-menu-layout > aside { width: 86px; background: #f4f3ef; flex: none; }
+.food-menu-layout > aside > button { padding: 20px 10px; width: 100%; font-size: 12px; color: #999; }
+.food-menu-layout > aside [aria-pressed=true] { background: white; font-weight: 500; color: #333; border-left: 3px solid #ffd54e; }
+.food-menu-layout > div { flex: 1; min-width: 0; padding: 10px 12px; }
+.food-menu-item { display: flex; align-items: flex-start; gap: 10px; padding: 12px 0 20px; }
+.food-menu-item > button { width: 70px; flex: none; }
+.food-menu-item > button svg { width: 100%; display: block; border-radius: 8px; }
+.food-menu-item > div { flex: 1; min-width: 0; }
+.food-menu-item b { font-size: 13px; font-weight: 500; line-height: 1.5; }
+.food-menu-item small { display: block; color: #aaa; font-size: 9px; margin: 6px 0 12px; }
+.food-menu-item footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.food-menu-item footer strong { color: #db8c31; font-size: 16px; font-weight: 500; }
+.food-menu-item footer button { display: grid; place-items: center; background: #ffd54e; width: 24px; height: 24px; border-radius: 50%; font-size: 21px; color: #625224; }
+.food-cart-bar { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #33332f; color: white; padding: 12px 16px; }
+.food-cart-bar > button:first-child { display: flex; align-items: center; gap: 14px; }
+.food-cart-bar span { display: flex; flex-direction: column; gap: 5px; text-align: left; }
+.food-cart-bar strong { font-size: 20px; font-weight: 500; }
+.food-cart-bar small { color: #b6b5ac; font-size: 10px; }
+.food-product-cover > svg { width: 100%; display: block; max-height: 400px; }
+.food-app .commerce-order-state { color: #a5893d; }
