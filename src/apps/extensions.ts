@@ -69,7 +69,7 @@ export const EXTENSIONS: Record<string, ExtensionDef> = {
     load: () => import("./wallet/AccountingApp"),
   },
   alipay: {
-    manifest: { id: "alipay", name: "支付宝", icon: "支", version: "0.1.0", description: "虚拟转账与收款", category: "tools", order: 30 },
+    manifest: { id: "alipay", chrome: "fullscreen", name: "支付宝", icon: "支", version: "0.1.0", description: "虚拟转账与收款", category: "tools", order: 30 },
     blurb: "模拟转账、收款与退款，共用钱包；不接真实资金。",
     load: () => import("./wallet/PaymentApp"),
   },
