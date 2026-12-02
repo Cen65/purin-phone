@@ -1,0 +1,187 @@
+{
+  "date": "2026-12-02",
+  "url": "https://cen65.github.io/purin-phone/",
+  "deployed_commit": "958faf165e929cbadc2d734c00934baac6cb840f",
+  "workflow": "https://github.com/Cen65/purin-phone/actions/runs/46907970746",
+  "unit_tests": 278,
+  "browser_checks": 35,
+  "failed": 0,
+  "model": "controlled mocks, real provider configuration deferred by user",
+  "results": [
+    {
+      "script": "check-accounting.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T20\",\"result\":\"PASS\",\"checks\":[\"install\",\"manual expense\",\"exact monthly sum\",\"edit amount category\",\"month boundary\",\"persist\",\"delete\",\"responsive\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-assistant.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T32\",\"result\":\"PASS\",\"checks\":[\"default off\",\"enable role\",\"drag\",\"todo complete\",\"persist\",\"delete todo\",\"open role chat\",\"responsive position\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-backup.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T07\",\"result\":\"PASS\",\"checks\":[\"UI export v2\",\"image included\",\"API key excluded\",\"bad file rejected\",\"fresh browser full restore\",\"image restored\",\"stale app data replaced\",\"unrelated data retained\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-beauty.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T10\",\"result\":\"PASS\",\"checks\":[\"preview before apply\",\"real local font\",\"wallpaper and icon assets\",\"settings edits preserve appearance\",\"export no API data\",\"undo\",\"import layout and widget\",\"persist\",\"bad pack no mutation\",\"reset\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-browser.mjs",
+      "exit_code": 0,
+      "output": "{\"result\":\"PASS\",\"calls\":4,\"checks\":[\"settings through UI\",\"send through UI\",\"refresh persistence\",\"503 and regenerate\",\"cancel\",\"360/390/430/1280 no document overflow\"],\"provider\":\"controlled mock, not real model\",\"errors\":[]}"
+    },
+    {
+      "script": "check-chat.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T01\",\"result\":\"PASS\",\"calls\":10,\"checks\":[\"send\",\"refresh history\",\"503 retry\",\"stop\",\"responsive\",\"SSE\",\"empty reply recovery\",\"reload during generation recovery\"],\"provider\":\"controlled mock\"}"
+    },
+    {
+      "script": "check-contacts.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T02\",\"result\":\"PASS\",\"checks\":[\"blank validation\",\"same names independent\",\"search name/tagline/empty\",\"edit\",\"open correct chat\",\"delete cancel/confirm\",\"reload persistence\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-couple.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T17\",\"result\":\"PASS\",\"checks\":[\"install\",\"bind\",\"anniversary\",\"message\",\"wish completion\",\"reload\",\"photo\",\"responsive\",\"unbind cancel confirm\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-desktop.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T08\",\"result\":\"PASS\",\"checks\":[\"four default entries\",\"show hidden apps\",\"reorder\",\"dock pin/unpin\",\"persist\",\"hidden app still accessible\",\"pagination\",\"responsive\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-diary.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T28\",\"result\":\"PASS\",\"checks\":[\"install\",\"no-source error\",\"selected-source prompt\",\"editable draft\",\"save persist\",\"edit no duplicate\",\"delete\",\"responsive\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-food.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T22\",\"result\":\"PASS\",\"checks\":[\"install\",\"product detail\",\"cart quantity\",\"checkout\",\"insufficient funds\",\"fund wallet\",\"pay\",\"ship receive\",\"reload\",\"refund restores balance\",\"responsive\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-health.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T23\",\"result\":\"PASS\",\"checks\":[\"install\",\"invalid number\",\"water record\",\"trend\",\"cycle opt in hide restore\",\"persist\",\"export\",\"delete\",\"responsive\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-inspect.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T29\",\"result\":\"PASS\",\"checks\":[\"install\",\"real virtual SMS source\",\"stable refresh\",\"empty orders honest\",\"responsive\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-instagram.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T13\",\"result\":\"PASS\",\"checks\":[\"install\",\"bad image rejected\",\"local photo\",\"grid detail\",\"comments\",\"profile\",\"reload photo\",\"no photo fallback\",\"responsive\",\"reinstall\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-kakao.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T14\",\"result\":\"PASS\",\"checks\":[\"install\",\"separate appearance\",\"route retention\",\"shared conversation\",\"one request one notification\",\"mobile composer visible\",\"reload\",\"reinstall\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-lock.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T31\",\"result\":\"PASS\",\"checks\":[\"invalid PIN\",\"configure\",\"wrong PIN\",\"refresh stays locked\",\"correct unlock\",\"forgot recovery\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-memory.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T06\",\"result\":\"PASS\",\"checks\":[\"summary correction\",\"source trace\",\"persist\",\"prompt injection\",\"delete memory\",\"delete source invalidation\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-music.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T27\",\"result\":\"PASS\",\"checks\":[\"local WAV\",\"actual playback time\",\"pause\",\"partner\",\"next track\",\"reload no autoplay\",\"backup includes audio\",\"fresh restore decoded audio\",\"responsive\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-offline.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T26\",\"result\":\"PASS\",\"checks\":[\"toggle in conversation\",\"scene prompt\",\"reply\",\"persist scene\",\"exit retains shared history\",\"mobile composer visible\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-pages.mjs",
+      "exit_code": 0,
+      "output": "{\"result\":\"PASS\",\"base\":\"https://cen65.github.io/purin-phone\",\"checks\":[\"project assets\",\"manifest\",\"scoped service worker\",\"settings deep link reload\",\"offline shell\"],\"errors\":[],\"missing\":[]}"
+    },
+    {
+      "script": "check-payment.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T19\",\"result\":\"PASS\",\"checks\":[\"install\",\"failed payment no debit\",\"cancel\",\"receipt\",\"transfer\",\"persist\",\"refund\",\"responsive\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-profile.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T03\",\"result\":\"PASS\",\"checks\":[\"persona/memory/greeting save\",\"failed image fallback\",\"download role card\",\"import roundtrip\",\"refresh independent copies\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-resilience.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T34\",\"result\":\"PASS\",\"checks\":[\"second tab blocked before app boot\",\"close owner retry retains saved state\",\"5000 message history\",\"60 then 120 paginated DOM\"],\"startupMs\":2803,\"errors\":[]}"
+    },
+    {
+      "script": "check-reverse.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T30\",\"result\":\"PASS\",\"checks\":[\"default deny\",\"explicit grant\",\"request limited to authorized own messages\",\"reaction\",\"persist grant\",\"revoke clears result\",\"responsive\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-shop.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T21\",\"result\":\"PASS\",\"checks\":[\"install\",\"product detail\",\"cart quantity\",\"checkout\",\"insufficient funds\",\"fund wallet\",\"pay\",\"ship receive\",\"reload\",\"refund restores balance\",\"responsive\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-sms.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T11\",\"result\":\"PASS\",\"checks\":[\"install\",\"outgoing\",\"failure retry no duplicate\",\"incoming\",\"reload\",\"shared chat context\",\"delete cancel and confirm\",\"responsive\",\"uninstall retains data\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-social.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T12\",\"result\":\"PASS\",\"checks\":[\"install\",\"post\",\"like\",\"repost\",\"save\",\"AI failure retry\",\"role reply\",\"follow feed\",\"profile\",\"search\",\"persist\",\"responsive\",\"cascade delete\",\"reinstall\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-story-social.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T25\",\"result\":\"PASS\",\"checks\":[\"install\",\"edit scenes choices\",\"save script\",\"start\",\"checkpoint\",\"advance\",\"fork\",\"rollback isolates fork\",\"persist\",\"responsive\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-story.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T24\",\"result\":\"PASS\",\"checks\":[\"install\",\"edit scenes choices\",\"save script\",\"start\",\"checkpoint\",\"advance\",\"fork\",\"rollback isolates fork\",\"persist\",\"responsive\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-wallet.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T18\",\"result\":\"PASS\",\"checks\":[\"install\",\"invalid amount\",\"income\",\"insufficient funds\",\"exact cents\",\"persist\",\"reversal cancel confirm\",\"responsive\",\"reinstall\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-weibo.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T15\",\"result\":\"PASS\",\"checks\":[\"install\",\"topics from published posts\",\"topic filter\",\"repost\",\"comment\",\"persist\",\"empty search\",\"delete removes topic and comments\",\"responsive\",\"reinstall\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-widgets.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T09\",\"result\":\"PASS\",\"checks\":[\"four widget kinds\",\"character and date binding\",\"resize collision rejection\",\"boundary move rejection\",\"persistence\",\"remove\",\"non-overlap at mobile widths\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-world-events.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T05\",\"result\":\"PASS\",\"checks\":[\"chat and social share journal\",\"reload no duplicates\",\"world isolation\",\"future facts hidden\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-worldbook.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T04\",\"result\":\"PASS\",\"checks\":[\"create and bind\",\"3 trigger modes\",\"invalid regex guard\",\"trigger preview\",\"export\",\"actual intercepted model prompt injection\"],\"errors\":[]}"
+    },
+    {
+      "script": "check-xiaohongshu.mjs",
+      "exit_code": 0,
+      "output": "{\"task\":\"T16\",\"result\":\"PASS\",\"checks\":[\"install\",\"bad image rejected\",\"local photo\",\"grid detail\",\"comments\",\"collection filter\",\"profile\",\"reload photo\",\"no photo fallback\",\"responsive\",\"reinstall\"],\"errors\":[]}"
+    }
+  ]
+}

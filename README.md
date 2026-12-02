@@ -1,5 +1,7 @@
 # Purin
 
+在线使用：[GitHub Pages](https://cen65.github.io/purin-phone/)。旧站数据请先导出备份，再到新站恢复。
+
 一个跑在浏览器里的"手机"：桌面、App、通知、主题一应俱全，里面的角色由任意
 OpenAI 兼容 API（OpenAI / DeepSeek / 硅基流动 / Ollama / LM Studio …）驱动。
 纯前端虚拟手机，使用浏览器 localStorage 与 IndexedDB 保存数据。模型请求发往用户自行配置的服务。
