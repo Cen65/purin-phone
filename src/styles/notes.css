@@ -1,0 +1,26 @@
+.notes-app { height: 100%; min-height: 0; display: flex; flex-direction: column; background: #f3f2f7; color: #242323; }
+.notes-navigation { display: flex; justify-content: space-between; align-items: center; min-height: 54px; padding: 12px 18px; flex-shrink: 0; }
+.notes-navigation > button { display: flex; align-items: center; color: #b38d35; font-size: 14px; }
+.notes-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 18px 24px; }
+.notes-scroll h1 { margin: 5px 0 22px; font-size: 32px; }
+.notes-search { display: flex; align-items: center; gap: 8px; background: #e7e6ec; color: #999; padding: 0 10px; border-radius: 10px; }
+.notes-search input { background: transparent; border: none; height: 39px; font-size: 14px; }
+.notes-scroll h2 { margin: 28px 0 14px; font-size: 20px; }
+.notes-native-list { background: white; border-radius: 13px; padding: 0 16px; }
+.notes-native-list > button { width: 100%; display: block; padding: 17px 0; text-align: left; border-bottom: 1px solid #eee; }
+.notes-native-list > button:last-child { border-bottom: none; }
+.notes-native-list strong { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.notes-native-list p { display: flex; gap: 10px; margin: 8px 0 0; color: #999; font-size: 12px; }
+.notes-native-list small { flex: none; font-size: 11px; }
+.notes-native-list p > span { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.notes-empty { padding: 65px 10px; text-align: center; color: #aaa; font-size: 13px; }
+.notes-empty > svg { margin: 0 auto 22px; }
+.notes-bottom { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; min-height: 56px; flex-shrink: 0; }
+.notes-bottom > button, .notes-bottom > span { width: 24px; color: #b38d35; }
+.notes-bottom > small { color: #999; font-size: 10px; }
+.notes-edit { background: #fffefb; }
+.notes-writing { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 8px 22px; }
+.notes-writing > small { text-align: center; color: #aaa; font-size: 10px; margin: 10px 0 28px; }
+.notes-writing input { background: transparent; border: none; padding: 0; border-radius: 0; font-size: 25px; font-weight: 600; margin-bottom: 20px; }
+.notes-writing input:focus-visible { outline: none; }
+.notes-writing textarea { flex: 1; min-height: 0; resize: none; background: transparent; border: none; border-radius: 0; padding: 0; font-size: 15px; line-height: 1.9; outline: none; }

@@ -129,6 +129,7 @@ export const EXTENSIONS: Record<string, ExtensionDef> = {
   notes: {
     manifest: {
       id: "notes",
+      chrome: "fullscreen",
       name: "便签",
       icon: "📝",
       version: "0.1.0",
