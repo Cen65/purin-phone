@@ -35,6 +35,8 @@ function characterLines(character: Character, includePrivate = true): string[] {
   }
   const sms = includePrivate ? useWorldEventsStore.getState().read(DAILY_SCOPE).filter(event => event.type === "sms.message" && event.participantIds?.includes(character.id)).slice(-10) : [];
   if (sms.length) lines.push("你们已发生的短信（独立渠道的共同记忆）：\n" + sms.map(event => `${event.actorId === "me" ? "用户" : character.name}：${event.text.slice(0, 500)}`).join("\n"));
+  const purchases = includePrivate ? useWorldEventsStore.getState().read(DAILY_SCOPE).filter(event => event.type === "purchase.order" && event.actorId === "me").slice(-5) : [];
+  if (purchases.length) lines.push("用户已确认的虚拟生活事件：\n" + purchases.map(event => event.text.slice(0, 500)).join("\n"));
   if (includePrivate && character.impression?.trim()) {
     lines.push(
       `你对用户的印象（你眼中的 TA，让它自然体现在态度和亲疏里，不要复述出来）：\n${character.impression.trim()}`,

@@ -23,6 +23,11 @@ export interface ExtensionDef {
 }
 
 export const EXTENSIONS: Record<string, ExtensionDef> = {
+  shop: {
+    manifest: { id: "shop", name: "淘宝", icon: "淘", version: "0.1.0", description: "虚拟商品与订单", category: "tools", order: 32 },
+    blurb: "购物车、虚拟支付、模拟物流与退款，接入统一钱包。",
+    load: () => import("./shop/ShopApp"),
+  },
   accounting: {
     manifest: { id: "accounting", name: "记账", icon: "▦", version: "0.1.0", description: "月度收支与分类账本", category: "tools", order: 31 },
     blurb: "手工记账、自动关联钱包、分类编辑与月度汇总。",
