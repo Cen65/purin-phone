@@ -63,7 +63,7 @@ async function bootstrap(): Promise<void> {
 
   // 7. PWA：生产构建注册 Service Worker（缓存静态壳，断网可开；commercial.json 永远走网络）
   if (import.meta.env.PROD && "serviceWorker" in navigator) {
-    navigator.serviceWorker.register("/sw.js").catch((error: unknown) => {
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL }).catch((error: unknown) => {
       console.warn("[pwa] Service Worker 注册失败", error);
     });
   }
