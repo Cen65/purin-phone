@@ -34,7 +34,7 @@ export const EXTENSIONS: Record<string, ExtensionDef> = {
     load: () => import("./inspect/InspectApp"),
   },
   diary: {
-    manifest: { id: "diary", name: "日记", icon: "▤", version: "0.1.0", description: "按日期记录生活", category: "tools", order: 38 },
+    manifest: { id: "diary", chrome: "fullscreen", name: "日记", icon: "▤", version: "0.1.0", description: "按日期记录生活", category: "tools", order: 38 },
     blurb: "手写或依据已发生事件生成草稿，编辑后保存。",
     load: () => import("./diary/DiaryApp"),
   },
