@@ -11,10 +11,21 @@ function validateState(key: string, value: unknown): void {
   const fields: Record<string, string> = { "purin.characters": "characters", "purin.groups": "groups", "purin.worldbooks": "books", "purin.moments": "moments", "purin.notes": "notes", "purin.memory-facts": "facts", "purin.world-events": "events", "purin.apps": "installed" };
   fields["purin.sms"] = "messages";
   fields["purin.social"] = "posts";
+  Object.assign(fields,{"purin.couples":"spaces","purin.wallet":"entries","purin.payments":"payments","purin.accounting":"manual","purin.shop":"orders","purin.food":"orders","purin.health":"entries","purin.stories":"runs","purin.music":"tracks","purin.diary":"entries","purin.assistant":"todos"});
   if (!(key in fields) && key !== "purin.settings" && key !== "purin.chat") return;
   if (!value || typeof value !== "object" || !("state" in value) || !value.state || typeof value.state !== "object" || Array.isArray(value.state)) throw new Error(`数据项 ${key} 缺少有效状态`);
   const state = value.state as Record<string, unknown>;
   if (fields[key] && !Array.isArray(state[fields[key]])) throw new Error(`数据项 ${key} 列表损坏`);
+  const list=fields[key]?(state[fields[key]] as Record<string,unknown>[]):[];
+  if(key!=="purin.apps"&&list.some(item=>!item||typeof item!=="object"||Array.isArray(item)))throw new Error(`数据项 ${key} 含无效条目`);
+  if(key==="purin.wallet"){
+    if(list.some(entry=>typeof entry.id!=="string"||typeof entry.key!=="string"||typeof entry.note!=="string"||!Number.isSafeInteger(entry.cents)||!Number.isFinite(entry.at))||new Set(list.map(entry=>entry.id)).size!==list.length||new Set(list.map(entry=>entry.key)).size!==list.length)throw new Error("钱包流水损坏");
+    const balance=list.reduce((sum,entry)=>sum+Number(entry.cents),0);if(!Number.isSafeInteger(balance)||balance<0)throw new Error("钱包余额无效");
+  }
+  if(key==="purin.couples"&&list.some(space=>typeof space.characterId!=="string"||typeof space.date!=="string"||!Array.isArray(space.entries)||space.entries.some(entry=>!entry||typeof entry.id!=="string"||typeof entry.text!=="string"||!["message","wish","photo"].includes(entry.kind))))throw new Error("情侣空间损坏");
+  if(key==="purin.health"&&list.some(entry=>typeof entry.id!=="string"||typeof entry.date!=="string"||typeof entry.note!=="string"||!["water","sleep","exercise","food","cycle"].includes(String(entry.kind))||!Number.isFinite(entry.value)))throw new Error("健康记录损坏");
+  if(key==="purin.stories"&&(!Array.isArray(state.stories)||list.some(run=>typeof run.id!=="string"||!run.story||typeof run.story!=="object"||!Array.isArray((run.story as Record<string,unknown>).nodes)||!Array.isArray(run.log)||!run.log.length)))throw new Error("主线存档损坏");
+  if(key==="purin.diary"&&list.some(entry=>typeof entry.id!=="string"||typeof entry.text!=="string"||typeof entry.date!=="string"||!Array.isArray(entry.sourceIds)))throw new Error("日记数据损坏");
   if (key === "purin.sms" && (state.messages as Record<string, unknown>[]).some(message => !message || ["id", "characterId", "text"].some(field => typeof message[field] !== "string") || !["in", "out"].includes(String(message.direction)) || !Number.isFinite(message.at) || typeof message.read !== "boolean")) throw new Error("短信数据损坏");
   if (key === "purin.settings") {
     const api = state.api as Record<string, unknown> | undefined;

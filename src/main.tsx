@@ -19,8 +19,13 @@ import { bus } from "./core/events";
 import "./styles/global.css";
 import "./styles/ios.css";
 import { startWorldEventBridge } from "./core/world-event-bridge";
+import { claimSingleWriter } from "./core/single-writer";
 
 async function bootstrap(): Promise<void> {
+  if(!await claimSingleWriter()){
+    createRoot(document.getElementById("root")!).render(<main style={{maxWidth:420,margin:"12vh auto",padding:24}}><h1>另一个标签页正在使用这部手机</h1><p>为避免聊天、钱包和存档互相覆盖，此页面暂不启动。请先关闭另一页，再重试。</p><button type="button" onClick={()=>location.reload()}>重新打开手机</button></main>);
+    return;
+  }
   // 0. 商用开关：commercial.json 里 mode=licensed 时启用激活码授权
   const commercial = await loadCommercialConfig();
   if (commercial.mode === "licensed") {
