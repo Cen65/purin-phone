@@ -79,7 +79,7 @@ export const EXTENSIONS: Record<string, ExtensionDef> = {
     load: () => import("./wallet/WalletApp"),
   },
   couple: {
-    manifest: { id: "couple", name: "情侣空间", icon: "♡", version: "0.1.0", description: "纪念日、留言与共同相册", category: "social", order: 28 },
+    manifest: { id: "couple", chrome: "fullscreen", name: "情侣空间", icon: "♡", version: "0.1.0", description: "纪念日、留言与共同相册", category: "social", order: 28 },
     blurb: "每个角色独立的纪念日、留言、愿望清单和本地相册。",
     load: () => import("./anniversary/CoupleApp"),
   },
