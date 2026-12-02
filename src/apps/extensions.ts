@@ -49,7 +49,7 @@ export const EXTENSIONS: Record<string, ExtensionDef> = {
     load: () => import("./story/StoryApp"),
   },
   health: {
-    manifest: { id: "health", name: "健康", icon: "♡", version: "0.1.0", description: "主动填写生活记录", category: "tools", order: 34 },
+    manifest: { id: "health", chrome: "fullscreen", name: "健康", icon: "♡", version: "0.1.0", description: "主动填写生活记录", category: "tools", order: 34 },
     blurb: "饮水、睡眠、运动与饮食，周期记录可选。",
     load: () => import("./health/HealthApp"),
   },

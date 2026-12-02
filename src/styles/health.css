@@ -1,0 +1,44 @@
+.health-app { background: #f2f2f7; }
+.health-navigation { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; min-height: 52px; flex-shrink: 0; }
+.health-navigation > button { display: flex; gap: 4px; align-items: center; color: #007aff; font-size: 14px; }
+.health-title { font-size: 32px; letter-spacing: -.8px; margin: 4px 0 30px; }
+.health-date { color: #999; font-size: 12px; }
+.health-section-title { font-size: 20px; margin: 20px 0 14px; }
+.health-summary-cards { display: flex; flex-direction: column; gap: 12px; }
+.health-summary-cards > button { text-align: left; background: white; padding: 18px 16px; border-radius: 14px; }
+.health-summary-cards header { display: flex; align-items: center; gap: 7px; font-size: 13px; }
+.health-summary-cards header small { margin-left: auto; color: #aaa; font-size: 10px; }
+.health-summary-cards header > svg:last-child { transform: rotate(180deg); color: #bbb; }
+.health-summary-cards > button > div { display: flex; align-items: baseline; gap: 7px; margin-top: 20px; }
+.health-summary-cards b { font-size: 30px; font-weight: 500; }
+.health-summary-cards div > small { color: #999; font-size: 12px; }
+.health-summary-cards p { color: #aaa; font-size: 11px; margin: 9px 0 0; }
+.health-no-data { font-size: 18px; color: #aaa; }
+.health-privacy { text-align: center; margin: 26px 0 10px; }
+.health-detail-title { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+.health-detail-title h1 { font-size: 25px; margin: 0; flex: 1; }
+.health-detail-title > button { font-size: 13px; color: #007aff; }
+.health-chart { background: #fff; padding: 20px 16px; border-radius: 14px; }
+.health-chart > small { font-size: 11px; color: #999; }
+.health-chart > p { color: #aaa; font-size: 12px; line-height: 1.8; padding: 30px 0; text-align: center; }
+.health-chart-bars { display: flex; gap: 14px; align-items: stretch; height: 190px; margin-top: 22px; }
+.health-chart-bars > div { flex: 1; max-width: 50px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.health-chart-bars strong { font-size: 10px; font-weight: 400; }
+.health-chart-bars > div > span { flex: 1; display: flex; align-items: flex-end; width: 100%; max-width: 28px; }
+.health-chart-bars i { display: block; width: 100%; border-radius: 5px 5px 0 0; }
+.health-chart-bars small { font-size: 9px; color: #999; white-space: nowrap; }
+.health-records { background: white; border-radius: 14px; padding: 0 14px; }
+.health-records > article { display: flex; align-items: center; gap: 15px; border-bottom: 1px solid #eee; }
+.health-records > article:last-child { border-bottom: none; }
+.health-records article > button:first-child { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: 1; min-width: 0; padding: 16px 0; text-align: left; }
+.health-records strong { font-size: 19px; font-weight: 500; }
+.health-records small { color: #999; font-size: 10px; }
+.health-records p { margin: 7px 0; font-size: 12px; color: #888; overflow-wrap: anywhere; }
+.health-records svg { color: #aaa; }
+.health-setting-group { background: #fff; border-radius: 14px; padding: 0 16px; }
+.health-setting-group > label { display: flex; align-items: center; padding: 18px 0; border-bottom: 1px solid #eee; }
+.health-setting-group span { flex: 1; display: flex; flex-direction: column; gap: 7px; }
+.health-setting-group b { font-size: 14px; font-weight: 500; }
+.health-setting-group small { font-size: 10px; color: #999; }
+.health-setting-group > button { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; width: 100%; color: #007aff; font-size: 13px; }
+.health-app .money-primary { background: #007aff; }
