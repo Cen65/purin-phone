@@ -23,6 +23,11 @@ export interface ExtensionDef {
 }
 
 export const EXTENSIONS: Record<string, ExtensionDef> = {
+  weibo: {
+    manifest: { id: "weibo", name: "微博", icon: "◉", version: "0.1.0", description: "日常话题与角色动态", category: "social", order: 26 },
+    blurb: "可选的话题广场、评论和转发，独立保存世界内微博。",
+    load: () => import("./social/SocialApp"),
+  },
   kakaotalk: {
     manifest: { id: "kakaotalk", name: "KakaoTalk", icon: "◌", version: "0.1.0", description: "共享会话的 Talk 视图", category: "social", order: 25 },
     blurb: "可选的 Talk 聊天外观，同一角色的历史和记忆保持一致。",
