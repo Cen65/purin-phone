@@ -23,6 +23,11 @@ export interface ExtensionDef {
 }
 
 export const EXTENSIONS: Record<string, ExtensionDef> = {
+  food: {
+    manifest: { id: "food", name: "外卖", icon: "♧", version: "0.1.0", description: "虚拟选餐与配送", category: "tools", order: 33 },
+    blurb: "商家选餐、虚拟支付、备餐配送和退款。",
+    load: () => import("./shop/FoodApp"),
+  },
   shop: {
     manifest: { id: "shop", name: "淘宝", icon: "淘", version: "0.1.0", description: "虚拟商品与订单", category: "tools", order: 32 },
     blurb: "购物车、虚拟支付、模拟物流与退款，接入统一钱包。",
