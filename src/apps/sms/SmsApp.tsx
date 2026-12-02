@@ -1,10 +1,12 @@
+import { WorldModeSelector, StoryChannel } from "../../phone/StoryChannel";
+import { useStoryStore } from "../../state/storyStore";
 import { useEffect, useRef, useState } from "react";
 import { useCharactersStore } from "../../state/charactersStore";
 import { useSmsStore } from "../../state/smsStore";
 import { requestSms } from "../../ai/sms";
 import { AvatarView } from "../../core/avatars";
 
-export default function SmsApp() {
+function DailySmsApp() {
   const characters = useCharactersStore(state => state.characters);
   const sms = useSmsStore();
   const [selected, select] = useState(""); const [draft, setDraft] = useState("");
@@ -35,3 +37,5 @@ export default function SmsApp() {
     </>}
   </div>;
 }
+
+export default function SmsApp() { const active=useStoryStore(state=>state.activeRunId); return <div style={{height:"100%",display:"flex",flexDirection:"column",minHeight:0}}><WorldModeSelector/><div style={{flex:1,minHeight:0}}>{active?<StoryChannel kind="sms"/>:<DailySmsApp/>}</div></div>; }

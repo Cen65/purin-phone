@@ -1,3 +1,5 @@
+import { WorldModeSelector, StoryChannel } from "../../phone/StoryChannel";
+import { useStoryStore } from "../../state/storyStore";
 import { useRef, useState } from "react";
 import type { AppProps } from "../types";
 import {
@@ -25,7 +27,7 @@ import { matchesContact } from "../../core/contact-search";
  * 联系人 App：角色（Character）的增删改查 + 角色卡导入导出 + AI 捏人 + 拨打电话。
  * 点名字进聊天；📞 发起模拟来电（CallHost 接管界面）。
  */
-export default function ContactsApp(_props: AppProps) {
+function DailyContactsApp(_props: AppProps) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
   const [forging, setForging] = useState(false);
@@ -651,3 +653,5 @@ function ForgeWizard({ onDone, onManual }: { onDone: () => void; onManual: () =>
     </div>
   );
 }
+
+export default function ContactsApp(props: AppProps) { const active=useStoryStore(state=>state.activeRunId); return <div style={{height:"100%",display:"flex",flexDirection:"column",minHeight:0}}><WorldModeSelector/><div style={{flex:1,minHeight:0}}>{active?<StoryChannel kind="status"/>:<DailyContactsApp {...props}/>}</div></div>; }

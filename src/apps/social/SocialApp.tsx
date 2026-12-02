@@ -1,3 +1,5 @@
+import { WorldModeSelector, StoryChannel } from "../../phone/StoryChannel";
+import { useStoryStore } from "../../state/storyStore";
 import { useEffect, useRef, useState } from "react";
 import { useSocialStore, type SocialPlatform, type SocialPost } from "../../state/socialStore";
 import { useCharactersStore } from "../../state/charactersStore";
@@ -5,7 +7,7 @@ import { generateSocial } from "../../ai/social";
 import { saveImage } from "../../core/imageStore";
 import { SocialImage } from "./SocialImage";
 
-export default function SocialApp({ platform: override, appId }: { platform?: SocialPlatform; appId?: string }) {
+function DailySocialApp({ platform: override, appId }: { platform?: SocialPlatform; appId?: string }) {
   const platform: SocialPlatform = override ?? (appId === "instagram" ? "instagram" : appId === "weibo" ? "weibo" : appId === "xiaohongshu" ? "xiaohongshu" : "twitter");
   const gallery = platform === "instagram" || platform === "xiaohongshu";
   const photos = gallery || platform === "weibo";
@@ -52,3 +54,5 @@ export default function SocialApp({ platform: override, appId }: { platform?: So
     </section><section aria-label="社交时间线">{gallery ? detail && scopePosts.some(post => post.id === detail) ? <div className="social-detail"><button type="button" onClick={() => setDetail(undefined)}>返回图文网格</button>{scopePosts.filter(post => post.id === detail || post.parentId === detail).sort((a, b) => a.at - b.at).map(renderPost)}</div> : <div className="social-gallery">{posts.filter(post => !post.parentId).map(post => <button type="button" className="social-grid-card" aria-label={`查看图文${post.text}`} key={post.id} onClick={() => setDetail(post.id)}><SocialImage id={post.imageId} alt={post.text} /><span>{post.text}</span><small>{post.authorName}</small></button>)}</div> : posts.length ? posts.map(renderPost) : <p>暂无匹配动态，发布一条或发现更多角色。</p>}</section>
   </div>;
 }
+
+export default function SocialApp(props: { platform?: SocialPlatform; appId?: string }) { const active=useStoryStore(state=>state.activeRunId); const twitter=!props.platform&&props.appId==="twitter"||props.platform==="twitter"; return <div style={{height:"100%",display:"flex",flexDirection:"column",minHeight:0}}>{twitter&&<WorldModeSelector/>}<div style={{flex:1,minHeight:0}}>{twitter&&active?<StoryChannel kind="post"/>:<DailySocialApp {...props}/>}</div></div>; }
