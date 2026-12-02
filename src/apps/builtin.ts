@@ -23,6 +23,7 @@ export function registerBuiltinApps(): void {
   });
   registerApp({
     id: "contacts",
+    chrome: "fullscreen",
     name: "联系人",
     icon: "👥",
     version: "0.3.0",

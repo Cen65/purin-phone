@@ -21,6 +21,7 @@ import { Icon } from "../../core/icons";
 import { AvatarView } from "../../core/avatars";
 import { bus } from "../../core/events";
 import { AsyncImage, EmptyHint } from "../ui";
+import "../../styles/contacts.css";
 import { matchesContact } from "../../core/contact-search";
 
 /**
@@ -31,6 +32,8 @@ function DailyContactsApp(_props: AppProps) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
   const [forging, setForging] = useState(false);
+  const [selected, select] = useState<string>();
+  const character = useCharactersStore(state => state.characters.find(item => item.id === selected));
 
   if (forging) {
     return (
@@ -54,9 +57,10 @@ function DailyContactsApp(_props: AppProps) {
       />
     );
   }
+  if (character) return <div className="contact-card-page"><nav className="contact-nav"><button onClick={() => select(undefined)}><Icon name="back" size={19}/>联系人</button><span/><button onClick={() => setEditingId(character.id)} aria-label={`编辑 ${character.name}`}>编辑</button></nav><div className="contact-card-content"><div className="contact-hero"><AvatarView avatar={character.avatar} size={88}/><h1>{character.name}</h1><p>{character.tagline || "你的联系人"}</p></div><div className="contact-shortcuts"><button onClick={() => usePhoneStore.getState().openApp("chat",{characterId:character.id})}><Icon name="chat" size={23}/>信息</button><button onClick={() => {useCallStore.getState().startIncoming(character.id);bus.emit("call:incoming",{characterId:character.id});}}><Icon name="phone" size={23}/>通话</button><button onClick={() => downloadTextFile(`${character.name}.角色卡.json`,JSON.stringify(toCard(character),null,2),"application/json;charset=utf-8")}><Icon name="download" size={23}/>分享角色卡</button></div><section className="contact-card-group"><small>关于</small><p>{character.systemPrompt || "还没有填写角色设定，点击编辑补充。"}</p></section><section className="contact-card-group"><small>共同记忆</small><p>{character.memory || "你们的故事，正要开始。"}</p></section><section className="contact-card-group"><small>关系</small><p>好感度 {character.affection ?? 50} · {affectionStage(character.affection ?? 50)}</p></section></div></div>;
   return (
     <ContactList
-      onEdit={(id) => setEditingId(id)}
+      onSelect={select}
       onCreate={() => setCreating(true)}
       onForge={() => setForging(true)}
     />
@@ -64,21 +68,20 @@ function DailyContactsApp(_props: AppProps) {
 }
 
 function ContactList({
-  onEdit,
+  onSelect,
   onCreate,
   onForge,
 }: {
-  onEdit: (id: string) => void;
+  onSelect: (id: string) => void;
   onCreate: () => void;
   onForge: () => void;
 }) {
   const characters = useCharactersStore((s) => s.characters);
   const addCharacter = useCharactersStore((s) => s.addCharacter);
-  const openApp = usePhoneStore((s) => s.openApp);
-  const startIncoming = useCallStore((s) => s.startIncoming);
+  const [more, showMore] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
-  const visible = characters.filter(character => matchesContact(character, query));
+  const visible = characters.filter(character => matchesContact(character, query)).sort((a,b) => a.name.localeCompare(b.name,"zh-CN"));
 
   async function importCard(file: File) {
     try {
@@ -94,7 +97,8 @@ function ContactList({
 
   return (
     <div className="contacts">
-      <div className="contacts-actions">
+      <nav className="contact-nav"><button onClick={() => usePhoneStore.getState().goHome()}><Icon name="back" size={19}/>桌面</button><span/><button aria-label="联系人更多操作" aria-expanded={more} onClick={() => showMore(!more)}>•••</button><button aria-label="新建角色" onClick={onCreate}><Icon name="plus" size={25}/></button></nav><h1 className="contacts-heading">联系人</h1>
+      <div className="contacts-actions" hidden={!more}>
         <button type="button" className="primary" onClick={onCreate}>
           <Icon name="plus" size={14} /> 新建角色
         </button>
@@ -117,8 +121,8 @@ function ContactList({
         />
       </div>
       {characters.length === 0 && <EmptyHint>暂无联系人，点上方按钮创建第一个角色吧</EmptyHint>}
-      <label className="field">
-        <span className="field-label">查找联系人</span>
+      <label className="message-search">
+        <Icon name="search" size={17}/>
         <input type="search" placeholder="搜索名字或简介" value={query} onChange={event => setQuery(event.target.value)} />
       </label>
       {characters.length > 0 && visible.length === 0 && <EmptyHint>没有找到匹配的联系人</EmptyHint>}
@@ -128,7 +132,7 @@ function ContactList({
             <button
               type="button"
               className="contact-main"
-              onClick={() => openApp("chat", { characterId: character.id })}
+              onClick={() => onSelect(character.id)}
             >
               <AvatarView avatar={character.avatar} className="avatar" />
               <span className="contact-info">
@@ -136,31 +140,10 @@ function ContactList({
                 <span className="contact-tagline">{character.tagline || "（无简介）"}</span>
               </span>
             </button>
-            <span className="contact-tools">
-              <button
-                type="button"
-                className="icon-btn"
-                title={`给 ${character.name} 打电话`}
-                aria-label={`给 ${character.name} 打电话`}
-                onClick={() => {
-                  startIncoming(character.id);
-                  bus.emit("call:incoming", { characterId: character.id });
-                }}
-              >
-                <Icon name="phone" size={16} />
-              </button>
-              <button
-                type="button"
-                className="icon-btn"
-                onClick={() => onEdit(character.id)}
-                aria-label={`编辑 ${character.name}`}
-              >
-                <Icon name="edit" size={16} />
-              </button>
-            </span>
+
           </li>
         ))}
-      </ul>
+      </ul><p className="contact-count">{visible.length} 位联系人</p>
     </div>
   );
 }
@@ -224,7 +207,8 @@ function CharacterEditor({ characterId, onDone }: { characterId: string | null; 
   };
 
   return (
-    <div className="editor">
+    <div className="editor contact-editor">
+      <nav className="contact-nav"><button onClick={onDone}>取消</button><strong>{character ? "编辑联系人" : "新建联系人"}</strong><button onClick={save} disabled={!draft.name.trim()}>完成</button></nav>
       <div className="editor-row">
         <label className="field avatar-field">
           <span className="field-label">头像（emoji 或图片网址）</span>
@@ -654,4 +638,8 @@ function ForgeWizard({ onDone, onManual }: { onDone: () => void; onManual: () =>
   );
 }
 
-export default function ContactsApp(props: AppProps) { const active=useStoryStore(state=>state.activeRunId); return <div style={{height:"100%",display:"flex",flexDirection:"column",minHeight:0}}><WorldModeSelector/><div style={{flex:1,minHeight:0}}>{active?<StoryChannel kind="status"/>:<DailyContactsApp {...props}/>}</div></div>; }
+export default function ContactsApp(props: AppProps) {
+  const active=useStoryStore(state=>state.activeRunId);
+  const [settings, showSettings]=useState(false);
+  return <div className="contacts-app">{active ? <><nav className="contact-nav"><button onClick={()=>usePhoneStore.getState().goHome()}><Icon name="back" size={19}/>桌面</button><strong>剧情联系人</strong><button onClick={()=>showSettings(!settings)}>世界</button></nav><StoryChannel kind="status"/></> : <DailyContactsApp {...props}/>}<button className="contact-world-link" onClick={()=>showSettings(!settings)}>世界与剧情设置</button>{settings && <WorldModeSelector/>}</div>;
+}
