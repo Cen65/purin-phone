@@ -1,3 +1,4 @@
+import { useLockStore } from "./lockStore";
 import { create } from "zustand";
 import { encodeAppRoute, parseAppRoute } from "../core/deeplink";
 
@@ -63,8 +64,8 @@ export const usePhoneStore = create<PhoneState>()((set) => ({
   },
   bumpBadge: (appId) =>
     set((state) => ({ badges: { ...state.badges, [appId]: (state.badges[appId] ?? 0) + 1 } })),
-  lock: () => set({ locked: true }),
-  unlock: () => set({ locked: false }),
+  lock: () => { useLockStore.getState().engage(); set({ locked: true }); },
+  unlock: () => { useLockStore.getState().release(); set({ locked: false }); },
 }));
 
 /** hashchange → openApp（避免循环：同路由直接忽略） */

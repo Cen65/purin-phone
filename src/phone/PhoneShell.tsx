@@ -1,3 +1,4 @@
+import { useLockStore } from "../state/lockStore";
 import { StatusBar } from "./StatusBar";
 import { HomeScreen } from "./HomeScreen";
 import { AppHost } from "./AppHost";
@@ -14,15 +15,15 @@ import { BeautyRuntime } from "./BeautyRuntime";
  */
 export function PhoneShell() {
   const activeAppId = usePhoneStore((s) => s.activeAppId);
-  const locked = usePhoneStore((s) => s.locked);
+  const transientLocked = usePhoneStore((s) => s.locked); const engaged=useLockStore(state=>state.engaged); const locked=transientLocked||engaged;
   return (
     <div className="phone-frame">
       <BeautyRuntime />
-      <StatusBar />
+      <div inert={locked} style={{display:"contents"}}><StatusBar />
       <div className="phone-content">{activeAppId ? <AppHost /> : <HomeScreen />}</div>
       {activeAppId && <NavBar />}
       <NotificationHost />
-      <CallHost />
+      <CallHost /></div>
       {locked && <LockScreen />}
     </div>
   );

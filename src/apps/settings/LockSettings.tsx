@@ -1,0 +1,4 @@
+import { useState } from "react";
+import { useLockStore } from "../../state/lockStore";
+import { usePhoneStore } from "../../state/phoneStore";
+export function LockSettings(){const store=useLockStore();const [pin,setPin]=useState("");const [message,setMessage]=useState("");return <details><summary>虚拟锁屏</summary><p className="field-hint">游戏内锁屏，不等于设备安全保护。忘记口令可在锁屏恢复，不删除其他数据。</p><label className="field">设置虚拟口令<input aria-label="虚拟锁屏口令" type="password" inputMode="numeric" maxLength={8} value={pin} onChange={event=>setPin(event.target.value)}/></label><button type="button" onClick={()=>{void store.configure(pin).then(()=>{setPin("");setMessage("虚拟口令已保存");}).catch(e=>setMessage(String(e.message)));}}>保存虚拟口令</button><button type="button" onClick={()=>usePhoneStore.getState().lock()}>立即锁屏</button>{store.hash&&<button type="button" onClick={()=>{if(confirm("移除虚拟口令？")){store.reset();setMessage("虚拟口令已移除");}}}>移除虚拟口令</button>}<p role="status">{message}</p></details>;}
