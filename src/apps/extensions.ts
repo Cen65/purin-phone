@@ -29,7 +29,7 @@ export const EXTENSIONS: Record<string, ExtensionDef> = {
     load: () => import("./inspect/ReverseApp"),
   },
   inspect: {
-    manifest: { id: "inspect", name: "查手机", icon: "⌕", version: "0.1.0", description: "查看虚构角色已有记录", category: "tools", order: 39 },
+    manifest: { id: "inspect", chrome: "fullscreen", name: "查手机", icon: "⌕", version: "0.1.0", description: "查看虚构角色已有记录", category: "tools", order: 39 },
     blurb: "按角色和世界查阅虚拟短信、社交、订单与日记。",
     load: () => import("./inspect/InspectApp"),
   },
