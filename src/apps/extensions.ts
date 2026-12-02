@@ -23,6 +23,11 @@ export interface ExtensionDef {
 }
 
 export const EXTENSIONS: Record<string, ExtensionDef> = {
+  music: {
+    manifest: { id: "music", name: "音乐", icon: "♪", version: "0.1.0", description: "本地音乐与一起听", category: "media", order: 37 },
+    blurb: "本地音频、播放列表与角色一起听。",
+    load: () => import("./music/MusicApp"),
+  },
   story: {
     manifest: { id: "story", name: "主线剧情", icon: "▤", version: "0.1.0", description: "剧情编辑、存档与分支", category: "game", order: 36 },
     blurb: "创建场景选择、绑定世界书，保存进度并探索不同分支。",

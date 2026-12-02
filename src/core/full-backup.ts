@@ -3,8 +3,9 @@ import { isBackupKey, isPortableKey, portableValue } from "./backup-data";
 import { listStoredImages, replaceStoredImages, type StoredImage } from "./imageStore";
 import { downloadTextFile } from "./download";
 import { beginMaintenance } from "./operations";
+import { listStoredAudios, replaceStoredAudios, type StoredAudio } from "./audioStore";
 
-export interface FullBackup { type: "purin.backup"; version: 2; createdAt: number; data: Record<string, string>; images: StoredImage[] }
+export interface FullBackup { type: "purin.backup"; version: 2; createdAt: number; data: Record<string, string>; images: StoredImage[]; audio?: StoredAudio[] }
 function validateState(key: string, value: unknown): void {
   if (!key.startsWith("purin.") || key === "purin.seed.v2") return;
   const fields: Record<string, string> = { "purin.characters": "characters", "purin.groups": "groups", "purin.worldbooks": "books", "purin.moments": "moments", "purin.notes": "notes", "purin.memory-facts": "facts", "purin.world-events": "events", "purin.apps": "installed" };
@@ -50,12 +51,14 @@ export function parseFullBackup(json: string): FullBackup {
     if (!image || typeof image.id !== "string" || !image.id || ids.has(image.id) || typeof image.dataUrl !== "string" || !/^data:image\/(png|jpeg|gif|webp);base64,/i.test(image.dataUrl) || !Number.isFinite(image.createdAt)) throw new Error("图片备份无效或 ID 重复");
     ids.add(image.id);
   }
-  return { type: "purin.backup", version: 2, createdAt: typeof pack.createdAt === "number" ? pack.createdAt : Date.now(), data, images: images as StoredImage[] };
+  const audio = pack.audio ?? [];
+  if (!Array.isArray(audio) || audio.some(item=>!item || typeof item.id!=="string" || !item.id || typeof item.dataUrl!=="string" || !/^data:audio\/[\w.+-]+;base64,/.test(item.dataUrl) || !Number.isFinite(item.createdAt)) || new Set(audio.map(item=>item.id)).size!==audio.length) throw new Error("音频备份无效");
+  return { type: "purin.backup", version: 2, createdAt: typeof pack.createdAt === "number" ? pack.createdAt : Date.now(), data, images: images as StoredImage[], ...(Object.hasOwn(pack,"audio")?{audio}: {}) };
 }
 
 export async function createFullBackup(): Promise<FullBackup> {
   const basic = createBackup();
-  const backup: FullBackup = { ...basic, version: 2, images: await listStoredImages() };
+  const backup: FullBackup = { ...basic, version: 2, images: await listStoredImages(), audio: await listStoredAudios() };
   if (new Blob([JSON.stringify(backup)]).size > 50 * 1024 * 1024) throw new Error("备份超过 50MB，请先减少大图片资源");
   return backup;
 }
@@ -88,11 +91,12 @@ export async function restoreFullBackup(json: string): Promise<number> {
   const release = beginMaintenance();
   try {
   const previousImages = await listStoredImages();
+  const previousAudio = pack.audio ? await listStoredAudios() : undefined;
   // v1 never contained images: keep existing ones when importing old exports.
   const legacy = (JSON.parse(json) as { version: number }).version === 1;
   if (!legacy) await replaceStoredImages(pack.images);
-  try { replaceBackupData(window.localStorage, pack.data); }
-  catch (error) { if (!legacy) await replaceStoredImages(previousImages); throw error; }
+  try { if (pack.audio) await replaceStoredAudios(pack.audio); replaceBackupData(window.localStorage, pack.data); }
+  catch (error) { if (!legacy) await replaceStoredImages(previousImages); if(previousAudio) await replaceStoredAudios(previousAudio); throw error; }
   return Object.keys(pack.data).length;
   } finally { release(); }
 }
