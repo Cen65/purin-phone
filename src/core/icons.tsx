@@ -7,6 +7,7 @@ import { useState, type ReactNode } from "react";
 import { useBeautyStore } from "../state/beautyStore";
 
 export type IconName =
+  | "bookmark"
   | "chat"
   | "contacts"
   | "notes"
@@ -44,6 +45,7 @@ export type IconName =
   | "home";
 
 const PATHS: Record<IconName, ReactNode> = {
+  bookmark: <path d="M6 3h12v18l-6-4-6 4z" />,
   chat: <path d="M21 14.5a2.5 2.5 0 0 1-2.5 2.5H8l-4 4V5.5A2.5 2.5 0 0 1 6.5 3h12A2.5 2.5 0 0 1 21 5.5z" />,
   contacts: (
     <>
