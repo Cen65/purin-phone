@@ -64,7 +64,7 @@ export const EXTENSIONS: Record<string, ExtensionDef> = {
     load: () => import("./shop/ShopApp"),
   },
   accounting: {
-    manifest: { id: "accounting", name: "记账", icon: "▦", version: "0.1.0", description: "月度收支与分类账本", category: "tools", order: 31 },
+    manifest: { id: "accounting", chrome: "fullscreen", name: "记账", icon: "▦", version: "0.1.0", description: "月度收支与分类账本", category: "tools", order: 31 },
     blurb: "手工记账、自动关联钱包、分类编辑与月度汇总。",
     load: () => import("./wallet/AccountingApp"),
   },
