@@ -23,6 +23,11 @@ export interface ExtensionDef {
 }
 
 export const EXTENSIONS: Record<string, ExtensionDef> = {
+  xiaohongshu: {
+    manifest: { id: "xiaohongshu", name: "小红书", icon: "▤", version: "0.1.0", description: "生活笔记与收藏", category: "social", order: 27 },
+    blurb: "可选的生活笔记、图文发现、收藏和评论。",
+    load: () => import("./social/SocialApp"),
+  },
   weibo: {
     manifest: { id: "weibo", name: "微博", icon: "◉", version: "0.1.0", description: "日常话题与角色动态", category: "social", order: 26 },
     blurb: "可选的话题广场、评论和转发，独立保存世界内微博。",

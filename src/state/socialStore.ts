@@ -4,7 +4,7 @@ import { safeLocalStorage } from "../core/storage";
 import { uid } from "../core/id";
 import { DAILY_SCOPE, useWorldEventsStore, type WorldScope } from "./worldEventsStore";
 
-export type SocialPlatform = "twitter" | "instagram" | "weibo";
+export type SocialPlatform = "twitter" | "instagram" | "weibo" | "xiaohongshu";
 export interface SocialPost extends WorldScope { id: string; platform: SocialPlatform; authorId: string; authorName: string; text: string; at: number; parentId?: string; imageId?: string; likes: string[]; reposts: string[]; saved: boolean }
 interface State {
   posts: SocialPost[]; following: Record<string, string[]>;
