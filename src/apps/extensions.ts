@@ -23,6 +23,11 @@ export interface ExtensionDef {
 }
 
 export const EXTENSIONS: Record<string, ExtensionDef> = {
+  health: {
+    manifest: { id: "health", name: "健康", icon: "♡", version: "0.1.0", description: "主动填写生活记录", category: "tools", order: 34 },
+    blurb: "饮水、睡眠、运动与饮食，周期记录可选。",
+    load: () => import("./health/HealthApp"),
+  },
   food: {
     manifest: { id: "food", name: "外卖", icon: "♧", version: "0.1.0", description: "虚拟选餐与配送", category: "tools", order: 33 },
     blurb: "商家选餐、虚拟支付、备餐配送和退款。",
