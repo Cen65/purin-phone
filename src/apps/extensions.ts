@@ -23,6 +23,11 @@ export interface ExtensionDef {
 }
 
 export const EXTENSIONS: Record<string, ExtensionDef> = {
+  wallet: {
+    manifest: { id: "wallet", name: "钱包", icon: "▱", version: "0.1.0", description: "虚拟余额与统一流水", category: "tools", order: 29 },
+    blurb: "虚拟收支、可追溯流水与撤销，不涉及真实资金。",
+    load: () => import("./wallet/WalletApp"),
+  },
   couple: {
     manifest: { id: "couple", name: "情侣空间", icon: "♡", version: "0.1.0", description: "纪念日、留言与共同相册", category: "social", order: 28 },
     blurb: "每个角色独立的纪念日、留言、愿望清单和本地相册。",

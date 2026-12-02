@@ -1,0 +1,6 @@
+import { beforeEach, expect, it } from "vitest";
+import { moneyCents, useWalletStore } from "./walletStore";
+beforeEach(() => useWalletStore.setState({ entries: [] }));
+it("uses integer cents and rejects ambiguous amounts", () => { expect(moneyCents("0.29")).toBe(29); expect(moneyCents("10.1")).toBe(1010); for (const amount of ["-1", "0", "1.001", "1e3", "NaN", "01", ""]) expect(() => moneyCents(amount)).toThrow(); });
+it("insufficient balance and mismatched duplicate cannot mutate ledger", () => { const s = useWalletStore.getState(); s.post("in", 100, "收入"); s.post("out", -29, "支出"); s.post("out", -29, "支出"); expect(s.balance()).toBe(71); expect(() => s.post("no", -72, "失败")).toThrow(); expect(() => s.post("out", -30, "支出")).toThrow(); expect(useWalletStore.getState().entries).toHaveLength(2); });
+it("reversal is idempotent and cannot overdraw or reverse a reversal", () => { const s = useWalletStore.getState(); const income = s.post("in", 100, "收入"); const expense = s.post("out", -80, "支出"); expect(() => s.reverse(income.id)).toThrow(); const reversed = s.reverse(expense.id); s.reverse(expense.id); expect(s.balance()).toBe(100); expect(useWalletStore.getState().entries).toHaveLength(3); expect(() => s.reverse(reversed.id)).toThrow(); s.reverse(income.id); expect(s.balance()).toBe(0); });
