@@ -23,6 +23,11 @@ export interface ExtensionDef {
 }
 
 export const EXTENSIONS: Record<string, ExtensionDef> = {
+  accounting: {
+    manifest: { id: "accounting", name: "记账", icon: "▦", version: "0.1.0", description: "月度收支与分类账本", category: "tools", order: 31 },
+    blurb: "手工记账、自动关联钱包、分类编辑与月度汇总。",
+    load: () => import("./wallet/AccountingApp"),
+  },
   alipay: {
     manifest: { id: "alipay", name: "支付宝", icon: "支", version: "0.1.0", description: "虚拟转账与收款", category: "tools", order: 30 },
     blurb: "模拟转账、收款与退款，共用钱包；不接真实资金。",
