@@ -169,6 +169,7 @@ export const EXTENSIONS: Record<string, ExtensionDef> = {
   anniversary: {
     manifest: {
       id: "anniversary",
+      chrome: "fullscreen",
       name: "纪念日",
       icon: "💞",
       version: "0.1.0",

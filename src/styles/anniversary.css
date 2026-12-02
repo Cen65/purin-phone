@@ -1,0 +1,22 @@
+.anniversary-app { background: #f6f5f2; }
+.anniversary-heading { font-size: 26px; font-weight: 500; margin: 14px 0 24px; }
+.anniversary-search { display: flex; align-items: center; gap: 8px; padding: 0 12px; background: #eae8e3; border-radius: 12px; margin-bottom: 26px; color: #aaa; }
+.anniversary-search input { background: transparent; border: none; height: 39px; font-size: 13px; }
+.anniversary-cards { display: flex; flex-direction: column; gap: 14px; }
+.anniversary-cards > button { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 24px 18px; background: #fff; border-radius: 16px; text-align: left; }
+.anniversary-cards > button > span { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 13px; }
+.anniversary-cards b { font-size: 16px; font-weight: 500; overflow-wrap: anywhere; }
+.anniversary-cards small { font-size: 10px; color: #aaa092; }
+.anniversary-cards > button > div { display: flex; flex-direction: column; align-items: center; gap: 5px; color: #aa967d; }
+.anniversary-cards strong { font: 35px/1.2 Georgia,serif; }
+.anniversary-reading { text-align: center; padding: 40px 16px; }
+.anniversary-reading > svg { margin: 0 auto 28px; color: #c4b29b; }
+.anniversary-reading h1 { font: 27px/1.8 Georgia,'Songti SC',serif; overflow-wrap: anywhere; margin: 0 0 25px; }
+.anniversary-reading p { font-size: 12px; color: #b1a28f; margin: 0 0 20px; }
+.anniversary-reading > strong { font: 75px/1.4 Georgia,serif; color: #aa967d; }
+.anniversary-reading strong small { font: 13px -apple-system,sans-serif; margin-left: 10px; }
+.anniversary-reading > span { display: block; color: #aaa092; font-size: 11px; margin: 20px 0 45px; }
+.anniversary-reading > div { background: #eee9df; border-radius: 14px; padding: 22px 12px; color: #a08d72; font-size: 12px; margin-bottom: 30px; }
+.anniversary-reading > div b { font-size: 20px; font-weight: 400; margin: 0 7px; }
+.anniversary-app .money-primary { background: #b5a18a; }
+.anniversary-app .money-sheet { background: #f6f5f2; }

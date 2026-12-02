@@ -1,3 +1,7 @@
+import { Icon } from "../../core/icons";
+import { usePhoneStore } from "../../state/phoneStore";
+import "../../styles/money.css";
+import "../../styles/anniversary.css";
 import { useState } from "react";
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
@@ -18,7 +22,7 @@ export interface AnniversaryItem {
 
 interface AnniversaryState {
   items: AnniversaryItem[];
-  addItem: (item: Omit<AnniversaryItem, "id">) => void;
+  addItem: (item: Omit<AnniversaryItem, "id">, id?: string) => void;
   removeItem: (id: string) => void;
 }
 
@@ -26,7 +30,7 @@ export const useAnniversaryStore = create<AnniversaryState>()(
   persist(
     (set) => ({
       items: [],
-      addItem: (item) => set((state) => ({ items: [...state.items, { ...item, id: uid() }] })),
+      addItem: (item, id) => { if (!item.title.trim() || item.title.length > 24 || !/^\d{4}-\d{2}-\d{2}$/.test(item.date) || !Number.isFinite(Date.parse(item.date)) || new Date(item.date).toISOString().slice(0,10)!==item.date) throw new Error("请填写名称和有效日期"); set(state => ({items:id?state.items.map(entry=>entry.id===id?{...item,id}:entry):[...state.items,{...item,id:uid()}]})); },
       removeItem: (id) => set((state) => ({ items: state.items.filter((x) => x.id !== id) })),
     }),
     { name: "purin.app.anniversary", version: 1, storage: createJSONStorage(() => safeLocalStorage) },
@@ -58,83 +62,8 @@ export function daysToNextAnniversary(date: string, now: number): number {
 }
 
 export default function AnniversaryApp(_props: AppProps) {
-  const items = useAnniversaryStore((s) => s.items);
-  const characters = useCharactersStore((s) => s.characters);
-  const [title, setTitle] = useState("");
-  const [date, setDate] = useState("");
-  const [characterId, setCharacterId] = useState("");
-
-  const add = () => {
-    const t = title.trim();
-    if (!t || !date) return;
-    useAnniversaryStore.getState().addItem({
-      title: t,
-      date,
-      characterId: characterId || undefined,
-    });
-    setTitle("");
-    setDate("");
-    setCharacterId("");
-  };
-
-  const nameOf = (id?: string) => characters.find((c) => c.id === id)?.name;
-
-  return (
-    <div className="anniv">
-      <div className="anniv-list">
-        {items.length === 0 && <div className="anniv-empty">还没有纪念日。加一个开始的日子吧。</div>}
-        {items.map((item) => {
-          const days = daysSince(item.date, Date.now());
-          const next = daysToNextAnniversary(item.date, Date.now());
-          return (
-            <div key={item.id} className="anniv-card">
-              <div className="anniv-card-head">
-                <span className="anniv-title">{item.title}</span>
-                <button
-                  type="button"
-                  className="icon-btn ghost"
-                  onClick={() => useAnniversaryStore.getState().removeItem(item.id)}
-                  aria-label="删除"
-                >
-                  ✕
-                </button>
-              </div>
-              <div className="anniv-days">
-                第 <b>{days}</b> 天
-                {nameOf(item.characterId) && <span className="anniv-with"> · 和{nameOf(item.characterId)}</span>}
-              </div>
-              <div className="anniv-next">
-                {item.date} · 下一个周年还有 {next} 天
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      <div className="anniv-composer">
-        <div className="field">
-          <label>名称</label>
-          <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="在一起" maxLength={24} />
-        </div>
-        <div className="field">
-          <label>开始日期</label>
-          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
-        </div>
-        <div className="field">
-          <label>和谁（可选）</label>
-          <select value={characterId} onChange={(e) => setCharacterId(e.target.value)}>
-            <option value="">—</option>
-            {characters.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-        </div>
-        <button type="button" className="primary" onClick={add} disabled={!title.trim() || !date}>
-          记住这一天
-        </button>
-      </div>
-    </div>
-  );
+  const items=useAnniversaryStore(state=>state.items);const characters=useCharactersStore(state=>state.characters);const [selected,select]=useState<string>();const [compose,setCompose]=useState(false);const [editing,setEditing]=useState<string>();const [title,setTitle]=useState("");const [date,setDate]=useState("");const [characterId,setCharacterId]=useState("");const [query,setQuery]=useState("");const [error,setError]=useState("");
+  const nameOf=(id?:string)=>characters.find(role=>role.id===id)?.name;const detail=items.find(item=>item.id===selected);const visible=items.filter(item=>(item.title+(nameOf(item.characterId)??"")).includes(query));
+  function start(item?:AnniversaryItem){setEditing(item?.id);setTitle(item?.title??"");setDate(item?.date??"");setCharacterId(item?.characterId??"");setError("");setCompose(true);}
+  return <div className="money-app anniversary-app"><header className="money-nav"><button aria-label={detail?"返回纪念日列表":"返回桌面"} onClick={()=>detail?select(undefined):usePhoneStore.getState().goHome()}><Icon name="back" size={22}/></button><strong>{detail?"纪念日":"重要的日子"}</strong><button aria-label="添加纪念日" onClick={()=>start()}><Icon name="plus" size={24}/></button></header><main className="money-scroll">{detail?<section className="anniversary-reading"><Icon name="heart" size={38}/><h1>{detail.title}</h1><p>{daysSince(detail.date,Date.now())>0?"已经一起走过":"距离这一天还有"}</p><strong>{daysSince(detail.date,Date.now())>0?daysSince(detail.date,Date.now()):1-daysSince(detail.date,Date.now())}<small>天</small></strong><span>{detail.date}{nameOf(detail.characterId)?` · 和${nameOf(detail.characterId)}`:""}</span>{daysSince(detail.date,Date.now())>0&&<div>下一个周年还有 <b>{daysToNextAnniversary(detail.date,Date.now())}</b> 天</div>}<button className="money-primary" onClick={()=>start(detail)}>编辑纪念日</button><button className="money-danger" onClick={()=>{if(confirm("删除这个纪念日？")){useAnniversaryStore.getState().removeItem(detail.id);select(undefined);}}}>删除纪念日</button></section>:<><h1 className="anniversary-heading">值得记住的每一天</h1><label className="anniversary-search"><Icon name="search" size={17}/><input aria-label="搜索纪念日" placeholder="搜索" value={query} onChange={e=>setQuery(e.target.value)}/></label>{visible.length?<div className="anniversary-cards">{visible.map(item=>{const days=daysSince(item.date,Date.now());return <button key={item.id} onClick={()=>select(item.id)}><span><b>{item.title}</b><small>{item.date}{nameOf(item.characterId)?` · ${nameOf(item.characterId)}`:""}</small></span><div><strong>{days>0?days:1-days}</strong><small>{days>0?"天 · 已相伴":"天 · 倒计时"}</small></div></button>;})}</div>:<section className="money-empty"><Icon name="heart" size={40}/><h2>{query?"没有找到纪念日":"还没有纪念日"}</h2><p>记下一个开始，让时间慢慢有了意义。</p></section>}</>}</main>{compose&&<div className="money-sheet" role="dialog" aria-modal="true" aria-label="编辑纪念日"><header><button onClick={()=>setCompose(false)}>取消</button><strong>{editing?"编辑纪念日":"新的纪念日"}</strong><span/></header><div className="money-sheet-body"><label className="field">名称<input aria-label="纪念日名称" placeholder="在一起" maxLength={24} value={title} onChange={e=>setTitle(e.target.value)}/></label><label className="field">开始日期<input aria-label="纪念日日期" type="date" value={date} onChange={e=>setDate(e.target.value)}/></label><label className="field">和谁（可选）<select aria-label="纪念日角色" value={characterId} onChange={e=>setCharacterId(e.target.value)}><option value="">独属于我的日子</option>{characters.map(role=><option key={role.id} value={role.id}>{role.name}</option>)}</select></label>{error&&<p className="money-error" role="alert">{error}</p>}<button className="money-primary" disabled={!title.trim()||!date} onClick={()=>{try{useAnniversaryStore.getState().addItem({title:title.trim(),date,characterId:characterId||undefined},editing);setCompose(false);select(undefined);}catch(e){setError(e instanceof Error?e.message:"保存失败");}}}>记住这一天</button></div></div>}</div>;
 }
