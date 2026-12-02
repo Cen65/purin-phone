@@ -2,7 +2,9 @@
 
 一个跑在浏览器里的"手机"：桌面、App、通知、主题一应俱全，里面的角色由任意
 OpenAI 兼容 API（OpenAI / DeepSeek / 硅基流动 / Ollama / LM Studio …）驱动。
-纯前端项目，无后端、无数据库，数据全部留在本地浏览器。
+纯前端虚拟手机，使用浏览器 localStorage 与 IndexedDB 保存数据。模型请求发往用户自行配置的服务。
+
+当前 0.2.0：默认浅白玻璃桌面与四个基础入口。短信、推特及可选社交、情侣空间、虚拟钱包/支付/记账/购物/外卖、健康记录、主线编辑与分支、线下场景、音乐、日记、查/反查手机和桌面助手按需使用。验证状态见 [开发路线](docs/ROADMAP.md) 与 [发布记录](docs/RELEASE-0.2.md)。本地通过不代表生产已经上线。
 
 ## 快速开始
 
@@ -45,10 +47,10 @@ pnpm preview  # 预览构建产物
 | 通知中心 | 🔔 下拉收件箱（最近 20 条）、未读角标、点击跳转；锁屏大时钟 |
 | 深链路由 | `#/app/{id}?{params}` hash 同步，刷新还原、浏览器前进/后退 |
 | 多服务商 | Provider 抽象 + 注册表；常用预设一键填入（DeepSeek/OpenAI/Kimi/硅基流动/OpenRouter/Ollama） |
-| 主题 | CSS 变量主题系统，默认樱粉，内置樱粉/清白/夜色/抹茶/布丁/夜葡萄六套，`purin.theme` JSON 主题包导入导出 |
+| 主题 | CSS 变量主题系统，默认浅白玻璃，内置樱粉/清白/夜色/抹茶/布丁/夜葡萄六套，`purin.theme` JSON 主题包导入导出 |
 | 生图 | 聊天里 `/画 xxx` 生成图片（设置里填生图模型，如 Kwai-Kolors）；图片存 IndexedDB，不占 localStorage |
 | 语音 | 自动朗读 AI 回复（音量图标开关）+ 麦克风语音输入（Web Speech API，Chrome/Edge） |
-| 备份 | 设置页一键导出/导入全量 JSON（角色/聊天/世界书/授权绑定），换设备可搬家 |
+| 备份 | 设置页一键导出/导入全量 JSON（角色/聊天/世界书/图片/音频；排除API密钥与授权设备绑定），换设备可搬家 |
 | PWA | manifest + Service Worker：可安装到桌面/手机主屏，断网也能打开（192/512/maskable PNG 图标 + apple-touch-icon） |
 | 持久化 | zustand persist + localStorage 适配层（未来无痛换 IndexedDB） |
 | 事件总线 | 类型化事件解耦：聊天完成 → 通知 → 角标，App 之间零直接依赖 |

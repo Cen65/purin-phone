@@ -422,8 +422,8 @@ export default function SettingsApp(_props: AppProps) {
           {unbindMessage ? <p className="about-text">{unbindMessage}</p> : null}
         </Field>
         <p className="about-text">
-          Purin v0.1.0 —— 一部跑在浏览器里的虚拟手机。
-          桌面上的每个应用都通过 App 注册表接入，欢迎按 docs/EXTENDING.md 写一个自己的 App。
+          Purin v0.2.0 —— 一部跑在浏览器里的虚拟手机。
+          数据保存在当前浏览器，可在备份中导出；扩展应用可在应用商店按需安装。
         </p>
       </Section>
     </div>
