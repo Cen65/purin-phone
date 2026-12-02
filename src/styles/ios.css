@@ -70,3 +70,7 @@ body { font-family: var(--beauty-font, system-ui), -apple-system, "PingFang SC",
 .kakao-brand small { font-size: 10px; color: var(--c-text-dim); }
 .kakao-surface .chat-list-row { border-radius: 18px; margin: 5px 8px; width: calc(100% - 16px); background: var(--c-surface); border: 1px solid var(--c-border); }
 .kakao-surface .bubble { border-radius: 22px; }
+.assistant-handle { position:absolute; z-index:30; width:44px; height:44px; border-radius:50%; background:var(--glass-strong); color:var(--c-text); border:1px solid var(--c-border); display:grid; place-items:center; touch-action:none; box-shadow:0 4px 16px #0001; }
+.assistant-panel { position:absolute; z-index:31; left:12px; right:12px; bottom:78px; max-height:65%; overflow-y:auto; padding:16px; background:var(--c-surface); border:1px solid var(--c-border); border-radius:20px; box-shadow:0 10px 40px #0002; }
+.assistant-panel p { overflow-wrap:anywhere; }
+.assistant-panel button { min-height:44px; }

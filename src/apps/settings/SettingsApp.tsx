@@ -1,3 +1,4 @@
+import { AssistantSettings } from "../../phone/DesktopAssistant";
 import { LockSettings } from "./LockSettings";
 import { useRef, useState } from "react";
 import type { AppProps } from "../types";
@@ -404,7 +405,7 @@ export default function SettingsApp(_props: AppProps) {
       <WorldJournal />
       <MemoryPanel />
       <BeautyManager />
-      <LockSettings />
+      <AssistantSettings /><LockSettings />
       <Section title="关于">
         <Field label="授权状态" hint="商用激活码方案接入点，见 docs/COMMERCIAL-DESIGN.md">
           <p className="about-text">{entitlementText}</p>
