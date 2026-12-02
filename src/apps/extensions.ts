@@ -23,6 +23,11 @@ export interface ExtensionDef {
 }
 
 export const EXTENSIONS: Record<string, ExtensionDef> = {
+  reverse: {
+    manifest: { id: "reverse", name: "反查手机", icon: "⌕", version: "0.1.0", description: "按授权分享虚拟记录", category: "tools", order: 40 },
+    blurb: "明确选择角色可见的虚拟内容，随时撤销。",
+    load: () => import("./inspect/ReverseApp"),
+  },
   inspect: {
     manifest: { id: "inspect", name: "查手机", icon: "⌕", version: "0.1.0", description: "查看虚构角色已有记录", category: "tools", order: 39 },
     blurb: "按角色和世界查阅虚拟短信、社交、订单与日记。",
