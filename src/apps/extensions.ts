@@ -74,7 +74,7 @@ export const EXTENSIONS: Record<string, ExtensionDef> = {
     load: () => import("./wallet/PaymentApp"),
   },
   wallet: {
-    manifest: { id: "wallet", name: "钱包", icon: "▱", version: "0.1.0", description: "虚拟余额与统一流水", category: "tools", order: 29 },
+    manifest: { id: "wallet", chrome: "fullscreen", name: "钱包", icon: "▱", version: "0.1.0", description: "虚拟余额与统一流水", category: "tools", order: 29 },
     blurb: "虚拟收支、可追溯流水与撤销，不涉及真实资金。",
     load: () => import("./wallet/WalletApp"),
   },
