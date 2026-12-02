@@ -59,7 +59,7 @@ export const EXTENSIONS: Record<string, ExtensionDef> = {
     load: () => import("./shop/FoodApp"),
   },
   shop: {
-    manifest: { id: "shop", name: "淘宝", icon: "淘", version: "0.1.0", description: "虚拟商品与订单", category: "tools", order: 32 },
+    manifest: { id: "shop", chrome: "fullscreen", name: "淘宝", icon: "淘", version: "0.1.0", description: "虚拟商品与订单", category: "tools", order: 32 },
     blurb: "购物车、虚拟支付、模拟物流与退款，接入统一钱包。",
     load: () => import("./shop/ShopApp"),
   },
