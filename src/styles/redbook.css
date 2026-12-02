@@ -1,0 +1,58 @@
+.rb-app { background: #fff; }
+.rb-header { min-height: 58px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; }
+.rb-feed-tabs { display: flex; gap: 25px; font-size: 17px; }
+.rb-feed-tabs button { padding: 7px 0; color: #999; position: relative; }
+.rb-feed-tabs [aria-pressed=true] { color: #222; font-weight: 600; }
+.rb-feed-tabs [aria-pressed=true]::after { content: ''; position: absolute; bottom: 0; height: 3px; border-radius: 2px; background: #ff2442; width: 22px; left: calc(50% - 11px); }
+.rb-header .community-search { flex: 1; margin: 0; }
+.rb-header .community-person { flex: 1; }
+.rb-header details { position: relative; }
+.rb-header summary { list-style: none; cursor: pointer; padding: 8px; }
+.rb-header details > button { position: absolute; right: 0; top: 34px; background: white; width: 100px; padding: 14px; box-shadow: 0 5px 20px #0002; border-radius: 10px; color: #d33; z-index: 2; }
+.rb-categories { display: flex; gap: 24px; overflow-x: auto; padding: 8px 16px 14px; flex: none; font-size: 13px; color: #999; }
+.rb-categories [aria-pressed=true] { color: #222; }
+.rb-masonry { columns: 2; column-gap: 8px; padding: 0 8px 14px; background: #fafafa; }
+.rb-note { break-inside: avoid; display: inline-block; width: 100%; background: white; border-radius: 8px; overflow: hidden; margin-bottom: 8px; }
+.rb-note > button { display: block; width: 100%; text-align: left; }
+.rb-app .social-photo { width: 100%; display: block; object-fit: cover; max-height: 360px; margin: 0; border-radius: 0; }
+.rb-note-text { min-height: 190px; padding: 24px 18px; background: #ede9e4; color: #6f665f; display: flex; align-items: center; justify-content: center; font: 19px/1.7 Georgia,'Songti SC',serif; text-align: center; overflow-wrap: anywhere; }
+.rb-note:nth-child(3n) .rb-note-text { min-height: 240px; background: #e5e9e5; color: #647060; }
+.rb-note h2 { font-size: 14px; line-height: 1.6; margin: 9px 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.rb-note footer { display: flex; align-items: center; justify-content: space-between; padding: 0 10px 10px; gap: 5px; }
+.rb-note footer button { display: flex; align-items: center; gap: 4px; color: #888; font-size: 11px; min-width: 0; }
+.rb-note footer > button:first-child { flex: 1; overflow: hidden; }
+.rb-note footer span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rb-note [aria-pressed=true], .rb-detail-actions [aria-pressed=true] { color: #ff2442; }
+.rb-nav { display: flex; justify-content: space-around; align-items: center; min-height: 57px; border-top: 1px solid #eee; flex-shrink: 0; }
+.rb-nav > button { font-size: 14px; color: #888; padding: 10px 8px; }
+.rb-nav [aria-current=page] { font-weight: 600; color: #222; }
+.rb-nav > button:nth-child(3) { padding: 5px 10px; border-radius: 8px; color: white; background: #ff2442; }
+.rb-app .community-follow { border: 1px solid #ff2442; color: #ff2442; border-radius: 20px; padding: 6px 16px; }
+.rb-app .community-primary { background: #ff2442; }
+.rb-app .community-composer > header > button { color: #ff2442; }
+.rb-profile { padding: 14px 22px 20px; }
+.rb-profile-top { display: flex; gap: 20px; align-items: center; }
+.rb-profile-top .avatar { border-radius: 50%; }
+.rb-profile h1 { font-size: 22px; margin: 0 0 8px; }
+.rb-profile small { color: #999; font-size: 10px; }
+.rb-profile p { font-size: 13px; line-height: 1.8; margin: 20px 0; }
+.rb-profile-count { display: flex; gap: 28px; align-items: center; }
+.rb-profile-count > span { display: flex; flex-direction: column; gap: 5px; font-size: 11px; color: #888; text-align: center; }
+.rb-profile-count b { color: #222; font-size: 16px; }
+.rb-profile-count > button { margin-left: auto; }
+.rb-profile-tabs { display: flex; justify-content: center; gap: 35px; border-bottom: 1px solid #eee; margin-bottom: 12px; }
+.rb-profile-tabs button { padding: 12px 0; color: #999; }
+.rb-profile-tabs [aria-pressed=true] { border-bottom: 3px solid #ff2442; color: #222; }
+.rb-detail-cover { width: 100%; }
+.rb-detail-cover .social-photo { max-height: 500px; object-fit: contain; }
+.rb-text-cover { min-height: 300px; display: flex; align-items: center; justify-content: center; padding: 36px; background: #ede9e4; color: #6f665f; text-align: center; font: 26px/1.8 Georgia,'Songti SC',serif; overflow-wrap: anywhere; }
+.rb-detail-text { padding: 20px 18px; }
+.rb-detail-text h1 { margin: 0 0 12px; font-size: 19px; line-height: 1.6; overflow-wrap: anywhere; }
+.rb-detail-text p { font-size: 15px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rb-detail-text small { font-size: 10px; color: #aaa; }
+.rb-comments { padding: 18px; border-top: 1px solid #eee; }
+.rb-comments h2 { font-size: 12px; color: #888; font-weight: 400; margin: 0 0 24px; }
+.rb-comments .wb-comment b { color: #999; }
+.rb-detail-actions { display: flex; align-items: center; gap: 17px; padding: 12px 14px; border-top: 1px solid #eee; flex-shrink: 0; min-height: 58px; }
+.rb-detail-actions > button { display: flex; gap: 4px; align-items: center; font-size: 12px; }
+.rb-detail-actions .rb-write { flex: 1; color: #999; background: #f4f4f4; padding: 10px; border-radius: 20px; font-size: 11px; min-width: 0; }

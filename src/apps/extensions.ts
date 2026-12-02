@@ -84,9 +84,9 @@ export const EXTENSIONS: Record<string, ExtensionDef> = {
     load: () => import("./anniversary/CoupleApp"),
   },
   xiaohongshu: {
-    manifest: { id: "xiaohongshu", name: "小红书", icon: "▤", version: "0.1.0", description: "生活笔记与收藏", category: "social", order: 27 },
+    manifest: { id: "xiaohongshu", chrome: "fullscreen", name: "小红书", icon: "▤", version: "0.1.0", description: "生活笔记与收藏", category: "social", order: 27 },
     blurb: "可选的生活笔记、图文发现、收藏和评论。",
-    load: () => import("./social/SocialApp"),
+    load: () => import("./social/RedbookApp"),
   },
   weibo: {
     manifest: { id: "weibo", chrome: "fullscreen", name: "微博", icon: "◉", version: "0.1.0", description: "日常话题与角色动态", category: "social", order: 26 },
