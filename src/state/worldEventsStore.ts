@@ -5,7 +5,7 @@ import { uid } from "../core/id";
 
 export interface WorldScope { worldId: string; branchId: string }
 export const DAILY_SCOPE: WorldScope = { worldId: "daily", branchId: "main" };
-export type WorldEventType = "chat.message" | "sms.message" | "social.post" | "diary.entry" | "purchase.order";
+export type WorldEventType = "chat.message" | "sms.message" | "social.post" | "diary.entry" | "purchase.order" | "story.step";
 export interface WorldEvent extends WorldScope {
   id: string;
   sourceId: string;

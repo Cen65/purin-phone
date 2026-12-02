@@ -23,6 +23,11 @@ export interface ExtensionDef {
 }
 
 export const EXTENSIONS: Record<string, ExtensionDef> = {
+  story: {
+    manifest: { id: "story", name: "主线剧情", icon: "▤", version: "0.1.0", description: "剧情编辑、存档与分支", category: "game", order: 36 },
+    blurb: "创建场景选择、绑定世界书，保存进度并探索不同分支。",
+    load: () => import("./story/StoryApp"),
+  },
   health: {
     manifest: { id: "health", name: "健康", icon: "♡", version: "0.1.0", description: "主动填写生活记录", category: "tools", order: 34 },
     blurb: "饮水、睡眠、运动与饮食，周期记录可选。",
