@@ -265,6 +265,7 @@ interface TileDef {
 
 /** 内置 App 的磁贴渐变（亮→深 135°，粉系调和的柔和配色）；远程/未知 App 回退 emoji */
 const APP_TILES: Record<string, TileDef> = {
+  inspect: { icon: "eye", from: "#fafafa", to: "#e5e7eb" },
   diary: { icon: "edit", from: "#fafafa", to: "#e5e7eb" },
   music: { icon: "volume", from: "#fafafa", to: "#e5e7eb" },
   story: { icon: "worldbook", from: "#fafafa", to: "#e5e7eb" },

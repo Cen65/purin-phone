@@ -23,6 +23,11 @@ export interface ExtensionDef {
 }
 
 export const EXTENSIONS: Record<string, ExtensionDef> = {
+  inspect: {
+    manifest: { id: "inspect", name: "查手机", icon: "⌕", version: "0.1.0", description: "查看虚构角色已有记录", category: "tools", order: 39 },
+    blurb: "按角色和世界查阅虚拟短信、社交、订单与日记。",
+    load: () => import("./inspect/InspectApp"),
+  },
   diary: {
     manifest: { id: "diary", name: "日记", icon: "▤", version: "0.1.0", description: "按日期记录生活", category: "tools", order: 38 },
     blurb: "手写或依据已发生事件生成草稿，编辑后保存。",
