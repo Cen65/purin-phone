@@ -34,6 +34,7 @@ export function registerBuiltinApps(): void {
   });
   registerApp({
     id: "store",
+    chrome: "fullscreen",
     name: "应用商店",
     icon: "🛍️",
     version: "0.1.0",
