@@ -23,6 +23,11 @@ export interface ExtensionDef {
 }
 
 export const EXTENSIONS: Record<string, ExtensionDef> = {
+  couple: {
+    manifest: { id: "couple", name: "情侣空间", icon: "♡", version: "0.1.0", description: "纪念日、留言与共同相册", category: "social", order: 28 },
+    blurb: "每个角色独立的纪念日、留言、愿望清单和本地相册。",
+    load: () => import("./anniversary/CoupleApp"),
+  },
   xiaohongshu: {
     manifest: { id: "xiaohongshu", name: "小红书", icon: "▤", version: "0.1.0", description: "生活笔记与收藏", category: "social", order: 27 },
     blurb: "可选的生活笔记、图文发现、收藏和评论。",
