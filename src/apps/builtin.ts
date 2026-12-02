@@ -44,6 +44,7 @@ export function registerBuiltinApps(): void {
   });
   registerApp({
     id: "settings",
+    chrome: "fullscreen",
     name: "设置",
     icon: "⚙️",
     version: "0.1.0",

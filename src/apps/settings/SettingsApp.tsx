@@ -1,6 +1,9 @@
+import { Icon } from "../../core/icons";
+import { usePhoneStore } from "../../state/phoneStore";
+import "../../styles/settings.css";
 import { AssistantSettings } from "../../phone/DesktopAssistant";
 import { LockSettings } from "./LockSettings";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { AppProps } from "../types";
 import { useSettingsStore } from "../../state/settingsStore";
 import { listProviders, getProvider } from "../../ai/providers";
@@ -20,7 +23,27 @@ import { BeautyManager } from "./BeautyManager";
  * 设置 App：AI 服务（含服务商预设）、聊天、外观、用户画像。
  * 新注册的 Provider / 主题会自动出现在下拉框里——注册表模式的直接收益。
  */
+const SETTINGS_PAGES = [
+  ["persona","个人资料","contacts","昵称与个人信息"],
+  ["ai","AI 服务","sparkle","模型服务与连接"],
+  ["chat","聊天","chat","主动消息、语音与上下文"],
+  ["appearance","外观","image","主题、字体与显示"],
+  ["beauty","美化包","edit","图标、壁纸与自定义布局"],
+  ["memory","共同记忆","worldbook","角色记忆与来源"],
+  ["journal","共同经历","notes","日常世界里的记录"],
+  ["assistant","桌面小助手","contacts","陪伴角色与快捷入口"],
+  ["lock","锁屏","lock","虚拟口令与锁屏"],
+  ["backup","备份与恢复","download","导出、恢复本机数据"],
+  ["about","关于","info","版本与授权状态"],
+] as const;
+
 export default function SettingsApp(_props: AppProps) {
+  const requested = usePhoneStore(state=>state.params.settings) as {section?:string}|undefined;
+  const [page,setPage] = useState(SETTINGS_PAGES.some(item=>item[0]===requested?.section)?requested!.section!:"home");
+  const [query,setQuery] = useState("");
+  const settingsBody = useRef<HTMLElement>(null);
+  useEffect(()=>{settingsBody.current?.scrollTo(0,0);},[page]);
+  useEffect(()=>{setPage(SETTINGS_PAGES.some(item=>item[0]===requested?.section)?requested!.section!:"home");},[requested?.section]);
   const api = useSettingsStore((s) => s.api);
   const persona = useSettingsStore((s) => s.persona);
   const themeId = useSettingsStore((s) => s.themeId);
@@ -137,9 +160,12 @@ export default function SettingsApp(_props: AppProps) {
   };
 
   return (
-    <div className="settings">
+    <div className="settings-native" data-settings-page={page}>
+      <header className="settings-navigation"><button aria-label={page==="home"?"返回桌面":"返回设置"} onClick={()=>page==="home"?usePhoneStore.getState().goHome():setPage("home")}><Icon name="back" size={22}/>{page==="home"?"桌面":"设置"}</button>{page!=="home"&&<h1>{SETTINGS_PAGES.find(item=>item[0]===page)?.[1]??"设置"}</h1>}<span/></header>
+      <main className="settings-body" ref={settingsBody}>
+      {page==="home"&&<><h1 className="settings-heading">设置</h1><label className="settings-search"><Icon name="search" size={17}/><input aria-label="搜索设置" placeholder="搜索" value={query} onChange={e=>setQuery(e.target.value)}/></label><button className="settings-persona" onClick={()=>setPage("persona")}><span>{(persona.nickname||"我").slice(0,1)}</span><div><strong>{persona.nickname||"我的小手机"}</strong><small>个人资料与昵称</small></div><Icon name="back" size={15}/></button><section className="settings-directory">{SETTINGS_PAGES.filter(item=>item[0]!=="persona"&&(item[1]+item[3]).includes(query)).map(([id,title,icon,description])=><button key={id} aria-label={title} onClick={()=>setPage(id)}><span className="settings-item-icon"><Icon name={icon} size={21}/></span><span><b>{title}</b><small>{description}</small></span><Icon name="back" size={14}/></button>)}</section>{query&&!SETTINGS_PAGES.some(item=>(item[1]+item[3]).includes(query))&&<p className="settings-empty">没有找到设置</p>}<p className="settings-local">Purin · 属于你的小手机</p></>}
       {backupBusy && <div className="modal-mask" style={{ position: "fixed", inset: 0, zIndex: 9999 }} role="status" aria-live="polite"><div className="modal">正在处理备份，请稍候…</div></div>}
-      <Section title="AI 服务">
+      {page==="ai" && <Section title="AI 服务">
         <Field label="常用服务商" hint="点一下自动填 Base URL 和推荐模型，Key 还是要自己填">
           <div className="preset-row">
             {PROVIDER_PRESETS.map((preset) => (
@@ -170,7 +196,7 @@ export default function SettingsApp(_props: AppProps) {
             onChange={(event) => setApi({ baseUrl: event.target.value.trim() })}
           />
         </Field>
-        <Field label="API Key" hint="只保存在本机浏览器，不会上传">
+        <Field label="API Key" hint="保存在本机，发起请求时用于向你配置的模型服务认证">
           <div className="inline-row">
             <input
               type={showKey ? "text" : "password"}
@@ -222,9 +248,9 @@ export default function SettingsApp(_props: AppProps) {
           </button>
           {testResult && <span className="test-result">{testResult}</span>}
         </div>
-      </Section>
+      </Section>}
 
-      <Section title="我">
+      {page==="persona" && <Section title="我">
         <Field label="昵称" hint="AI 会这样称呼你">
           <input
             value={persona.nickname}
@@ -232,9 +258,9 @@ export default function SettingsApp(_props: AppProps) {
             onChange={(event) => setPersona({ nickname: event.target.value })}
           />
         </Field>
-      </Section>
+      </Section>}
 
-      <Section title="聊天">
+      {page==="chat" && <Section title="聊天">
         <Field label="主动消息" hint="角色会自己找话题给你发消息（应用打开期间）；每个角色的开关在联系人编辑页">
           <div className="inline-row">
             <button type="button" className="secondary" onClick={() => setEngineOn(!engineOn)}>
@@ -315,9 +341,9 @@ export default function SettingsApp(_props: AppProps) {
             )}
           </div>
         </Field>
-      </Section>
+      </Section>}
 
-      <Section title="外观">
+      {page==="appearance" && <Section title="外观">
         <Field label="主题">
           <select value={themeId} onChange={(event) => setThemeId(event.target.value)}>
             {themes.map((theme) => (
@@ -358,9 +384,9 @@ export default function SettingsApp(_props: AppProps) {
           </div>
           {themeMessage ? <p className="about-text">{themeMessage}</p> : null}
         </Field>
-      </Section>
+      </Section>}
 
-      <Section title="备份与恢复">
+      {page==="backup" && <Section title="备份与恢复">
         <Field label="全量备份" hint="包含角色、聊天、世界书、共同记忆和本地图片。API 密钥、激活凭据和设备绑定不导出，恢复后需重新配置模型密钥。">
           <button type="button" className="primary" aria-label="导出备份文件" disabled={backupBusy} onClick={() => {
             setBackupBusy(true); void downloadFullBackup().then(() => setBackupMessage("备份已导出（含图片，不含密钥）"))
@@ -400,14 +426,14 @@ export default function SettingsApp(_props: AppProps) {
           />
           {backupMessage ? <p className="about-text">{backupMessage}</p> : null}
         </Field>
-      </Section>
+      </Section>}
 
-      <WorldJournal />
-      <MemoryPanel />
-      <BeautyManager />
-      <AssistantSettings /><LockSettings />
-      <Section title="关于">
-        <Field label="授权状态" hint="商用激活码方案接入点，见 docs/COMMERCIAL-DESIGN.md">
+      {page==="journal" && <WorldJournal />}
+      {page==="memory" && <MemoryPanel />}
+      {page==="beauty" && <BeautyManager />}
+      {page==="assistant" && <AssistantSettings expanded/>}{page==="lock" && <LockSettings expanded/>}
+      {page==="about" && <Section title="关于">
+        <Field label="授权状态">
           <p className="about-text">{entitlementText}</p>
           {entitlement.id === "license-server" && entitlementState.status === "active" ? (
             <button
@@ -425,7 +451,8 @@ export default function SettingsApp(_props: AppProps) {
           Purin v0.2.0 —— 一部跑在浏览器里的虚拟手机。
           数据保存在当前浏览器，可在备份中导出；扩展应用可在应用商店按需安装。
         </p>
-      </Section>
+      </Section>}
+      </main>
     </div>
   );
 }

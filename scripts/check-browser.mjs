@@ -8,7 +8,7 @@ const p=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:
 const errors=[];p.on('pageerror',e=>errors.push(e.message));
 let mode='ok';let calls=0;
 await p.route('https://qa.invalid/**',async route=>{calls++; if(mode==='slow') await new Promise(r=>setTimeout(r,1800)); await route.fulfill({status:mode==='fail'?503:200,contentType:'application/json',body:JSON.stringify(mode==='fail'?{error:'QA unavailable'}:{choices:[{message:{content:'模拟服务回复：已收到。'}}]})}).catch(()=>{});});
-await p.goto(base+'/#/app/settings');
+await p.goto(base+'/#/app/settings?section=ai');
 await p.getByPlaceholder('https://example.com/v1').fill('https://qa.invalid/v1');
 await p.getByPlaceholder('sk-…').fill('qa-placeholder-not-a-secret');
 await p.getByPlaceholder('例如 deepseek-chat').fill('qa-model');
