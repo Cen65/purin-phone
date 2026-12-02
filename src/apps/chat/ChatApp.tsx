@@ -34,7 +34,7 @@ function useChannelNavigation() {
 
 export default function ChatApp(_props: AppProps) {
   const channel = _props.appId === "kakaotalk" ? "kakaotalk" : "chat";
-  return <Channel.Provider value={channel}><div className={channel === "kakaotalk" ? "kakao-surface" : "chat-surface"}>{channel === "kakaotalk" && <div className="kakao-brand"><strong>KakaoTalk</strong><small>与聊天共享同一会话和记忆</small></div>}<ChatRoot /></div></Channel.Provider>;
+  return <Channel.Provider value={channel}><div className={channel === "kakaotalk" ? "kakao-surface" : "chat-surface"}><ChatRoot /></div></Channel.Provider>;
 }
 function ChatRoot() {
   const channel = useContext(Channel);

@@ -1,0 +1,45 @@
+.kakao-app { position: relative; height: 100%; min-height: 0; display: flex; flex-direction: column; background: #fff; color: #292626; }
+.kt-content { flex: 1; min-height: 0; overflow: hidden; }
+.kakao-app .chat-list-page { background: white; }
+.kakao-app .chat-list-head { padding: 22px 20px 20px; font-size: 27px; }
+.kakao-app .chat-list-head .link-btn { color: #444; font-size: 13px; }
+.kakao-app .message-search { background: #f3f3f3; margin-bottom: 20px; }
+.kakao-app .chat-list { padding: 0 16px; }
+.kakao-app .chat-list-row { background: none; border: none; border-radius: 0; margin: 0; width: 100%; padding: 16px 0; }
+.kakao-app .chat-list li { border-bottom: none; }
+.kakao-app .chat-list-name { font-size: 15px; }
+.kakao-app .chat-list-preview { font-size: 12px; margin-top: 5px; }
+.kakao-app .avatar { background: #f3f0ed; border-radius: 17px; }
+.kt-nav { display: flex; align-items: center; justify-content: space-around; min-height: 61px; background: #f9f9f9; border-top: 1px solid #eee; flex-shrink: 0; }
+.kt-nav > button { display: flex; flex-direction: column; gap: 5px; align-items: center; padding: 10px 25px; color: #999; }
+.kt-nav small { font-size: 10px; }
+.kt-nav [aria-current=page] { color: #292626; }
+.kt-friends, .kt-more { height: 100%; overflow-y: auto; }
+.kt-friends header { display: flex; align-items: center; justify-content: space-between; padding: 22px 20px 20px; }
+.kt-friends h1, .kt-more h1 { font-size: 27px; margin: 0; }
+.kt-my-profile { display: flex; align-items: center; gap: 15px; margin: 24px 20px; font-size: 16px; }
+.kt-section-label { border-top: 1px solid #eee; padding: 14px 0 7px; margin: 0 20px; color: #999; font-size: 11px; }
+.kt-friend { display: flex; align-items: center; gap: 14px; padding: 14px 20px; width: 100%; text-align: left; }
+.kt-friend > span { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.kt-friend b { font-size: 15px; font-weight: 500; }
+.kt-friend small { font-size: 11px; color: #999; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.kt-more { padding: 22px 20px; }
+.kt-account { display: flex; gap: 14px; align-items: center; margin: 28px 0; }
+.kt-shortcuts { display: grid; grid-template-columns: repeat(3,1fr); padding: 25px 0; border-top: 1px solid #eee; border-bottom: 1px solid #eee; gap: 10px; }
+.kt-shortcuts button { display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 12px; }
+.kt-more > p { margin-top: 24px; color: #999; font-size: 12px; text-align: center; }
+.kt-empty { text-align: center; padding: 40px; color: #999; font-size: 13px; }
+.kt-profile { position: absolute; inset: 0; background: #b8b8b5; color: #fff; display: flex; flex-direction: column; padding: 18px; z-index: 20; }
+.kt-profile > button { align-self: flex-end; }
+.kt-profile > div { margin-top: auto; padding: 40px 20px 20px; display: flex; align-items: center; flex-direction: column; text-align: center; }
+.kt-profile h2 { font-size: 21px; margin: 20px 0 10px; }
+.kt-profile p { font-size: 13px; line-height: 1.8; margin: 0 0 30px; }
+.kt-profile > div > button { border-top: 1px solid #ffffff40; width: 100%; padding-top: 28px; display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 12px; }
+.kakao-conversation .chat-room { background: #b4c6d5; }
+.kakao-conversation .chat-room-header { background: #b4c6d5; border-color: #a9bdce; }
+.kakao-conversation .chat-room-header button { color: #25333e; }
+.kakao-conversation .bubble { background: #fff; border-radius: 3px 12px 12px 12px; box-shadow: none; border: none; }
+.kakao-conversation .mine .bubble { background: #fee500; color: #342d15; box-shadow: none; border-radius: 12px 3px 12px 12px; }
+.kakao-conversation .chat-input-bar { background: #fff; }
+.kakao-conversation .chat-input-bar .primary { background: #fee500; color: #342d15; box-shadow: none; }
+.kakao-conversation .bubble-speak { color: #888; }

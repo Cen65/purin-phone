@@ -94,7 +94,7 @@ export const EXTENSIONS: Record<string, ExtensionDef> = {
     load: () => import("./social/WeiboApp"),
   },
   kakaotalk: {
-    manifest: { id: "kakaotalk", name: "KakaoTalk", icon: "◌", version: "0.1.0", description: "共享会话的 Talk 视图", category: "social", order: 25 },
+    manifest: { id: "kakaotalk", chrome: "fullscreen", name: "KakaoTalk", icon: "◌", version: "0.1.0", description: "共享会话的 Talk 视图", category: "social", order: 25 },
     blurb: "可选的 Talk 聊天外观，同一角色的历史和记忆保持一致。",
     load: () => import("./chat/KakaoApp"),
   },
