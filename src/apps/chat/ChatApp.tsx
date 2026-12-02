@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { OfflineControls } from "../../phone/OfflineControls";
 import type { AppProps } from "../types";
 import { useChatStore, type ChatMessage } from "../../state/chatStore";
 import { useCharactersStore } from "../../state/charactersStore";
@@ -395,6 +396,7 @@ function Conversation({ character }: { character: Character }) {
 
   return (
     <div className="chat-room">
+      <OfflineControls characterId={character.id} busy={!!generating} />
       <header className="chat-room-header">
         <button type="button" className="icon-btn" onClick={() => openApp("chat")} aria-label="返回会话列表">
           <Icon name="back" size={20} />

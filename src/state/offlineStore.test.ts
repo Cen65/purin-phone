@@ -1,0 +1,4 @@
+import { expect,it } from "vitest";
+import { useOfflineStore } from "./offlineStore";
+import { buildMessages } from "../ai/prompt";
+it("toggles scene context per role without replacing shared chat history",()=>{useOfflineStore.setState({sessions:{}});const store=useOfflineStore.getState();store.configure("a",true,"咖啡馆");const input={character:{id:"a",name:"甲",avatar:"",tagline:"",systemPrompt:"",createdAt:0},persona:{nickname:"用户"},history:[{id:"m",role:"user" as const,content:"一起喝咖啡",createdAt:0}]};expect(JSON.stringify(buildMessages(input))).toContain("线下面对面");expect(JSON.stringify(buildMessages({...input,character:{...input.character,id:"b"}}))).not.toContain("咖啡馆");store.configure("a",false,"咖啡馆");const messages=buildMessages(input);expect(JSON.stringify(messages)).not.toContain("线下面对面");expect(JSON.stringify(messages)).toContain("一起喝咖啡");});

@@ -7,6 +7,7 @@ import type { WorldbookContext } from "../core/worldbook";
 import { affectionStage } from "./affection";
 import { memoryTextFor } from "../core/character-memory";
 import { DAILY_SCOPE, useWorldEventsStore } from "../state/worldEventsStore";
+import { useOfflineStore } from "../state/offlineStore";
 
 /**
  * Prompt 组装：角色设定 + 用户画像 + 滑动窗口历史 → LLM messages。
@@ -127,7 +128,9 @@ export function buildMessages(input: PromptInput): LLMMessage[] {
     { role: "system", content: buildSystemPrompt(input.character, input.persona, input.worldbook?.system) },
     ...history,
   ];
-  return insertContextNote(messages, input.worldbook?.context ?? "");
+  const offline = useOfflineStore.getState().sessions[input.character.id];
+  const scene = offline?.active ? `当前是线下面对面互动模式。场景：${offline.scene || "沿用上一条已确认的场景"}。允许简短动作与场景描写，仍扮演同一角色，保留同一会话记忆，不替用户决定行动。` : "";
+  return insertContextNote(messages, [input.worldbook?.context,scene].filter(Boolean).join("\n"));
 }
 
 /**
