@@ -1,0 +1,65 @@
+.worldbooks-app { position: relative; height: 100%; min-height: 0; display: flex; flex-direction: column; background: #f4f5f3; color: #303732; }
+.lore-nav { display: flex; align-items: center; min-height: 54px; padding: 12px 18px; gap: 18px; flex-shrink: 0; }
+.lore-nav > span { flex: 1; }
+.lore-nav button { display: flex; align-items: center; color: #7e9283; font-size: 14px; }
+.lore-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 10px 20px 28px; }
+.lore-heading { font-size: 32px; margin: 10px 0 12px; }
+.lore-subtitle { font-size: 12px; color: #a0aaa1; margin-bottom: 26px; }
+.lore-search { display: flex; align-items: center; gap: 9px; background: #e6ebe5; padding: 0 12px; border-radius: 11px; color: #99a399; }
+.lore-search input { background: transparent; border: none; height: 39px; font-size: 13px; }
+.lore-library { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 22px; margin-top: 28px; }
+.lore-book { text-align: left; min-width: 0; }
+.lore-book-cover { min-height: 195px; padding: 24px 14px; border-left: 6px solid #9dab9c; background: #c5cfc2; color: #f9fcf7; border-radius: 3px 9px 9px 3px; box-shadow: 4px 6px 12px #5a705014; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.lore-book:nth-child(2n) .lore-book-cover { background: #c8c2b4; border-color: #aba38f; }
+.lore-book-cover > strong { margin: 22px 0 14px; font: 18px/1.6 Georgia,'Songti SC',serif; overflow-wrap: anywhere; }
+.lore-book-cover > small { margin-top: auto; font-size: 9px; opacity: .8; }
+.lore-book h2 { font-size: 15px; margin: 14px 0 7px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lore-book p { font-size: 10px; color: #a0aaa1; line-height: 1.8; margin: 0; }
+.lore-import { display: flex; align-items: center; gap: 8px; padding: 20px 0 0; color: #7e9283; font-size: 11px; }
+.lore-empty { text-align: center; padding: 65px 6px; color: #a9b5a9; }
+.lore-empty > svg { margin: 0 auto 25px; }
+.lore-empty h2 { font-size: 18px; font-weight: 400; color: #7d8f7e; }
+.lore-empty p { font-size: 12px; line-height: 1.8; }
+.lore-book-hero { text-align: center; padding: 24px 5px 28px; color: #7e9283; }
+.lore-book-hero > svg { margin: 0 auto 18px; }
+.lore-book-hero h1 { font: 25px/1.7 Georgia,'Songti SC',serif; margin: 0 0 15px; color: #434f43; overflow-wrap: anywhere; }
+.lore-book-hero p { font-size: 10px; color: #a0aaa1; }
+.lore-entry-toolbar { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+.lore-entry-toolbar > label { flex: 1; min-width: 0; }
+.lore-entry-toolbar > button { color: #7e9283; }
+.lore-entry-list { background: white; border-radius: 14px; padding: 0 16px; }
+.lore-entry-list > button { width: 100%; display: flex; align-items: center; gap: 16px; text-align: left; padding: 18px 0; border-bottom: 1px solid #edf0eb; }
+.lore-entry-list > button:last-child { border-bottom: none; }
+.lore-entry-list span { flex: 1; min-width: 0; }
+.lore-entry-list strong { font-size: 16px; font-weight: 500; }
+.lore-entry-list p { font-size: 12px; line-height: 1.8; margin: 9px 0; color: #a0aaa1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lore-entry-list small { font-size: 10px; color: #a8b3a6; }
+.lore-entry-list > button > svg { transform: rotate(180deg); color: #b6c0b4; }
+.lore-reading { padding: 25px 5px; }
+.lore-reading > small { color: #a0aaa1; font-size: 10px; }
+.lore-reading h1 { font: 27px/1.7 Georgia,'Songti SC',serif; margin: 26px 0; overflow-wrap: anywhere; }
+.lore-reading > p { font-size: 15px; line-height: 2; white-space: pre-wrap; overflow-wrap: anywhere; }
+.lore-entry-meta { background: #e6ebe5; border-radius: 10px; font-size: 12px; padding: 15px; margin-top: 30px; color: #7e9283; overflow-wrap: anywhere; }
+.lore-reading-actions { display: flex; gap: 24px; flex-wrap: wrap; margin: 30px 0; color: #7e9283; font-size: 12px; }
+.lore-reading-actions button:last-child { color: #b77d79; }
+.lore-sheet { position: absolute; inset: 0; z-index: 20; background: #f4f5f3; display: flex; flex-direction: column; }
+.lore-sheet > header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; min-height: 58px; flex-shrink: 0; }
+.lore-sheet header button { color: #7e9283; font-size: 13px; }
+.lore-sheet > div { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 20px; }
+.lore-sheet .field { margin-bottom: 22px; font-size: 12px; }
+.lore-sheet .field-label { font-weight: 400; }
+.lore-sheet input, .lore-sheet select, .lore-sheet textarea { background: #fff; }
+.lore-sheet h2 { font-size: 17px; margin: 26px 0 12px; }
+.lore-hint { font-size: 11px; line-height: 1.8; color: #a0aaa1; }
+.lore-bindings { display: flex; flex-direction: column; border-radius: 12px; padding: 0 14px; background: white; }
+.lore-bindings > button { border: none; border-radius: 0; padding: 15px 0; display: flex; align-items: center; gap: 10px; text-align: left; font-size: 13px; border-bottom: 1px solid #eee; background: none; }
+.lore-bindings > button:last-child { border-bottom: none; }
+.lore-bindings > button > span:last-child { margin-left: auto; font-size: 11px; color: #a0aaa1; }
+.lore-bindings [aria-pressed=true] > span:last-child { color: #668564; }
+.lore-export { display: flex; align-items: center; gap: 8px; color: #7e9283; font-size: 13px; margin: 28px 0; }
+.lore-delete { display: block; margin: 30px auto; color: #b77d79; font-size: 12px; }
+.lore-sheet .wb-entry-editor { padding: 0; border: none; background: transparent; }
+.lore-sheet .editor-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.lore-sheet .editor-actions [role=alert] { width: 100%; flex: none; }
+.lore-sheet .editor-actions .primary { background: #849781; box-shadow: none; }
+.lore-sheet .field.wb-priority { padding: 0; background: transparent; border-radius: 0; color: inherit; font-size: 12px; font-weight: 400; max-width: 80px; }

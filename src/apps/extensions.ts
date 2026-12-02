@@ -143,6 +143,7 @@ export const EXTENSIONS: Record<string, ExtensionDef> = {
   worldbook: {
     manifest: {
       id: "worldbook",
+      chrome: "fullscreen",
       name: "世界书",
       icon: "📖",
       version: "0.1.0",
