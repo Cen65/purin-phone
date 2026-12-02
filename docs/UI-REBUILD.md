@@ -13,3 +13,5 @@
 第一项推特：按X时间线结构重建，不再使用通用社交表单。独立首页/推荐关注、搜索发现、书签、角色主页、帖子详情/回复、发帖编辑页、图片、菜单删除、角色生成/失败重试与剧情模式设置。仍为虚拟角色社交，不接入X真实账号。参考X官方时间线说明 https://help.x.com/en/using-x/x-timeline 与Apple标签栏指南 https://developer.apple.com/design/human-interface-guidelines/tab-bars 。
 
 本地check-twitter-redesign.mjs通过交互与四尺寸截图；已实际查看empty/compose/feed/profile截图，并修复编辑框不必要描边。278项自动测试与构建通过。推特尚待部署后视觉复核，其他应用仍需重建。没有将本轮全项目标记完成。
+
+第二项聊天/短信（本地验收完成，待整体发布）：聊天采用会话列表、搜索、固定输入栏、二级工具菜单；短信重建为信息收件箱、联系人选择、气泡会话和输入栏。已检查390聊天列表/会话/菜单、360聊天、360/1280短信以及短信空页/选择器/收件箱截图。修复effect清理运行时错误、当前短信重复通知、空搜索误导和无文字工具菜单。check-chat、check-memory、check-offline、check-kakao、check-messages-redesign、check-story-social与布局检查通过；278项数据测试及构建通过。AI只使用受控响应验证失败/重试，真实模型配置待用户后续决定。下一项联系人/档案，其余仍未完成本轮重建。

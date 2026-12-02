@@ -13,6 +13,7 @@ export function registerBuiltinApps(): void {
   registerApp({
     id: "chat",
     name: "聊天",
+    chrome: "fullscreen",
     icon: "💬",
     version: "0.3.0",
     description: "和 AI 角色私聊、群聊",

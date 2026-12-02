@@ -58,9 +58,11 @@ function ConversationList() {
   const messages = useChatStore((s) => s.messages);
   const openApp = useChannelNavigation();
   const [composing, setComposing] = useState(false);
+  const [search, setSearch] = useState("");
 
   return (
     <div className="chat-list-page">
+      {channel === "chat" && <div className="message-navigation"><button type="button" aria-label="回到桌面" onClick={() => usePhoneStore.getState().goHome()}><Icon name="back" size={18}/>桌面</button></div>}
       <div className="chat-list-head">
         <span>{channel === "kakaotalk" ? "Talks" : "聊天"}</span>
         <button type="button" className="link-btn" onClick={() => setComposing((v) => !v)}>
@@ -73,7 +75,9 @@ function ConversationList() {
           )}
         </button>
       </div>
+      <label className="message-search"><Icon name="search" size={18}/><input aria-label="搜索会话" placeholder="搜索" value={search} onChange={event => setSearch(event.target.value)} /></label>
       {composing && <GroupComposer onDone={() => setComposing(false)} />}
+      {search && !characters.some(character => (character.name + character.tagline).includes(search)) && !groups.some(group => group.name.includes(search)) && <div className="chat-empty">没有找到匹配的会话</div>}
       {characters.length === 0 && groups.length === 0 && (
         <div className="chat-empty">
           <p>还没有可以聊天的联系人</p>
@@ -84,7 +88,7 @@ function ConversationList() {
       )}
       {groups.length > 0 && (
         <ul className="chat-list">
-          {groups.map((group) => {
+          {groups.filter(group => group.name.includes(search)).map((group) => {
             const history = messages[groupConversationId(group.id)] ?? [];
             const last = history[history.length - 1];
             return (
@@ -110,7 +114,7 @@ function ConversationList() {
         </ul>
       )}
       <ul className="chat-list">
-        {characters.map((character) => {
+        {characters.filter(character => (character.name + character.tagline).includes(search)).map((character) => {
           const history = messages[character.id] ?? [];
           const last = history[history.length - 1];
           return (
@@ -127,6 +131,7 @@ function ConversationList() {
                     {last ? last.content.replace(/\n/g, " ").slice(0, 40) || "…" : character.tagline}
                   </span>
                 </span>
+                <span className="message-list-time">{last ? new Date(last.createdAt).toLocaleTimeString("zh-CN", {hour:"2-digit",minute:"2-digit"}) : ""}<Icon name="back" size={13}/></span>
               </button>
             </li>
           );
@@ -292,6 +297,7 @@ function Bubble({
 /* ---------------- 单聊 ---------------- */
 
 function Conversation({ character }: { character: Character }) {
+  const [toolsOpen, setToolsOpen] = useState(false);
   const openApp = useChannelNavigation();
   const messages = useChatStore((s) => s.messages[character.id]) ?? [];
   const generating = useChatStore((s) => s.generating[character.id]) ?? false;
@@ -396,7 +402,6 @@ function Conversation({ character }: { character: Character }) {
 
   return (
     <div className="chat-room">
-      <OfflineControls characterId={character.id} busy={!!generating} />
       <header className="chat-room-header">
         <button type="button" className="icon-btn" onClick={() => openApp("chat")} aria-label="返回会话列表">
           <Icon name="back" size={20} />
@@ -407,7 +412,8 @@ function Conversation({ character }: { character: Character }) {
           <Icon name="heart" size={11} style={{ fill: "currentColor", color: "var(--c-accent)" }} />{" "}
           {character.affection ?? 50} · {character.mood ?? "平静"}
         </span>
-        <span className="chat-tools">
+        <button type="button" className="chat-more" aria-label="更多聊天操作" aria-expanded={toolsOpen} onClick={() => setToolsOpen(!toolsOpen)}>•••</button>
+        <span className="chat-tools" hidden={!toolsOpen}>
           <button
             type="button"
             className={`icon-btn ${voiceAutoSpeak ? "icon-btn-on" : ""}`}
@@ -419,7 +425,7 @@ function Conversation({ character }: { character: Character }) {
               if (!next) stopSpeaking();
             }}
           >
-            <Icon name="volume" size={16} />
+            <Icon name="volume" size={16} /> 自动朗读{voiceAutoSpeak ? " · 已开" : ""}
           </button>
           <button
             type="button"
@@ -429,7 +435,7 @@ function Conversation({ character }: { character: Character }) {
             disabled={impressionBusy || generating || messages.length < 4}
             onClick={() => void summarizeImpression()}
           >
-            <Icon name="eye" size={16} />
+            <Icon name="eye" size={16} /> 印象档案
           </button>
           <button
             type="button"
@@ -439,7 +445,7 @@ function Conversation({ character }: { character: Character }) {
             disabled={memoryBusy || generating || messages.length < 4}
             onClick={() => void summarizeMemory()}
           >
-            <Icon name="sparkle" size={16} />
+            <Icon name="sparkle" size={16} /> 总结记忆
           </button>
           <button
             type="button"
@@ -454,7 +460,7 @@ function Conversation({ character }: { character: Character }) {
               downloadTextFile(`${character.name}-聊天记录.txt`, text || "（暂无消息）");
             }}
           >
-            <Icon name="download" size={16} />
+            <Icon name="download" size={16} /> 导出聊天记录
           </button>
           <button
             type="button"
@@ -465,11 +471,11 @@ function Conversation({ character }: { character: Character }) {
               if (window.confirm(`清空与 ${character.name} 的聊天记录？`)) clearConversation(character.id);
             }}
           >
-            <Icon name="trash" size={16} />
+            <Icon name="trash" size={16} /> 清空聊天记录
           </button>
         </span>
       </header>
-
+      <OfflineControls characterId={character.id} busy={!!generating} />
       <div className="chat-messages">
         {!isApiReady(api) && (
           <div className="chat-system-tip">
