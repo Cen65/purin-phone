@@ -71,7 +71,10 @@ export const usePhoneStore = create<PhoneState>()((set) => ({
 /** hashchange → openApp（避免循环：同路由直接忽略） */
 function applyRouteFromHash(): void {
   const route = parseAppRoute(location.hash);
-  if (!route) return;
+  if (!route) {
+    if (!location.hash || location.hash === "#/") usePhoneStore.getState().goHome();
+    return;
+  }
   const state = usePhoneStore.getState();
   if (sameRoute(routeOf(state.activeAppId, state.params), route.appId, route.params)) return;
   state.openApp(route.appId, route.params);

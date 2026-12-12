@@ -103,3 +103,7 @@
 .assistant-task{border-top:1px solid var(--c-border);font-size:15px}
 .assistant-task label:has(input:checked){text-decoration:line-through;opacity:.65}
 .assistant-panel p{line-height:1.7;font-size:15px}
+
+.home-screen:has(.desktop-pages) .desktop-time{min-height:clamp(105px,17dvh,156px)}
+.home-screen:has(.desktop-pages) .pocket-calendar{margin-top:57px}
+.icon-studio .studio-grid{padding-bottom:18px}

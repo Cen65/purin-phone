@@ -1,3 +1,4 @@
+import { AppTileIcon } from "../../core/icons";
 import { useEffect, useRef, useState } from "react";
 import { parseBeautyPack, type BeautyPack } from "../../core/beauty-pack";
 import { useBeautyStore } from "../../state/beautyStore";
@@ -36,7 +37,7 @@ export function BeautyManager() {
   }
   return <Section title="用户美化包">
     <details><summary>自定义美化包{active ? ` · ${active.name}` : ""}</summary>
-    <p className="field-hint">壁纸、浅白图标、字体和聊天气泡可以自己搭配。预览通过后再应用，包内资源可离线分享。</p>
+    <p className="field-hint">壁纸、应用图标、字体和聊天气泡可以自己搭配。预览通过后再应用，包内资源可离线分享。</p>
     <label className="field"><span>美化包名称</span><input aria-label="美化包名称" maxLength={40} value={draft.name} onChange={event => setDraft({ ...draft, name: event.target.value })} /></label>
     {Object.entries(fields).map(([key, label]) => <label className="field" key={key}><span>{label}</span><input aria-label={label} placeholder="#ffffff" value={draft.colors[key] ?? ""} onChange={event => { const colors = { ...draft.colors };if (event.target.value.trim()) colors[key] = event.target.value.trim();else delete colors[key];setDraft({ ...draft, colors }); }} /></label>)}
     <label className="field"><span>图标圆角</span><input aria-label="图标圆角" type="range" min={8} max={28} value={draft.iconRadius} onChange={event => setDraft({ ...draft, iconRadius: Number(event.target.value) })} /></label>
@@ -48,7 +49,7 @@ export function BeautyManager() {
     <div className="editor-actions"><button type="button" onClick={() => setDraft({ ...draft, wallpaper: undefined, font: undefined, icons: {} })}>清除草稿图片和字体</button>
       <button type="button" onClick={() => { const desktop = useDesktopStore.getState();setDraft({ ...draft, desktop: { order: desktop.order, hidden: desktop.hidden, dock: desktop.dock, pageSize: desktop.pageSize }, widgets: useWidgetsStore.getState().widgets });setNotice("已加入当前布局和组件；应用此包会替换布局"); }}>加入当前布局与组件</button></div>
     <div className="beauty-preview" aria-label="美化预览" style={{ fontFamily: previewFont ?? "system-ui", color: preview.colors["c-text"] ?? "#303640", background: preview.wallpaper ? `url(${preview.wallpaper}) center / cover` : preview.colors["c-bg"] ?? "#edf0f5" }}>
-      <strong>{preview.name}</strong><div className="beauty-preview-icons">{["chat", "contacts", "settings"].map(id => <span key={id} style={{ borderRadius: preview.iconRadius, position: "relative" }}>◇{preview.icons[id] && <img src={preview.icons[id]} alt="预览图标" style={{ position: "absolute", inset: 0 }} onError={event => { event.currentTarget.style.display = "none"; }} />}</span>)}</div>
+      <strong>{preview.name}</strong><div className="beauty-preview-icons">{[...new Set([iconId,"chat","contacts","settings"])].slice(0,3).map(id => <AppTileIcon key={id} appId={id} emoji="" preview={preview} size={48}/>)}</div>
       <p style={{ background: preview.colors["c-bubble-user"] ?? "#ffffff", color: preview.colors["c-bubble-user-text"] ?? "#303640", borderRadius: preview.cardRadius, padding: 12 }}>今天，也想和你聊聊天。</p>
       {preview.font && <small>Purin · Stay close. 自定义字体预览</small>}
     </div>

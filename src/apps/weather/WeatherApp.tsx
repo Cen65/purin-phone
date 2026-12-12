@@ -128,7 +128,7 @@ export default function WeatherApp() {
       <input aria-label="搜索城市" type="search" placeholder="搜索城市或拼音" value={query} onChange={e=>search(e.target.value)}/>
       {matches.map(c=><button key={c.id} aria-pressed={c.id===cityId} onClick={()=>{setCity(c.id);choose(false)}}>{c.name}{cityId===c.id&&<small>当前城市</small>}</button>)}
       {!matches.length&&<p>没有匹配的城市</p>}
-    </main>:<main className="forecast-body">
+    </main>:<main key={[choosing].join(":")} className="forecast-body">
       <section className="sky"><h1>{city.name}</h1>{now&&<><strong>{deg(now.temperature)}</strong><b>{describeCode(now.code).text}</b><span>最高 {deg(now.max)}　最低 {deg(now.min)}</span></>}</section>
       {state==="failed"&&<p role="alert">{now?"刷新失败，显示上次保存的天气":"暂时无法获取天气"}</p>}
       {now&&<><div className="weather-facts">{[["体感温度",deg(now.apparent)],["湿度",Math.round(now.humidity)+"%"],["风速",Math.round(now.wind)+" km/h"]].map(([label,value])=><div key={label}><small>{label}</small><b>{value}</b></div>)}</div>
