@@ -1,7 +1,7 @@
 import {useLayoutEffect,useRef,useState} from "react";
 import {Icon} from "../core/icons";
 
-function SleepyBunny(){
+export function SleepyBunny(){
   return <svg className="pocket-bunny" viewBox="0 0 148 87" aria-hidden="true">
     <g fill="#fffcfb" stroke="#c599a7" strokeWidth="2" strokeLinejoin="round">
       <path d="M90 66Q90 41 119 48 Q145 37 135 59 Q147 78 117 78H87Z"/>

@@ -72,3 +72,34 @@
 .icon-studio footer{bottom:0;flex-wrap:wrap;box-shadow:0 5px 16px #47364715}
 .icon-studio footer p{width:100%;font-size:13px;color:#a34254;margin:0 0 8px}
 @media(max-height:700px){.pocket-calendar{margin-top:53px;padding-block:6px 10px}.pocket-bunny{width:90px;top:-44px}}
+
+.phone-frame .lockscreen{background:var(--home-wall);color:var(--c-text);cursor:default;justify-content:space-evenly;gap:12px;overflow:auto;padding:24px}
+.lockscreen .pocket-bunny{position:static;width:135px;flex:none}
+.lockscreen .lockscreen-clock{flex:none;gap:12px;color:inherit}
+.lockscreen .lockscreen-time{font-size:clamp(65px,21vw,92px);letter-spacing:-.06em;font-weight:600;order:2;text-shadow:none}
+.lockscreen .lockscreen-date{font-size:17px}
+[data-theme-style=liquid] .lockscreen-clock{color:#644e64}
+.lockscreen .lock-card{width:min(300px,100%);display:grid;gap:10px;text-align:center;padding:18px;background:var(--glass-strong);border-radius:26px;backdrop-filter:blur(20px);border:1px solid var(--glass-border)}
+.lockscreen .lock-card:not(:has(input)){padding:0;overflow:hidden}
+.lock-card label{font-size:14px;align-items:stretch}
+.lock-card input{text-align:center;letter-spacing:9px;font-size:22px;min-height:45px;border-radius:14px}
+.lock-card button{font-size:14px;min-height:38px;color:inherit}
+.lock-card button[type=submit]{min-height:46px;border-radius:18px;background:#875d7e;color:white;font-size:16px}
+.lock-card [role=alert]{color:var(--c-danger);margin:0}
+.lockscreen .lockscreen-notifs li{background:var(--glass-strong);color:var(--c-text)}
+@media(max-height:580px){.lockscreen .pocket-bunny{display:none}.phone-frame .lockscreen{justify-content:flex-start}.lockscreen .lockscreen-time{font-size:48px}}
+
+.phone-frame .lock-card input:focus-visible{outline:2px solid #bb7fa1;outline-offset:0;border-color:transparent;box-shadow:none}
+
+.phone-frame .assistant-panel{background:var(--glass-strong);backdrop-filter:blur(36px);border:1px solid var(--glass-border);border-radius:28px;bottom:22px;padding:18px 20px;box-shadow:0 15px 48px #38264032}
+.assistant-panel header,.assistant-panel form,.assistant-task,.assistant-task label,.assistant-panel .social-actions{display:flex;gap:9px;align-items:center}
+.assistant-panel h3,.assistant-panel form label,.assistant-task label{min-width:0;flex:1;overflow-wrap:anywhere}
+.assistant-panel .social-actions button{background:#875d7e;color:white;border-radius:18px;flex:1;font-size:14px}
+.assistant-panel .social-actions button+button{background:var(--c-surface-2);color:var(--c-text)}
+.assistant-panel form{align-items:end;margin:22px 0 12px}
+.assistant-panel form input{height:44px;border-radius:15px;background:var(--c-surface)}
+.assistant-panel form button{width:44px;border-radius:50%;background:#aa779b;color:#fff}
+.assistant-panel header button,.assistant-task button{width:40px;display:grid;place-items:center}
+.assistant-task{border-top:1px solid var(--c-border);font-size:15px}
+.assistant-task label:has(input:checked){text-decoration:line-through;opacity:.65}
+.assistant-panel p{line-height:1.7;font-size:15px}
