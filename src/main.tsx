@@ -18,6 +18,7 @@ import { createLicenseServerProvider } from "./core/licenseServerProvider";
 import { bus } from "./core/events";
 import "./styles/global.css";
 import "./styles/ios.css";
+import "./styles/springboard.css";
 import { startWorldEventBridge } from "./core/world-event-bridge";
 import { claimSingleWriter } from "./core/single-writer";
 

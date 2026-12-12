@@ -3,7 +3,7 @@ export const BEAUTY_COLOR_KEYS = ["c-bg", "c-surface", "c-surface-2", "c-text", 
 export interface BeautyPack {
   type: "purin.beauty"; version: 1; name: string;
   colors: Record<string, string>; icons: Record<string, string>;
-  wallpaper?: string; font?: string; iconRadius: number; cardRadius: number;
+  iconStyle?: "gel" | "mist" | "ink"; wallpaper?: string; font?: string; iconRadius: number; cardRadius: number;
   desktop?: { order: string[]; hidden: string[]; dock: string[]; pageSize: number };
   widgets?: DesktopWidget[];
 }
@@ -33,6 +33,7 @@ export function parseBeautyPack(json: string): BeautyPack {
   const pack: BeautyPack = { type: "purin.beauty", version: 1, name: data.name.trim().slice(0, 40), colors, icons,
     iconRadius: typeof data.iconRadius === "number" && Number.isFinite(data.iconRadius) ? Math.max(8, Math.min(28, data.iconRadius)) : 16,
     cardRadius: typeof data.cardRadius === "number" && Number.isFinite(data.cardRadius) ? Math.max(6, Math.min(32, data.cardRadius)) : 24 };
+  if(data.iconStyle==="mist"||data.iconStyle==="ink"||data.iconStyle==="gel")pack.iconStyle=data.iconStyle;
   if (data.wallpaper !== undefined) { if (!image(data.wallpaper)) throw new Error("壁纸必须是 512KB 以内的 PNG/JPEG/GIF/WebP 本地图片");pack.wallpaper = data.wallpaper as string; }
   if (data.font !== undefined) { if (typeof data.font !== "string" || data.font.length > 1_050_000 || !/^data:font\/(woff2?|ttf);base64,[A-Za-z0-9+/]+={0,2}$/.test(data.font)) throw new Error("字体必须是 768KB 以内的 WOFF/WOFF2/TTF");pack.font = data.font; }
   if (data.desktop !== undefined) {

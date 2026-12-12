@@ -309,7 +309,7 @@ registerTheme(GRAPE_THEME);
 // Material presets change geometry and depth as well as colour.
 registerTheme({ ...LIGHT_THEME, id: "liquid", label: "流光玻璃", vars: { ...LIGHT_THEME.vars,
   "ui-radius": "28px", "ui-blur": "24px", "ui-shadow": "0 8px 28px #24344a12",
-  "home-wall": "linear-gradient(145deg, #dce7ee, #f4f5f8 55%, #e4e8ed)" } });
+  "home-wall": "radial-gradient(ellipse 80% 48% at 6% 38%, #ffdfe9, transparent), radial-gradient(ellipse 82% 53% at 97% 74%, #dfdcfa, transparent), linear-gradient(160deg, #fff7f4, #fffafd 47%, #f9ecf4)" } });
 registerTheme({ ...LIGHT_THEME, id: "porcelain", label: "柔瓷空间", vars: { ...LIGHT_THEME.vars,
   "ui-radius": "22px", "ui-blur": "0px", "ui-shadow": "5px 6px 16px #24344a16",
   glass: "#f8f9fb", "glass-strong": "#ffffff", "home-wall": "#edf0f4" } });

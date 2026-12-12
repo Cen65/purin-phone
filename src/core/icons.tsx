@@ -3,7 +3,8 @@
  * + App 渐变磁贴（iOS 式圆角方块，替代各平台渲染不一致的 emoji 图标）。
  * 远程/未知 App 没有磁贴定义时回退 emoji。
  */
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
+import type { BeautyPack } from "./beauty-pack";
 import { useBeautyStore } from "../state/beautyStore";
 
 export type IconName =
@@ -296,10 +297,57 @@ const APP_TILES: Record<string, TileDef> = {
   anniversary: { icon: "anniversary", from: "#ffb49c", to: "#f57f5a" },
 };
 
-export function AppTileIcon({ appId, emoji, size = 56 }: { appId: string; emoji: string; size?: number }) {
-  const custom = useBeautyStore(state => state.active?.icons && Object.hasOwn(state.active.icons, appId) ? state.active.icons[appId] : undefined);const [failed, setFailed] = useState<string>();
+const pastel:Record<string,string>={
+  chat:"#ef779d",contacts:"#a593d8",settings:"#8299c5",store:"#aa84dd",
+  worldbook:"#9282d6",moments:"#f18bad",notes:"#f4a16e",sms:"#61b5a4",
+  music:"#e67dab",diary:"#b188cf",wallet:"#8a9fdb",twitter:"#5c708e",
+  story:"#ac80bd",shop:"#ec9767",health:"#ea798e",food:"#e8a14d",accounting:"#619b92",
+  xiaohongshu:"#e57082",alipay:"#609bde",instagram:"#c978ab",kakaotalk:"#c59247",couple:"#ea749d",weather:"#74a5df",anniversary:"#db8198",
+  weibo:"#d8795c",inspect:"#659ea6",reverse:"#9c8bbf"
+};
+function sweetArt(id:string,key:string,accent:string,size:number){
+  const fill='url(#'+key+'-gel)',pearl='url(#'+key+'-pearl)';
+  const heart=<path d="M0 5C-18-5-5-12 0-6C5-12 18-5 0 5" fill="#fffcf9"/>;
+  let art:ReactNode;
+  switch(id){
+    case "chat":art=<><path d="M31 9C13 9 4 19 4 32c0 7 4 13 10 17l-2 9 13-5C45 57 60 45 60 31S47 9 31 9Z" fill={fill}/><path d="M12 26Q16 16 29 15" fill="none" stroke="#fffd" strokeWidth="3" strokeLinecap="round"/><g transform="translate(32 34) scale(1.27)">{heart}</g></>;break;
+    case "contacts":art=<><circle cx="42" cy="21" r="11" fill="#e7b4d8"/><rect x="27" y="34" width="33" height="20" rx="10" fill="#efc4df"/><circle cx="24" cy="19" r="13" fill={fill}/><path d="M4 49C6 28 42 28 45 49Q46 58 36 58H13Q3 58 4 49Z" fill={fill}/><g transform="translate(46 45) scale(.78)">{heart}</g></>;break;
+    case "settings":art=<><g fill={fill}>{Array.from({length:8},(_,i)=><rect key={i} x="26" y="3" width="12" height="20" rx="5" transform={`rotate(${45*i} 32 32)`}/>)}</g><circle cx="32" cy="32" r="23" fill={fill}/><circle cx="32" cy="32" r="14" fill={pearl}/><circle cx="32" cy="32" r="9" fill={fill}/><circle cx="29" cy="29" r="3" fill="#fffc"/></>;break;
+    case "worldbook":art=<><path d="M3 13q14-4 29 4 14-8 29-4v39q-17-4-29 3-12-7-29-3Z" fill={fill}/><path d="M7 9q12-3 24 5v36Q19 43 7 46ZM57 9q-12-3-24 5v36q12-7 24-4Z" fill={pearl} stroke="#bfafe4" strokeWidth="1.5"/><path d="M13 18q7 0 12 3m-12 5q7 0 12 3m-12 5 9 2" fill="none" stroke="#baa4e2" strokeWidth="2.6" strokeLinecap="round"/><path d="M40 10 50 8v23l-5-5-5 6Z" fill="#f599b2"/></>;break;
+    case "moments":art=<>{Array.from({length:5},(_,i)=><ellipse key={i} cx="32" cy="19" rx="12" ry="16" fill={fill} transform={`rotate(${i*72} 32 32)`}/>)}
+      <circle cx="32" cy="32" r="10.5" fill="#fff4cd"/><circle cx="32" cy="32" r="8" fill="#ffd380"/><ellipse cx="30" cy="29" rx="4" ry="2.5" fill="#fff9"/></>;break;
+    case "notes":art=<g transform="rotate(-7 32 32)"><rect x="9" y="9" width="46" height="50" rx="9" fill={fill}/><rect x="12" y="13" width="40" height="42" rx="6" fill="#fffbef"/><path d="M21 6v10m11-10v10M43 6v10" stroke="#c77e5d" strokeWidth="4" strokeLinecap="round"/><path d="M20 26h22M20 34h15M20 42h10" stroke={accent} strokeWidth="3" strokeLinecap="round"/><path d="M39 46 54 26l6 5-16 19-8 3Z" fill="#ea90a3"/><path d="m36 53 3-7 5 4Z" fill="#c27d63"/></g>;break;
+    case "store":art=<><path d="M20 24V16a12 12 0 0124 0v8" fill="none" stroke={accent} strokeWidth="5"/><path d="M11 18h42l5 32q0 8-8 8H14q-8 0-8-8Z" fill={fill}/><path d="M31 24q2 12 14 14-12 2-14 14-2-12-14-14 12-2 14-14" fill="#fff"/><path d="M48 12q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9" fill="#ffdf8e"/></>;break;
+    default:return null;
+  }
+  return <svg className="gel-glyph" aria-hidden="true" viewBox="0 0 64 64" width={size*.72} height={size*.72}>
+    <defs>
+      <radialGradient id={key+"-gel"} cx=".36" cy=".22" r=".8"><stop stopColor="white"/><stop offset=".38" stopColor={accent} stopOpacity=".68"/><stop offset="1" stopColor={accent}/></radialGradient>
+      <linearGradient id={key+"-pearl"} x2=".3" y2="1"><stop stopColor="#fff"/><stop offset="1" stopColor="#f3ecff"/></linearGradient>
+    </defs>{art}
+  </svg>;
+}
+
+const tileArt: Record<string,ReactNode> = {
+  twitter:<path d="M3 3h5l13 18h-5ZM3 21l7.5-8.5M14 9l6-6"/>,
+  instagram:<><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.6" r=".65"/></>,
+  wallet:<><rect x="2" y="6" width="20" height="15" rx="3"/><path d="M4 6l13-4v4m5 5h-6a2.5 2.5 0 000 5h6"/></>,
+  food:<path d="M2 12h20c-2 12-18 12-20 0ZM7 3q-2 2 0 5m5-5q-2 2 0 5m5-5q-2 2 0 5"/>,
+  music:<><path d="M9 17V5l12-3v12M9 9l12-3"/><ellipse cx="5.5" cy="18" rx="3.5" ry="2.6" fill="currentColor"/><ellipse cx="17.5" cy="15" rx="3.5" ry="2.6" fill="currentColor"/></>,
+  health:<path d="M3 12h5l2-5 4 10 2-5h5M12 22C-9 8 6-3 12 6c6-9 21 2 0 16Z"/>,
+  story:<path d="M3 3h7v6H3zM14 15h7v6h-7zM6 9v9h8M6 13h11V7m-3 3 3-3 3 3"/>,
+  accounting:<><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8m-8 5h.5m3.5 0h.5m3.5 0h.5M8 17h.5m3.5 0h.5m3.5 0h.5"/></>,
+  ...Object.fromEntries(Object.entries({shop:"淘",alipay:"支",xiaohongshu:"小红书",kakaotalk:"TALK",weibo:"微"}).map(([id,t])=>[id,<text key={id} x="12" y="12.5" dominantBaseline="central" textAnchor="middle" fill="currentColor" fontSize={t.length===1?19:t.length===3?8:7.5} stroke="none" fontWeight="800">{t}</text>]))
+};
+
+export function AppTileIcon({ appId, emoji, size = 56, preview }: { appId: string; emoji: string; size?: number; preview?: BeautyPack }) {
+  const uid=useId().replace(/:/g,"");
+  const saved=useBeautyStore(state=>state.active);
+  const pack=preview??saved;
+  const custom=pack && Object.hasOwn(pack.icons,appId)?pack.icons[appId]:undefined;const [failed, setFailed] = useState<string>();
   if (custom && custom !== failed) return <span className="app-tile" style={{ width: size, height: size }}><img className="beauty-app-icon" src={custom} alt="" onError={() => setFailed(custom)} /></span>;
   const tile = APP_TILES[appId];
+  const accent = pastel[appId] ?? "#987bc9";
   if (!tile) {
     return (
       <span className="app-tile app-tile-fallback" style={{ width: size, height: size }}>
@@ -309,14 +357,16 @@ export function AppTileIcon({ appId, emoji, size = 56 }: { appId: string; emoji:
   }
   return (
     <span
-      className="app-tile"
+      className="app-tile gel-tile"
+      data-icon={appId} data-finish={pack?.iconStyle??"gel"}
       style={{
+        color:accent,
         width: size,
         height: size,
-        backgroundImage: "linear-gradient(145deg, rgba(255,255,255,.86), rgba(255,255,255,.28))",
+        backgroundImage: `linear-gradient(150deg, #fffffff5 5%, #ffffffbd 48%, ${accent}29)`,
       }}
     >
-      <Icon name={tile.icon} size={Math.round(size * 0.5)} strokeWidth={1.9} className="app-tile-glyph" />
+      {sweetArt(appId,uid,accent,size) ?? (tileArt[appId] ? <svg aria-hidden="true" className="app-tile-glyph" width={size*.56} height={size*.56} viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none">{tileArt[appId]}</svg> : <Icon name={tile.icon} size={Math.round(size * 0.54)} strokeWidth={1.9} className="app-tile-glyph" />)}
     </span>
   );
 }

@@ -5,14 +5,14 @@ import { parseBeautyPack, type BeautyPack } from "../core/beauty-pack";
 import { useDesktopStore } from "./desktopStore";
 import { useWidgetsStore } from "./widgetsStore";
 interface Snapshot { active: BeautyPack | null; desktop: NonNullable<BeautyPack["desktop"]>; widgets: NonNullable<BeautyPack["widgets"]> }
-interface BeautyState { active: BeautyPack | null; previous: Snapshot | null; apply: (pack: BeautyPack) => void; undo: () => void; clear: () => void }
+interface BeautyState { active: BeautyPack | null; previous: Snapshot | null; apply: (pack: BeautyPack, appearanceOnly?: boolean) => void; undo: () => void; clear: () => void }
 export const useBeautyStore = create<BeautyState>()(persist((set, get) => ({
   active: null, previous: null,
-  apply: input => {
+  apply: (input,appearanceOnly=false) => {
     const pack = parseBeautyPack(JSON.stringify(input));const desktop = useDesktopStore.getState();
     const previous: Snapshot = { active: get().active, desktop: { order: [...desktop.order], hidden: [...desktop.hidden], dock: [...desktop.dock], pageSize: desktop.pageSize }, widgets: structuredClone(useWidgetsStore.getState().widgets) };
-    if (pack.desktop) useDesktopStore.setState(pack.desktop);
-    if (pack.widgets) useWidgetsStore.setState({ widgets: pack.widgets });
+    if (!appearanceOnly && pack.desktop) useDesktopStore.setState(pack.desktop);
+    if (!appearanceOnly && pack.widgets) useWidgetsStore.setState({ widgets: pack.widgets });
     set({ active: pack, previous });
   },
   undo: () => { const previous = get().previous;if (!previous) return;useDesktopStore.setState(previous.desktop);useWidgetsStore.setState({ widgets: previous.widgets });set({ active: previous.active, previous: null }); },

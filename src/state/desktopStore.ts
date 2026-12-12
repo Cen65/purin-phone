@@ -15,7 +15,7 @@ interface DesktopState {
   setPageSize: (size: number) => void;
 }
 export const useDesktopStore = create<DesktopState>()(persist((set) => ({
-  order: ["worldbook", "settings"], hidden: ["notes", "moments", "store"], dock: ["chat", "contacts"], pageSize: 8,
+  order: ["worldbook","moments","notes","store"], hidden: [], dock: ["chat", "contacts","settings"], pageSize: 8,
   toggleHidden: id => set(state => ({ hidden: state.hidden.includes(id) ? state.hidden.filter(item => item !== id) : [...state.hidden, id], dock: state.dock.filter(item => item !== id) })),
   show: id => set(state => ({ hidden: state.hidden.filter(item => item !== id) })),
   move: (id, direction, available) => set(state => {
