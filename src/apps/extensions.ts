@@ -158,10 +158,11 @@ export const EXTENSIONS: Record<string, ExtensionDef> = {
   weather: {
     manifest: {
       id: "weather",
+      chrome: "fullscreen",
       name: "天气",
       icon: "🌤",
       version: "0.1.0",
-      description: "看天气，顺便让角色唠两句",
+      description: "实时天气与七日预报",
       category: "tools",
       order: 25,
     },

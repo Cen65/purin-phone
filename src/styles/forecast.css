@@ -1,0 +1,25 @@
+.forecast{height:100%;display:flex;flex-direction:column;background:radial-gradient(ellipse at 90% 27%,#fff9,transparent 28%),linear-gradient(#4576a0,#8faec5 54%,#627f97);color:white}
+.forecast[data-cloudy=true]{background:linear-gradient(#566c85,#9aaeba,#647d8a)}
+.forecast header{display:flex;align-items:center;justify-content:space-between;padding:6px 16px;min-height:52px}
+.forecast button{color:inherit;min-height:40px;padding:0 8px;font-size:15px}
+.forecast main{overflow:auto;min-height:0;padding:0 16px 20px;text-align:center}
+.sky{display:grid;gap:3px;margin:6px 0 16px;text-shadow:0 2px 10px #20354842}
+.sky h1{font-size:30px;font-weight:500;margin:0}
+.sky strong{font-size:88px;line-height:1.04;font-weight:200;letter-spacing:-4px;padding-left:18px}
+.sky b{font-size:20px;font-weight:500}
+.weather-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.weather-facts>div,.weather-week,.forecast-cities button,.forecast-refresh,.forecast [role=alert]{background:#1e3c564d;border:1px solid #fff3;border-radius:19px;backdrop-filter:blur(16px);padding:14px 4px}
+.weather-facts b{display:block;font-size:20px;font-weight:500;margin-top:6px}
+.weather-week{margin:12px 0;padding:12px 17px}
+.weather-week h2{text-align:left;font-size:13px;font-weight:500;margin:0 0 10px}
+.weather-week>div{display:grid;align-items:center;grid-template-columns:42px 48px 38px 1fr 38px;gap:5px;font-size:15px;font-variant-numeric:tabular-nums;border-top:1px solid #ffffff38;min-height:38px}
+.weather-week b{font-weight:500;text-align:left}
+.weather-week i,.weather-week em{display:block;height:5px;border-radius:5px;background:#163b544f;position:relative}
+.weather-week em{position:absolute;background:linear-gradient(90deg,#8fe2fa,#ffe6a0);min-width:4px}
+.forecast-refresh{display:block;margin:12px auto;min-width:110px}
+.forecast-cities button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 18px;margin:8px 0;font-size:19px}
+.forecast-cities input{border:none;border-radius:14px;padding:13px;background:#fffe;color:#142439;margin-bottom:6px}
+.forecast-cities button[aria-pressed=true]{border-color:white}
+.forecast small{font-size:13px}
+
+.forecast header b{margin:auto;transform:translateX(-20px)}

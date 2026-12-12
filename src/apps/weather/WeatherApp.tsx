@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { safeLocalStorage } from "../../core/storage";
-import type { AppProps } from "../types";
+import { usePhoneStore } from "../../state/phoneStore";
+import { Icon } from "../../core/icons";
+import "../../styles/forecast.css";
 
 /** 天气 App：open-meteo 免费接口（无需 Key、支持浏览器直连）。
  *  数据持久化上次结果，离线时显示缓存并标注时间。 */
@@ -16,6 +18,7 @@ interface WeatherNow {
   max: number | null;
   min: number | null;
   at: number;
+  days?: { date:string; high:number; low:number; code:number }[];
 }
 
 interface WeatherState {
@@ -45,7 +48,7 @@ export const useWeatherStore = create<WeatherState>()(
     (set) => ({
       cityId: "beijing",
       now: null,
-      setCity: (id) => set({ cityId: id }),
+      setCity: (id) => set(state=>state.cityId===id ? state : { cityId:id, now:null }),
       setNow: (now) => set({ now }),
     }),
     { name: "purin.app.weather", version: 1, storage: createJSONStorage(() => safeLocalStorage) },
@@ -72,14 +75,21 @@ export async function fetchWeather(
   const url =
     `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}` +
     `&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m` +
-    `&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto`;
+    `&daily=temperature_2m_max,temperature_2m_min,weather_code&forecast_days=7&timezone=auto`;
   const res = await fetch(url, { signal });
   if (!res.ok) throw new Error(`天气服务返回 ${res.status}`);
   const data = (await res.json()) as {
     current: Record<string, number>;
-    daily?: { temperature_2m_max: number[]; temperature_2m_min: number[] };
+    daily?: { time?:string[]; weather_code?:number[]; temperature_2m_max: number[]; temperature_2m_min: number[] };
   };
+  const current=data.current;
+  if(!current || ![current.temperature_2m,current.relative_humidity_2m,current.apparent_temperature,current.wind_speed_10m,current.weather_code].every(Number.isFinite)) throw new Error("天气数据不完整");
+  const days=(data.daily?.time??[]).flatMap((date,i)=>{
+    const high=data.daily?.temperature_2m_max?.[i], low=data.daily?.temperature_2m_min?.[i], code=data.daily?.weather_code?.[i];
+    return typeof high==="number" && typeof low==="number" && typeof code==="number" && Number.isFinite(Date.parse(date)) ? [{date, high,low,code}] : [];
+  });
   return {
+    days,
     temperature: data.current.temperature_2m,
     apparent: data.current.apparent_temperature,
     humidity: data.current.relative_humidity_2m,
@@ -91,71 +101,40 @@ export async function fetchWeather(
   };
 }
 
-export default function WeatherApp(_props: AppProps) {
-  const cityId = useWeatherStore((s) => s.cityId);
-  const now = useWeatherStore((s) => s.now);
-  const setCity = useWeatherStore((s) => s.setCity);
-  const setNow = useWeatherStore((s) => s.setNow);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const city = CITIES.find((c) => c.id === cityId) ?? CITIES[0];
-
-  const load = async () => {
-    setLoading(true);
-    setError("");
-    try {
-      const result = await fetchWeather(city);
-      setNow(result);
-    } catch {
-      setError(now ? "刷新失败，先看上次的" : "刷新失败，稍后再试");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    void load();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cityId]);
-
-  const desc = now ? describeCode(now.code) : null;
-  const stale = now && Date.now() - now.at > 10 * 60 * 1000;
-
-  return (
-    <div className="weather">
-      <div className="weather-city">
-        <select value={cityId} onChange={(e) => setCity(e.target.value)}>
-          {CITIES.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.name}
-            </option>
-          ))}
-        </select>
-        <button type="button" className="secondary" onClick={() => void load()} disabled={loading}>
-          {loading ? "刷新中…" : "刷新"}
-        </button>
-      </div>
-
-      {!now && loading && <div className="weather-empty">正在取天气…</div>}
-      {!now && !loading && error && <div className="weather-empty">{error}</div>}
-      {now && desc && (
-        <div className="weather-card">
-          <div className="weather-emoji">{desc.emoji}</div>
-          <div className="weather-temp">{Math.round(now.temperature)}°</div>
-          <div className="weather-desc">
-            {desc.text} · 体感 {Math.round(now.apparent)}°
-            {stale && <span className="weather-stale">（缓存）</span>}
-          </div>
-          <div className="weather-meta">
-            <span>今 {Math.round(now.max ?? now.temperature)}° / {Math.round(now.min ?? now.temperature)}°</span>
-            <span>湿度 {Math.round(now.humidity)}%</span>
-            <span>风 {Math.round(now.wind)} km/h</span>
-          </div>
-          {error && <div className="weather-error">{error}</div>}
-        </div>
-      )}
-
-      <div className="weather-foot">数据来自 open-meteo.com · {city.name}</div>
-    </div>
-  );
+export default function WeatherApp() {
+  const {cityId,now,setCity,setNow}=useWeatherStore();
+  const [choosing,choose]=useState(false);
+  const [query,search]=useState("");
+  const [refresh,reload]=useState(0);
+  const [state,status]=useState<"loading"|"ready"|"failed">("loading");
+  const city=CITIES.find(c=>c.id===cityId)??CITIES[0];
+  useEffect(()=>{
+    const controller=new AbortController();
+    const timer=setTimeout(()=>{controller.abort(); status("failed");},12000);
+    status("loading");
+    fetchWeather(city,controller.signal).then(data=>{
+      if(!controller.signal.aborted && useWeatherStore.getState().cityId===cityId){setNow(data);status("ready");}
+    }).catch(()=>{if(!controller.signal.aborted)status("failed");}).finally(()=>clearTimeout(timer));
+    return ()=>{clearTimeout(timer);controller.abort();};
+  },[city,cityId,refresh,setNow]);
+  const matches=CITIES.filter(c=>c.name.includes(query.trim())||c.id.includes(query.trim().toLowerCase()));
+  const days=now?.days??[];
+  const min=Math.min(...days.map(d=>d.low)),max=Math.max(...days.map(d=>d.high));
+  const deg=(n:number|null)=>n===null?"—":Math.round(n)+"°";
+  return <div className="forecast" data-cloudy={!!now&&now.code>2}>
+    <header><button aria-label={choosing?"返回天气":"返回桌面"} onClick={()=>choosing?choose(false):usePhoneStore.getState().goHome()}><Icon name="back" size={24}/></button>
+    {choosing?<b>城市</b>:<button onClick={()=>{search("");choose(true)}} aria-label="切换城市">城市列表</button>}</header>
+    {choosing?<main className="forecast-cities">
+      <input aria-label="搜索城市" type="search" placeholder="搜索城市或拼音" value={query} onChange={e=>search(e.target.value)}/>
+      {matches.map(c=><button key={c.id} aria-pressed={c.id===cityId} onClick={()=>{setCity(c.id);choose(false)}}>{c.name}{cityId===c.id&&<small>当前城市</small>}</button>)}
+      {!matches.length&&<p>没有匹配的城市</p>}
+    </main>:<main className="forecast-body">
+      <section className="sky"><h1>{city.name}</h1>{now&&<><strong>{deg(now.temperature)}</strong><b>{describeCode(now.code).text}</b><span>最高 {deg(now.max)}　最低 {deg(now.min)}</span></>}</section>
+      {state==="failed"&&<p role="alert">{now?"刷新失败，显示上次保存的天气":"暂时无法获取天气"}</p>}
+      {now&&<><div className="weather-facts">{[["体感温度",deg(now.apparent)],["湿度",Math.round(now.humidity)+"%"],["风速",Math.round(now.wind)+" km/h"]].map(([label,value])=><div key={label}><small>{label}</small><b>{value}</b></div>)}</div>
+      {!!days.length&&<section className="weather-week"><h2>未来 {days.length} 天</h2>{days.map((d,i)=><div key={d.date}><b>{i===0?"今天":new Date(d.date+"T12:00:00").toLocaleDateString("zh-CN",{weekday:"short"})}</b><span>{describeCode(d.code).text}</span><span>{deg(d.low)}</span><i><em style={{left:(d.low-min)/Math.max(max-min,1)*100+"%",right:(max-d.high)/Math.max(max-min,1)*100+"%"}}/></i><span>{deg(d.high)}</span></div>)}</section>}
+      <small>{new Date(now.at).toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})} 更新 · Open-Meteo</small></>}
+      <button className="forecast-refresh" disabled={state==="loading"} onClick={()=>reload(v=>v+1)}>{state==="loading"?"正在更新…":state==="failed"?"重试":"刷新天气"}</button>
+    </main>}
+  </div>;
 }
