@@ -116,6 +116,7 @@ export const EXTENSIONS: Record<string, ExtensionDef> = {
   moments: {
     manifest: {
       id: "moments",
+      chrome: "fullscreen",
       name: "朋友圈",
       icon: "🌟",
       version: "0.1.0",
